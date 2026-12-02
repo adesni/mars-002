@@ -630,12 +630,18 @@ const S32=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'gri
   <${A} d=${900}><img src=${LOGO} alt="Mars" style=${{height:90,marginTop:70}}/><//><${A} d=${1200}><p className="p sf" style=${{marginTop:50}}>Marisol Manzanarez · Camila Díaz · Andrea Desni · María Fernanda Lomelí · Diego Castillo</p><//></div></div>`;
 
 /* V Plataforma */
-const V1=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'flex',flexDirection:'column',justifyContent:'center'}}>
-  <${A} d=${200}><p className="k">Ya vimos el problema</p><div className="big y" style=${{fontSize:190}}>$35.4 M</div><p className="p" style=${{fontWeight:700}}>de inventario de más</p><//>
-  <${A} d=${1200} style=${{marginTop:60}}><div className="big y" style=${{fontSize:190}}>$<${N} to=${386} on=${on} d=${1200}/> mil</div><p className="p" style=${{fontWeight:700}}>de venta que se pierde cada semana</p><//></div>`;
+const V1=({on})=>html`<div className=${'s '+(on?'on':'')}>
+  <div style=${{display:'grid',gridTemplateColumns:'620px minmax(0,1fr)',gap:70,height:'100%',alignItems:'center'}}>
+    <div><${A}><p className="k">Ya vimos el problema</p><h2 className="t">El Power BI nos muestra <span className="y">dónde</span></h2><//>
+      <${A} d=${500} style=${{marginTop:50}}><div className="big y" style=${{fontSize:120}}>$35.4 M</div><p className="p" style=${{fontWeight:700}}>de inventario de más</p><//>
+      <${A} d=${1000} style=${{marginTop:36}}><div className="big y" style=${{fontSize:120}}>$<${N} to=${386} on=${on} d=${1000}/> mil</div><p className="p" style=${{fontWeight:700}}>de venta que se pierde cada semana</p><//></div>
+    <div className="a r" style=${{'--d':'300ms',position:'relative'}}>
+      <div style=${{borderRadius:22,overflow:'hidden',boxShadow:'0 40px 90px rgba(0,0,0,.4)',transform:'rotate(-2deg)',border:'6px solid #fff'}}><img src=${PBI} alt="Tablero de Power BI" style=${{display:'block',width:'100%'}}/></div>
+      ${[[3.3,34,30.6,31,'Parado hoy'],[35,34,30.5,31,'Se pierde cada semana'],[67,34,30.5,31,'Por pararse']].map(([l,t,w,h,lb],k)=>html`<div key=${lb} style=${{position:'absolute',left:l+'%',top:t+'%',width:w+'%',height:h+'%',border:'5px solid var(--yel)',borderRadius:16,transform:'rotate(-2deg)',opacity:on?1:0,scale:on?'1':'1.15',transition:'opacity .5s '+(on?1600+k*500:0)+'ms, scale .6s cubic-bezier(.3,1.5,.5,1) '+(on?1600+k*500:0)+'ms',boxShadow:'0 0 0 9999px rgba(10,10,158,'+(k===2&&on?0:0)+')'}}><span style=${{position:'absolute',left:-4,top:-40,background:'var(--yel)',color:'var(--blue)',fontWeight:800,fontSize:18,borderRadius:10,padding:'4px 12px',whiteSpace:'nowrap'}}>${lb}</span></div>`)}
+    </div></div></div>`;
 
 const V2=({on,seen})=>html`<div className=${'s '+(on?'on':'')} style=${{padding:'70px 140px'}}>
-  <div className="row" style=${{justifyContent:'space-between',marginBottom:30}}><${A}><h2 className="t" style=${{fontSize:54}}>El Power BI nos muestra exactamente dónde</h2><//><${A} d=${300}><a className="btn no-adv" href=${BI} target="_blank" rel="noopener">Abrir en otra pestaña ↗</a><//></div>
+  <div className="row" style=${{justifyContent:'space-between',marginBottom:30}}><${A}><h2 className="t" style=${{fontSize:54}}>Las nueve piezas, <span className="y">en un solo Power BI</span></h2><//><${A} d=${300}><a className="btn no-adv" href=${BI} target="_blank" rel="noopener">Abrir en otra pestaña ↗</a><//></div>
   <${A} c="z" d=${200}><div className="bi no-adv" style=${{height:820}}>
     ${LIVE?html`<div className="fb"><div><p style=${{fontWeight:700,margin:'0 0 10px'}}>Cargando el tablero…</p><p style=${{fontSize:20,margin:0}}>Si no aparece, usa “Abrir en otra pestaña”.</p></div></div>${seen&&html`<iframe title="Tablero Mars en Power BI" src=${BI} allowFullScreen=${true}></iframe>`}`
     :html`<img src=${PBI} alt="Tablero de Power BI, página Dirección" style=${{width:'100%',height:'100%',objectFit:'cover',objectPosition:'top'}}/>`}
