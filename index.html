@@ -584,6 +584,24 @@ const S31=({on})=>{const P=[['Descubrimiento',1,6,'Evaluar prototipo y PoC, entr
       <div style=${{position:'relative',height:62,borderTop:'1px solid rgba(255,255,255,.1)'}}><div style=${{position:'absolute',top:14,height:34,left:X(a)+'%',width:on?(X(b+1)-X(a))+'%':'0%',background:n==='Piloto'?'var(--yel)':'#fff',borderRadius:18,transition:'width 1s cubic-bezier(.2,.8,.2,1) '+(400+i*150)+'ms',color:'var(--blue)',fontSize:18,fontWeight:700,display:'flex',alignItems:'center',paddingLeft:14,whiteSpace:'nowrap',overflow:'hidden'}}>${a}–${b}</div></div><//>`)}
   </div></div>`};
 
+/* 31b Implementación: piloto de 6 semanas */
+const S31b=({on})=>{const M=[['Semana 0','Arranque','Elegir 2 cadenas, 5 rutas y las metas a medir','#fff',0],['Semana 1–2','Datos','Limpiar sell-out e inventario y conectar Power BI y plataforma','#fff',1],['Semana 2–3','Modelo','Validar grupos de tiendas y que el pronóstico supere al modelo base','var(--yel)',0],['Semana 3–4','Acción','Ejecutar en tienda: surtir, frenar envíos y revisar fantasma','var(--yel)',1],['Semana 4–5','Uso','Dirección, Regional, Operación y CPFR usan la plataforma y dan retroalimentación','var(--yel)',0],['Semana 6','Resultados','Comparar contra el grupo control y decidir si se escala','#ff7a95',1]];
+  const X=k=>8+k*16.8;const LY=470;
+  return html`<div className=${'s '+(on?'on':'')} style=${{textAlign:'center'}}>
+  <${A}><h2 className="big" style=${{fontSize:96,margin:0}}>Implementación</h2><p className="p" style=${{marginTop:12}}>Piloto de <b className="y">6 semanas</b> en <b className="y">2 cadenas y 5 rutas</b>, comparado contra tiendas que siguen igual</p><//>
+  <div style=${{position:'absolute',left:140,right:140,top:420,height:400}}>
+    <div style=${{position:'absolute',left:'3%',top:LY-300,height:8,borderRadius:4,width:on?'94%':'0%',background:'linear-gradient(90deg,#fff 0 34%,var(--yel) 34% 80%,#ff7a95 80% 100%)',transition:'width 2.6s cubic-bezier(.65,0,.35,1) .4s'}}></div>
+    ${M.map(([w,t,d,c,down],k)=>{const del=600+k*420;return html`<div key=${w}>
+      <div style=${{position:'absolute',left:X(k)+'%',top:LY-300-14,width:36,height:36,marginLeft:-18,borderRadius:18,background:'var(--blue)',border:'7px solid '+c,transform:on?'scale(1)':'scale(0)',transition:'transform .5s cubic-bezier(.3,1.6,.5,1) '+(on?del:0)+'ms'}}></div>
+      <div style=${{position:'absolute',left:X(k)+'%',width:330,marginLeft:-165,[down?'top':'bottom']:down?LY-300+50:400-(LY-300)+50,opacity:on?1:0,transform:on?'none':'translateY('+(down?20:-20)+'px)',transition:'opacity .6s '+(on?del+150:0)+'ms, transform .8s '+(on?del+150:0)+'ms'}}>
+        <span style=${{display:'inline-block',background:c,color:'var(--blue)',fontWeight:800,fontSize:26,borderRadius:30,padding:'10px 26px'}}>${w}</span>
+        <p style=${{fontSize:30,fontWeight:800,margin:'14px 0 6px'}}>${t}</p><p style=${{fontSize:20,margin:0,color:'var(--soft)',lineHeight:1.35}}>${d}</p></div></div>`})}
+  </div>
+  <div style=${{position:'absolute',left:0,right:0,bottom:70,opacity:on?1:0,transition:'opacity .8s 3.4s'}}>
+    <div style=${{display:'inline-block',background:'rgba(255,255,255,.08)',border:'2px solid rgba(255,255,255,.14)',borderRadius:18,padding:'16px 34px',fontSize:24}}>Se mide: <b className="y">inventario parado · venta perdida · disponibilidad · % de recomendaciones ejecutadas</b></div>
+    <div className="row" style=${{justifyContent:'center',gap:40,marginTop:22,fontSize:22}}>${[['#fff','Preparar'],['var(--yel)','Probar'],['#ff7a95','Decidir']].map(([c,l])=>html`<span key=${l} className="row" style=${{gap:10}}><i style=${{width:20,height:20,borderRadius:10,background:c}}></i>${l}</span>`)}</div>
+  </div></div>`};
+
 /* 32 Cierre */
 const S32=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
   <div><${A} d=${200}><div className="big" style=${{fontSize:180}}>Del dato</div><//><${A} d=${500}><div className="big y" style=${{fontSize:180}}>al anaquel.</div><//>
@@ -673,8 +691,8 @@ const V7=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid
   <div><${A} d=${200}><div className="big" style=${{fontSize:96,lineHeight:1.15}}>El Power BI muestra qué pasa.</div><//><${A} d=${900}><div className="big y" style=${{fontSize:96,lineHeight:1.15}}>La plataforma dice qué hacer.</div><//>
     <${A} d=${1700} style=${{marginTop:70}}><${Brand} size=${80}/><p className="sf" style=${{fontSize:28,margin:'8px 0 0'}}>Retail Intelligence · del dato a la decisión</p><//></div></div>`;
 
-const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,S6,S7,S8,S9a,S9,S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P5,V7,S31,S32];
-const SHORT=[S1,S2,S3,S4,H1,H3,S5,S10,S11,S12,S14,S16,S17,S18,S24,S28,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P5,V7,S31,S32];
+const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,S6,S7,S8,S9a,S9,S10,S11,S12,S13,S14,S15,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P5,V7,S31b,S32];
+const SHORT=[S1,S2,S3,S4,H1,H3,S5,S10,S11,S12,S14,S17,S18,S24,S28,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P5,V7,S31b,S32];
 const SL=/pitch|corta/i.test(location.pathname)?SHORT:FULL;
 const BIi=SL.indexOf(V2);
 
