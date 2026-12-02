@@ -2,7 +2,7 @@
 
 Presentación del Equipo 02 para el Reto Mars × Tec.
 
-- Completa (53 láminas): https://adesni.github.io/mars-002/
-- Corta, 15 minutos (23 láminas): https://adesni.github.io/mars-002/corta.html
+- Completa (51 láminas): https://adesni.github.io/mars-002/
+- Corta, 15 minutos (24 láminas): https://adesni.github.io/mars-002/corta.html
 
 Navegación: flechas del teclado o clic. F para pantalla completa.
