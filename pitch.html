@@ -632,9 +632,10 @@ const S32=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'gri
 /* V Plataforma */
 const V1=({on})=>html`<div className=${'s '+(on?'on':'')}>
   <div style=${{display:'grid',gridTemplateColumns:'620px minmax(0,1fr)',gap:70,height:'100%',alignItems:'center'}}>
-    <div><${A}><p className="k">Ya vimos el problema</p><h2 className="t">El Power BI nos muestra <span className="y">dónde</span></h2><//>
-      <${A} d=${500} style=${{marginTop:50}}><div className="big y" style=${{fontSize:120}}>$35.4 M</div><p className="p" style=${{fontWeight:700}}>de inventario de más</p><//>
-      <${A} d=${1000} style=${{marginTop:36}}><div className="big y" style=${{fontSize:120}}>$<${N} to=${386} on=${on} d=${1000}/> mil</div><p className="p" style=${{fontWeight:700}}>de venta que se pierde cada semana</p><//></div>
+    <div><${A}><p className="k">Ya vimos el problema</p><//>
+      <${A} d=${300} style=${{marginTop:20}}><div className="big y" style=${{fontSize:120}}>$35.4 M</div><p className="p" style=${{fontWeight:700}}>de inventario de más</p><//>
+      <${A} d=${1000} style=${{marginTop:36}}><div className="big y" style=${{fontSize:120}}>$<${N} to=${386} on=${on} d=${1000}/> mil</div><p className="p" style=${{fontWeight:700}}>de venta que se pierde cada semana</p><//>
+      <${A} d=${1500} style=${{marginTop:56}}><h2 className="t">El Power BI nos muestra <span className="y">dónde</span></h2><//></div>
     <div className="a r" style=${{'--d':'300ms',position:'relative'}}>
       <div style=${{borderRadius:22,overflow:'hidden',boxShadow:'0 40px 90px rgba(0,0,0,.4)',transform:'rotate(-2deg)',border:'6px solid #fff'}}><img src=${PBI} alt="Tablero de Power BI" style=${{display:'block',width:'100%'}}/></div>
       ${[[3.3,34,30.6,31,'Parado hoy'],[35,34,30.5,31,'Se pierde cada semana'],[67,34,30.5,31,'Por pararse']].map(([l,t,w,h,lb],k)=>html`<div key=${lb} style=${{position:'absolute',left:l+'%',top:t+'%',width:w+'%',height:h+'%',border:'5px solid var(--yel)',borderRadius:16,transform:'rotate(-2deg)',opacity:on?1:0,scale:on?'1':'1.15',transition:'opacity .5s '+(on?1600+k*500:0)+'ms, scale .6s cubic-bezier(.3,1.5,.5,1) '+(on?1600+k*500:0)+'ms',boxShadow:'0 0 0 9999px rgba(10,10,158,'+(k===2&&on?0:0)+')'}}><span style=${{position:'absolute',left:-4,top:-40,background:'var(--yel)',color:'var(--blue)',fontWeight:800,fontSize:18,borderRadius:10,padding:'4px 12px',whiteSpace:'nowrap'}}>${lb}</span></div>`)}
