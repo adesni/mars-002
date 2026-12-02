@@ -498,22 +498,27 @@ const S23=({on})=>html`<div className=${'s '+(on?'on':'')}>
   </div></div>`;
 
 /* 24 Radar huella + mapa */
-const S24=({on})=>{const pts=useMemo(()=>{const r=rng(99),C=[[200,160],[520,140],[380,420],[640,380],[150,430]];return Array.from({length:520},(_,i)=>{const c=C[i%5],a=r()*6.283,d=Math.sqrt(-2*Math.log(r()+1e-9))*55;return[c[0]+Math.cos(a)*d,c[1]+Math.sin(a)*d]})},[]);
-  const cp=[575,255];const near=useMemo(()=>pts.map((p,i)=>[Math.hypot(p[0]-cp[0],p[1]-cp[1]),i]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]),[pts]);const hb=useMemo(()=>{const r=rng(5);return Array.from({length:22},()=>20+r()*80)},[]);
+const S24=({on})=>{const st=useStage(on,[300,1300,2400,3400]);
+  const cells=useMemo(()=>{const r=rng(11);return Array.from({length:48},()=>r())},[]);
+  const N10=[['Trufas de menta con chocolate de leche','Dilettante'],['Surtido de chocolates, edición navideña',"See's Candies"],['Chocolates rellenos de menta','Fannie May']];
+  const ring=useMemo(()=>{const r=rng(31);return Array.from({length:10},(_,k)=>{const a=-Math.PI/2+k*Math.PI*2/10+(r()-.5)*.25,d=120+r()*70;return[Math.cos(a)*d,Math.sin(a)*d]})},[]);
+  const bg=useMemo(()=>{const r=rng(77);return Array.from({length:90},()=>{const a=r()*6.283,d=210+r()*130;return[Math.cos(a)*d,Math.sin(a)*d*0.8]})},[]);
+  const Step=({n,t,show,children})=>html`<div style=${{opacity:show?1:0,transform:show?'none':'translateY(30px)',transition:'opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)'}}><div className="row" style=${{gap:14,marginBottom:22}}><span style=${{width:44,height:44,borderRadius:22,background:'var(--yel)',color:'var(--blue)',display:'grid',placeItems:'center',fontWeight:800,fontSize:22}}>${n}</span><span style=${{fontSize:26,fontWeight:700}}>${t}</span></div>${children}</div>`;
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="Lanzamientos · radar" t="Un producto que todavía no existe, comparado con 4,000 que sí"/>
-  <div style=${{display:'grid',gridTemplateColumns:'300px 300px minmax(0,1fr)',gap:50,marginTop:60,alignItems:'center'}}>
-    <${A} c="z" d=${200}><div style=${{height:330,borderRadius:28,background:'linear-gradient(160deg,#c9f7e4,#6fd6b2)',display:'grid',placeItems:'center',color:'#064a3a',textAlign:'center'}}><div><div style=${{width:130,height:130,borderRadius:65,background:'#2fb58a',margin:'0 auto 20px',display:'grid',placeItems:'center',color:'#fff',fontSize:60,fontWeight:800,boxShadow:'inset -10px -12px 0 rgba(0,0,0,.15)'}}></div><b style=${{fontSize:30}}>Brisa de Menta</b><p style=${{margin:'4px 0 0',fontSize:20}}>concepto</p></div></div><//>
-    <${A} d=${600}><div style=${{display:'flex',alignItems:'flex-end',gap:6,height:200}}>${hb.map((v,i)=>html`<div key=${i} style=${{flex:1,height:on?v+'%':'0%',background:i%3?'#fff':'var(--yel)',borderRadius:3,transition:'height .8s cubic-bezier(.2,.8,.2,1) '+(700+i*40)+'ms'}}></div>`)}</div><p className="sm" style=${{marginTop:20}}>De foto y nombre a una huella de números (CLIP). Lo que se parece queda cerca.</p><//>
-    <div><svg viewBox="0 0 760 560" style=${{width:'100%',height:540,overflow:'visible'}}>
-      ${pts.map(([x,y],i)=>html`<circle key=${i} className="pop" style=${{'--d':1500+(i%60)*18+'ms'}} cx=${x} cy=${y} r="4" fill="var(--lav)" fillOpacity=".7"/>`)}
-      ${near.map((i,j)=>html`<line key=${'n'+j} className="draw" pathLength="1" style=${{'--d':2800+j*80+'ms',transitionDuration:'.7s'}} x1=${cp[0]} y1=${cp[1]} x2=${pts[i][0]} y2=${pts[i][1]} stroke="var(--yel)" strokeWidth="2"/>`)}
-      ${near.map((i,j)=>html`<circle key=${'c'+j} className="pop" style=${{'--d':3000+j*80+'ms'}} cx=${pts[i][0]} cy=${pts[i][1]} r="9" fill="#fff"/>`)}
-      <circle className="pop" style=${{'--d':'2600ms'}} cx=${cp[0]} cy=${cp[1]} r="18" fill="var(--yel)" stroke="var(--blue)" strokeWidth="5"/>
-    </svg></div>
+  <div style=${{display:'grid',gridTemplateColumns:'300px 330px minmax(0,1fr)',gap:60,marginTop:60,alignItems:'start'}}>
+    <${Step} n="1" t="Foto y nombre" show=${st>0}><div style=${{height:360,borderRadius:26,background:'#fff',color:'var(--blue)',display:'grid',placeItems:'center',textAlign:'center'}}><div><div style=${{width:120,height:120,borderRadius:60,background:'#3cc39a',margin:'0 auto 22px',boxShadow:'inset -10px -12px 0 rgba(0,0,0,.14)'}}></div><b style=${{fontSize:32}}>Brisa de Menta</b><p style=${{margin:'4px 0 0',fontSize:20,color:'#6b6f93'}}>concepto navideño</p></div></div><//>
+    <${Step} n="2" t="Huella de números" show=${st>1}><div style=${{display:'grid',gridTemplateColumns:'repeat(6,1fr)',gap:8,height:360,padding:18,borderRadius:26,background:'rgba(255,255,255,.06)',border:'2px solid rgba(255,255,255,.14)'}}>${cells.map((v,k)=>html`<div key=${k} style=${{borderRadius:6,background:'var(--yel)',opacity:st>1?.15+v*.85:0,transition:'opacity .4s '+(st>1?k*25:0)+'ms'}}></div>`)}</div><p className="sm" style=${{marginTop:14}}>Un modelo (CLIP) convierte foto y texto en números. Lo parecido queda cerca.</p><//>
+    <${Step} n="3" t="Sus 10 más parecidos" show=${st>2}><div style=${{display:'grid',gridTemplateColumns:'400px minmax(0,1fr)',gap:30,alignItems:'center'}}>
+      <svg viewBox="-200 -200 400 400" style=${{width:400,height:400,overflow:'visible'}}>
+        ${bg.map(([x,y],k)=>html`<circle key=${'b'+k} cx=${x*.55} cy=${y*.55} r="3.5" fill="var(--lav)" opacity=${st>2?.45:0} style=${{transition:'opacity .6s'}}/>`)}
+        ${ring.map(([x,y],k)=>html`<line key=${'l'+k} x1="0" y1="0" x2=${x*.75} y2=${y*.75} stroke="var(--yel)" strokeWidth="2" pathLength="1" strokeDasharray="1" strokeDashoffset=${st>3?0:1} style=${{transition:'stroke-dashoffset .6s ease '+(k*70)+'ms'}}/>`)}
+        ${ring.map(([x,y],k)=>html`<circle key=${'n'+k} cx=${x*.75} cy=${y*.75} r="11" fill="#fff" opacity=${st>2?1:0} style=${{transition:'opacity .5s '+(300+k*60)+'ms'}}/>`)}
+        <circle cx="0" cy="0" r="26" fill="var(--yel)" stroke="var(--blue)" strokeWidth="6"/>
+      </svg>
+      <div style=${{opacity:st>3?1:0,transition:'opacity .8s .6s'}}>${N10.map(([a,b])=>html`<div key=${a} style=${{padding:'14px 0',borderBottom:'1px solid rgba(255,255,255,.15)'}}><p style=${{fontSize:22,fontWeight:700,margin:0}}>${a}</p><p className="sm" style=${{margin:0}}>${b}</p></div>`)}<p className="sm" style=${{marginTop:12}}>y 7 más</p></div></div><//>
   </div>
-  <${A} d=${3600}><p className="p" style=${{marginTop:0,fontSize:26}}>Sus 10 más parecidos, entre ellos: <b>Trufas de menta con chocolate de leche</b> (Dilettante), <b>Surtido edición navideña</b> (See's Candies), <b>Chocolates rellenos de menta</b> (Fannie May). <span className="sf">Mapa: muestra de los 4,000 productos, acomodo ilustrativo.</span></p><//></div>`};
-
+  <p className="src">4,000 dulces y chocolates de Amazon Reviews 2023 (UC San Diego). Mapa ilustrativo.</p></div>`};
 /* 25 Reseñas */
 const S25=({on})=>{const R=[['Textura',13,27],['Precio',13,22],['Llegó derretido',43,51]];
   return html`<div className=${'s '+(on?'on':'')}>
@@ -657,7 +662,7 @@ const V7=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid
     <${A} d=${1700} style=${{marginTop:70}}><${Brand} size=${80}/><p className="sf" style=${{fontSize:28,margin:'8px 0 0'}}>Retail Intelligence · del dato a la decisión</p><//></div></div>`;
 
 const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,F5,H3,H4,S5,S6,S7,S8,S9a,S9,S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P5,V7,S31,S32];
-const SHORT=[S1,S2,S3,S4,H1,F5,H3,S5,S9a,S10,S11,S12,S14,S16,S17,S18,S21,S24,S28,V4,V5,V2,P5,S32];
+const SHORT=[S1,S2,S3,S4,H1,F5,H3,S5,S10,S11,S12,S14,S16,S17,S18,S24,S28,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P5,V7,S32];
 const SL=/pitch|corta/i.test(location.pathname)?SHORT:FULL;
 const BIi=SL.indexOf(V2);
 
