@@ -373,14 +373,18 @@ const S11=({on})=>{const T=[['Sin gemelas','por tienda',76,.95,'var(--lav)'],['C
   <${A} d=${2400}><p className="p" style=${{fontWeight:700,marginTop:30}}>Por estado, la estimación queda a 10 % de la venta real: alcanza para repartir el inventario.</p><//></div>`};
 
 /* 12 Lo que dejan ver */
-const S12=({on})=>html`<div className=${'s '+(on?'on':'')}>
-  <${Hd} k="Lo que las gemelas nos dejan ver" t="Hallazgos que un promedio esconde"/>
-  <div style=${{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:40,marginTop:50}}>
-    <${A} d=${300}><div className="card" style=${{minHeight:300}}><div className="row" style=${{gap:30,alignItems:'flex-start'}}><div className="big y" style=${{fontSize:110,flex:'none'}}><${N} to=${158} on=${on} d=${400}/></div><p className="p">casos de producto que está en la tienda pero no en el anaquel: vende la décima parte que sus gemelas</p></div><p className="p sf" style=${{marginTop:18}}><b className="y">$1.09 M</b> de inventario fantasma · 49 casos casi seguros</p></div><//>
-    <${A} d=${900}><div className="card" style=${{minHeight:300}}><div className="row" style=${{gap:30,alignItems:'flex-start'}}><div className="big y" style=${{fontSize:110,flex:'none'}}><${N} to=${942} on=${on} d=${1000}/></div><p className="p">tiendas no tienen productos que sus gemelas sí venden: dónde crecer</p></div><p className="p sf" style=${{marginTop:18}}>≈ <b className="y">1,900 piezas más por semana</b> (2.4 % de la venta), por probar</p></div><//>
-    <${A} d=${1500}><div className="card" style=${{minHeight:300}}><div className="row" style=${{gap:30,alignItems:'center'}}><div style=${{display:'grid',gridTemplateColumns:'repeat(11,1fr)',gap:8,width:330,flex:'none'}}>${Array.from({length:44},(_,k)=>html`<div key=${k} style=${{aspectRatio:1,borderRadius:'50%',background:on&&k<6?'var(--yel)':'transparent',border:'3px solid '+(k<6?'var(--yel)':k<10?'#fff':'var(--track)'),transition:'background .4s '+(on?2000+k*80:0)+'ms'}}></div>`)}</div><p className="p"><b className="y">6 de 44</b> ejecutivos se separan del resto; por azar se esperarían 4. No alcanza para evaluar a nadie.</p></div></div><//>
-    <${A} d=${2100}><div className="card" style=${{minHeight:300}}><div className="row" style=${{gap:30,alignItems:'flex-start'}}><div className="big y" style=${{fontSize:110,flex:'none'}}><${N} to=${81} on=${on} d=${2200}/></div><p className="p">parejas de tiendas en Chedraui para probar lanzamientos: una lo prueba y su gemela no</p></div><p className="p sf" style=${{marginTop:18}}>y <b className="y">146 cambios de ruta</b> sorteados mitad y mitad</p></div><//>
-  </div></div>`;
+const S12=({on})=>{const st=useStage(on,[300,1300,2300,3300]);
+  const Card=({k,n,t,sub,children})=>html`<div className="card" style=${{display:'grid',gridTemplateColumns:'280px minmax(0,1fr)',gap:34,alignItems:'center',minHeight:290,padding:'30px 36px',opacity:st>k?1:0,transform:st>k?'none':'translateY(30px)',transition:'opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)'}}>
+    <div>${children}</div><div><div className="big y" style=${{fontSize:84}}>${n}</div><p style=${{fontSize:26,fontWeight:700,margin:'8px 0 8px',lineHeight:1.25}}>${t}</p><p className="sm" style=${{margin:0}}>${sub}</p></div></div>`;
+  const bar=(l,w,c,show,d)=>html`<div style=${{marginBottom:12}}><p style=${{fontSize:18,margin:'0 0 6px',color:'var(--soft)'}}>${l}</p><div style=${{height:26,borderRadius:13,background:'var(--track)'}}><div style=${{height:'100%',borderRadius:13,background:c,width:show?w+'%':'0%',transition:'width 1.4s cubic-bezier(.65,0,.35,1) '+d+'ms'}}></div></div></div>`;
+  return html`<div className=${'s '+(on?'on':'')}>
+  <${Hd} k="Lo que las gemelas nos dejan ver" t="Comparada con sus gemelas, cada tienda delata su problema"/>
+  <div style=${{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:36,marginTop:44}}>
+    <${Card} k=${0} n="158" t="productos en tienda que no llegan al anaquel" sub="$1.09 M de inventario fantasma · buscar en bodega">${bar('Sus gemelas venden',100,'#fff',st>0,300)}${bar('Esta tienda vende',10,'var(--yel)',st>0,700)}<p className="sm" style=${{margin:0}}>…y sí tiene inventario</p><//>
+    <${Card} k=${1} n="942" t="tiendas sin productos que sus gemelas sí venden" sub="≈ 1,900 piezas más por semana (2.4 % de la venta), por probar"><div style=${{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:10}}>${Array.from({length:8},(_,k)=>html`<div key=${k} style=${{aspectRatio:1.3,borderRadius:8,background:k<4||k>5?'#fff':'transparent',border:k===4||k===5?'3px dashed var(--yel)':'0'}}></div>`)}</div><p className="sm" style=${{margin:'10px 0 0'}}>Los huecos: lo que le falta en su anaquel</p><//>
+    <${Card} k=${2} n="6 de 44" t="ejecutivos se separan del resto" sub="Por puro azar se esperarían 4: no alcanza para evaluar a nadie">${bar('Se separan',6/6*100,'var(--yel)',st>2,300)}${bar('Esperado por azar',4/6*100,'var(--lav)',st>2,600)}<//>
+    <${Card} k=${3} n="81" t="parejas de tiendas en Chedraui para probar lanzamientos" sub="Y 146 cambios de ruta sorteados mitad y mitad"><div className="row" style=${{gap:16,justifyContent:'center'}}><div style=${{textAlign:'center'}}><div style=${{width:100,height:100,borderRadius:20,background:'var(--yel)'}}></div><p className="sm" style=${{margin:'8px 0 0'}}>lo prueba</p></div><span style=${{fontSize:34,fontWeight:800}}>vs</span><div style=${{textAlign:'center'}}><div style=${{width:100,height:100,borderRadius:20,background:'#fff'}}></div><p className="sm" style=${{margin:'8px 0 0'}}>su gemela no</p></div></div><//>
+  </div></div>`};
 /* 13 Paso 1 */
 const S13=({on})=>{const st=useStage(on,[400,1800,3400]);const row=(l,c,left,w,show,d)=>html`<div style=${{display:'grid',gridTemplateColumns:'380px minmax(0,1fr)',alignItems:'center',gap:30,marginBottom:34,opacity:show?1:0,transition:'opacity .6s'}}><p className="p" style=${{fontWeight:700,color:c}}>${l}</p><div style=${{position:'relative',height:90}}><div style=${{position:'absolute',top:0,bottom:0,left:left+'%',width:show?w+'%':'0%',background:c,borderRadius:16,transition:'width 1.6s cubic-bezier(.65,0,.35,1) '+d+'ms'}}></div></div></div>`;
   return html`<div className=${'s '+(on?'on':'')}>
@@ -412,18 +416,26 @@ const S15=({on})=>html`<div className=${'s '+(on?'on':'')}>
   </div>
   <${A} d=${1600} style=${{marginTop:100}}><div className="row" style=${{gap:36}}><span className="big y" style=${{fontSize:130}}><${N} to=${3846} on=${on} d=${1600}/></span><p className="p" style=${{maxWidth:900}}>tiendas ubicadas por su número de tienda. No se inventa ninguna coordenada.</p></div><//></div>`;
 
-/* 16 Rutas */
-const S16=({on})=>{const P=[[460,640],[150,600],[80,380],[120,250],[300,110],[470,250],[540,400],[700,300],[730,120],[860,70]];const d='M'+P.map(p=>p.join(' ')).join(' L');
+/* 16 Rutas: antes y después */
+const S16=({on})=>{const st=useStage(on,[300,2600,3200,5600,6400]);
+  const P=[[60,250],[150,80],[300,190],[220,330],[420,60],[470,280],[600,150],[560,350],[730,90],[760,300]];
+  const before=[0,4,3,8,1,7,2,9,5,6],after=[0,1,2,3,5,7,9,8,6,4];
+  const len=o=>o.slice(1).reduce((a,k,i)=>a+Math.hypot(P[k][0]-P[o[i]][0],P[k][1]-P[o[i]][1]),0);
+  const Map=({o,show,c,lbl})=>html`<div><p style=${{fontSize:26,fontWeight:700,margin:'0 0 12px',color:c}}>${lbl}</p><div style=${{background:'rgba(255,255,255,.05)',border:'2px solid rgba(255,255,255,.12)',borderRadius:24,padding:16}}><svg viewBox="0 0 820 410" style=${{width:'100%',height:330}}>
+    <path d=${'M'+o.map(k=>P[k].map(v=>v+30).join(' ')).join(' L')} fill="none" stroke=${c} strokeWidth="5" strokeLinejoin="round" pathLength="1" strokeDasharray="1" strokeDashoffset=${show?0:1} style=${{transition:'stroke-dashoffset 2.2s cubic-bezier(.65,0,.35,1)'}}/>
+    ${P.map(([x,y],k)=>html`<g key=${k}><circle cx=${x+30} cy=${y+30} r="17" fill="#fff"/><text x=${x+30} y=${y+37} textAnchor="middle" fontSize="18" fontWeight="800" fill="var(--blue)">${o.indexOf(k)+1}</text></g>`)}
+  </svg></div></div>`;
   return html`<div className=${'s '+(on?'on':'')}>
-  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) 920px',gap:40,height:'100%',alignItems:'center'}}>
-    <div><${Hd} k="Para qué sirve tanta precisión" t="Las 10 visitas de la semana, en el orden más corto"/>
-      <${A} d=${2200}><div className="big y" style=${{fontSize:200,marginTop:60}}><${N} to=${64} suf=" %" on=${on} d=${2200}/></div><p className="p" style=${{fontWeight:700}}>menos kilómetros</p><//>
-      <${A} d=${2700}><p className="p sf" style=${{marginTop:50}}>126 tiendas con faltante no tienen promotor, pero hay uno a 5 km o menos.</p><//></div>
-    <div><svg viewBox="0 0 920 700" style=${{width:920,height:700,overflow:'visible'}}>
-      <path className="draw" pathLength="1" style=${{'--d':'500ms',transitionDuration:'2.6s'}} d=${d} fill="none" stroke="var(--yel)" strokeWidth="6" strokeLinejoin="round"/>
-      ${P.map(([x,y],i)=>html`<g key=${i} className="pop" style=${{'--d':400+i*260+'ms'}}><circle cx=${x} cy=${y} r="20" fill="#fff"/><text x=${x} y=${y+8} textAnchor="middle" fontSize="20" fontWeight="800" fill="var(--blue)">${i+1}</text></g>`)}
-    </svg><p className="sm" style=${{textAlign:'right',margin:0}}>Ruta de ejemplo · acomodo ilustrativo</p></div></div></div>`};
-
+  <${Hd} k="Rutas · las 10 visitas de la semana" t="Mismas tiendas, otro orden: 64 % menos kilómetros"/>
+  <div style=${{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:50,marginTop:44}}>
+    <div style=${{opacity:st>0?1:0,transition:'opacity .6s'}}><${Map} o=${before} show=${st>0} c="var(--lav)" lbl="Hoy: el orden de costumbre"/></div>
+    <div style=${{opacity:st>2?1:0,transition:'opacity .6s'}}><${Map} o=${after} show=${st>2} c="var(--yel)" lbl="Con la ruta: el orden más corto"/></div>
+  </div>
+  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) 420px',gap:60,marginTop:40,alignItems:'center'}}>
+    <div>${[['Hoy',100,'var(--lav)',1],['Con la ruta',36,'var(--yel)',3]].map(([l,v,c,k])=>html`<div key=${l} className="row" style=${{gap:24,marginBottom:14,opacity:st>k?1:0,transition:'opacity .5s'}}><span style=${{width:160,fontSize:24,fontWeight:700}}>${l}</span><div style=${{flex:1,height:34,borderRadius:17,background:'var(--track)',position:'relative'}}><div style=${{position:'absolute',left:0,top:0,bottom:0,borderRadius:17,background:c,width:st>k?v+'%':'0%',transition:'width 1.6s cubic-bezier(.65,0,.35,1)'}}></div></div><span style=${{width:90,fontSize:22,color:'var(--soft)'}}>km</span></div>`)}</div>
+    <div style=${{opacity:st>4?1:0,transition:'opacity .8s'}}><div className="big y" style=${{fontSize:110}}>−64 %</div><p className="p" style=${{fontWeight:700}}>de kilómetros, y las 10 visitas cubren 67 % de lo que hay en juego</p></div>
+  </div>
+  <p className="src">Ruta de ejemplo con 10 tiendas; acomodo ilustrativo. 126 tiendas con faltante no tienen promotor, pero hay uno a 5 km o menos.</p></div>`};
 /* 17 Power Automate */
 const S17=({on})=>{const F=[['Cada lunes','se activa solo'],['Consulta el modelo','de Power BI'],['¿Alguna tienda pierde $1,000 o más?','si no hay, no envía'],['Correo con la lista','ordenada por dinero']];
   return html`<div className=${'s '+(on?'on':'')}>
