@@ -641,7 +641,7 @@ const V1=({on})=>html`<div className=${'s '+(on?'on':'')}>
     </div></div></div>`;
 
 const V2=({on,seen})=>html`<div className=${'s '+(on?'on':'')} style=${{padding:'70px 140px'}}>
-  <div className="row" style=${{justifyContent:'space-between',marginBottom:30}}><${A}><h2 className="t" style=${{fontSize:54}}>Las nueve piezas, <span className="y">en un solo Power BI</span></h2><//><${A} d=${300}><a className="btn no-adv" href=${BI} target="_blank" rel="noopener">Abrir en otra pestaña ↗</a><//></div>
+  <div className="row" style=${{justifyContent:'space-between',marginBottom:30}}><${A}><h2 className="t" style=${{fontSize:54}}>Así se ve, <span className="y">en vivo</span></h2><//><${A} d=${300}><a className="btn no-adv" href=${BI} target="_blank" rel="noopener">Abrir en otra pestaña ↗</a><//></div>
   <${A} c="z" d=${200}><div className="bi no-adv" style=${{height:820}}>
     ${LIVE?html`<div className="fb"><div><p style=${{fontWeight:700,margin:'0 0 10px'}}>Cargando el tablero…</p><p style=${{fontSize:20,margin:0}}>Si no aparece, usa “Abrir en otra pestaña”.</p></div></div>${seen&&html`<iframe title="Tablero Mars en Power BI" src=${BI} allowFullScreen=${true}></iframe>`}`
     :html`<img src=${PBI} alt="Tablero de Power BI, página Dirección" style=${{width:'100%',height:'100%',objectFit:'cover',objectPosition:'top'}}/>`}
