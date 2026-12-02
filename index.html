@@ -127,8 +127,8 @@ const Hd=({k,t,d=0})=>html`<${A} d=${d}>${k&&html`<p className="k">${k}</p>`}<h2
 
 /* 1 Portada */
 const S1=({on})=>html`<div className="s white ${on?'on':''}" style=${{background:'#fff'}}>
-    <img src=${MM} alt="M&M's azul" style=${{position:'absolute',left:1090,top:170,height:720,transformOrigin:'10% 100%',transform:on?'none':'translateX(800px) rotate(12deg)',opacity:on?1:0,transition:on?'transform 1.3s cubic-bezier(.3,1.25,.5,1) .7s, opacity .4s .7s':'none',zIndex:1,filter:'drop-shadow(0 30px 30px rgba(0,0,0,.12))'}}/>
-    <div style=${{position:'absolute',left:140,top:270,width:1150,zIndex:2}}>
+    <img src=${MM} alt="M&M's azul" style=${{position:'absolute',left:0,bottom:70,height:900,transformOrigin:'0% 100%',transform:on?'none':'translateX(-700px) rotate(-10deg)',opacity:on?1:0,transition:on?'transform 1.3s cubic-bezier(.3,1.25,.5,1) .7s, opacity .4s .7s':'none',zIndex:1,filter:'drop-shadow(0 30px 30px rgba(0,0,0,.12))'}}/>
+    <div style=${{position:'absolute',left:640,top:270,width:1180,zIndex:2}}>
       <${A} d=${200}><div className="big" style=${{fontSize:190,lineHeight:.9,color:'var(--blue)'}}>SMART<br/>SNACKING</div><//>
       <${A} d=${500}><div style=${{fontSize:54,fontWeight:800,color:'#f5a700',marginTop:26,letterSpacing:'-.01em'}}>DATOS PARA DOMINAR EL ANAQUEL</div><//>
       <${A} d=${800}><p style=${{fontSize:26,fontWeight:600,color:'var(--blue)',marginTop:44}}>3,516 tiendas · 34,206 tienda-producto · $279.9 M de producto Mars en anaquel</p><//>
