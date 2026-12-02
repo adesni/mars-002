@@ -3,6 +3,6 @@
 Presentación del Equipo 02 para el Reto Mars × Tec.
 
 - Completa (49 láminas): https://adesni.github.io/mars-002/
-- Pitch (29 láminas): https://adesni.github.io/mars-002/pitch.html
+- Pitch (30 láminas): https://adesni.github.io/mars-002/pitch.html
 
 Navegación: flechas del teclado o clic. F para pantalla completa.
