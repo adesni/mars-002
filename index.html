@@ -137,9 +137,9 @@ const S1=({on})=>html`<div className="s white ${on?'on':''}" style=${{background
 
 /* 2 Problema */
 const S2=({on})=>{const K=[[45.2,1,'$',' millones',' de inventario parado'],[386,0,'$',' mil',' de venta perdida cada semana'],[4.1,1,'$',' millones',' por pararse la próxima semana'],[1018,0,'','',' productos agotados en Walmart']];
-  return html`<div className=${'s '+(on?'on':'')} style=${{background:'#e9a93a'}}>
+  return html`<div className=${'s '+(on?'on':'')} style=${{background:'var(--blue)'}}>
     <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:100,height:'100%',alignItems:'center'}}>
-      <div><div><p className="k" style=${{color:'#c0181f'}}>Hablemos sobre…</p><h2 className="big" style=${{fontSize:92,lineHeight:1.02}}>La distribución de inventarios</h2></div>
+      <div><div><p className="k" style=${{color:'var(--yel)'}}>Hablemos sobre…</p><h2 className="big" style=${{fontSize:92,lineHeight:1.02}}>La distribución de inventarios</h2></div>
       <div><p className="p" style=${{marginTop:36}}>El inventario está mal repartido: en unas tiendas <b>sobra producto</b> y en otras <b>falta</b>. <b>23 %</b> del inventario en anaquel no se mueve, y <b>19 %</b> de lo que va en camino llega a donde ya sobra.</p></div></div>
       <div>${K.map(([v,dc,pre,suf,txt],i)=>html`<div><div style=${{borderBottom:'2px solid rgba(255,255,255,.55)',padding:'30px 0',fontSize:44,fontWeight:500}}><b style=${{fontSize:58,fontWeight:800}}>${pre}${fmt(v,dc)}${suf}</b>${txt}</div></div>`)}</div>
     </div></div>`};
@@ -762,7 +762,7 @@ const V7=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid
     <${A} d=${1700} style=${{marginTop:70}}><${Brand} size=${80}/><p className="sf" style=${{fontSize:28,margin:'8px 0 0'}}>Retail Intelligence · del dato a la decisión</p><//></div></div>`;
 
 const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,S6,S7,S8,S9a,S9,S10,S11,S12,S13,S14,S15,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,S31b,S32];
-const SHORT=[S1,S2,S3,S4,H1,F3,H3,S5,S10,R1,V2,S14,S28,V1,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,S31b,S32];
+const SHORT=[S1,S2,H1,F3,H3,S3,S4,S5,S10,R1,V2,S14,S28,V1,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,S31b,S32];
 const SL=/pitch|corta/i.test(location.pathname)?SHORT:FULL;
 const BIi=SL.indexOf(V2);
 
