@@ -311,17 +311,26 @@ const R1=({on})=>{const st=useStage(on,[200,450,700,950,1200,1450,1700,1950,2200
     <div className="big y" style=${{fontSize:44,marginTop:10,whiteSpace:'nowrap'}}>${n}</div><p style=${{fontSize:16,margin:'2px 0 0'}}>${l}</p></div></div>`)}</div>
 </div>`};
 /* 5 Propuesta */
-const S5=({on})=>{const St=[['Tiendas agrupadas','6 gemelas · 10 % de error por estado'],['Referencia de sus pares','158 fuera de anaquel · 942 para crecer'],['Estimar la necesidad','Demanda esperada − inventario útil'],['Recomendar acción','1,081 surtir · 5,048 frenar']];
+const S5=({on})=>{const st=useStage(on,[300,1000,1700,2400,3300]);const Y='#ffe14d',L='#8f93f2',W='#fff';
+  const V=[
+    html`<svg viewBox="-60 -55 120 110">${[0,1,2,3,4,5].map(k=>{const a=-Math.PI/2+k*Math.PI/3;return html`<g key=${k}><line x1="0" y1="0" x2=${Math.cos(a)*40} y2=${Math.sin(a)*40} stroke=${L} strokeWidth="2.5"/><circle cx=${Math.cos(a)*40} cy=${Math.sin(a)*40} r="10" fill=${W}/></g>`})}<circle r="16" fill=${Y}/></svg>`,
+    html`<svg viewBox="0 0 200 110"><text x="10" y="22" fill=${L} fontSize="13" fontWeight="600">Sus gemelas</text><rect x="10" y="30" width="180" height="20" rx="10" fill=${W}/><text x="10" y="74" fill=${L} fontSize="13" fontWeight="600">Esta tienda</text><rect x="10" y="82" width="180" height="20" rx="10" fill="#2a2ab8"/><rect x="10" y="82" width="40" height="20" rx="10" fill=${Y}/></svg>`,
+    html`<svg viewBox="0 0 200 110"><rect x="10" y="12" width="180" height="22" rx="11" fill=${W}/><rect x="10" y="44" width="110" height="22" rx="11" fill=${L}/><rect x="120" y="76" width="70" height="22" rx="11" fill=${Y}/><line x1="120" y1="8" x2="120" y2="102" stroke=${W} strokeWidth="2" strokeDasharray="4 4"/></svg>`,
+    html`<svg viewBox="0 0 200 110"><rect x="10" y="14" width="180" height="36" rx="18" fill=${Y}/><text x="100" y="38" textAnchor="middle" fontSize="17" fontWeight="800" fill="#0a0a9e">Surtir 1,081</text><rect x="10" y="62" width="180" height="36" rx="18" fill="none" stroke=${W} strokeWidth="3"/><text x="100" y="86" textAnchor="middle" fontSize="17" fontWeight="800" fill=${W}>Frenar 5,048</text></svg>`];
+  const T=[['Agrupar','Cada tienda con sus 6 gemelas'],['Comparar','¿Vende como sus gemelas?'],['Estimar','Venta esperada − inventario útil'],['Actuar','Una acción para el promotor']];
   return html`<div className=${'s '+(on?'on':'')}>
-    <${Hd} k="Nuestra propuesta" t=${html`Reabastecimiento <span className="y">inteligente</span>`}/>
-    <${A} d=${200}><p className="p sf" style=${{marginTop:24,maxWidth:1200}}>Mandar a cada tienda lo que su venta necesita y decirle al promotor qué hacer en cada visita.</p><//>
-    <div style=${{position:'relative',display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:40,marginTop:90}}>
-      <svg style=${{position:'absolute',left:0,right:0,top:56,width:'100%',height:6,overflow:'visible'}} viewBox="0 0 1640 6" preserveAspectRatio="none"><line className="draw" style=${{'--d':'400ms'}} pathLength="1" x1="60" y1="3" x2="1580" y2="3" stroke="var(--yel)" strokeWidth="4"/></svg>
-      ${St.map(([t,s],i)=>html`<${A} key=${t} d=${500+i*350}><div style=${{width:112,height:112,borderRadius:56,background:i===3?'var(--yel)':'#fff',color:'var(--blue)',display:'grid',placeItems:'center',fontSize:46,fontWeight:800,position:'relative'}}>${i+1}</div><h3 style=${{fontSize:34,margin:'30px 0 12px'}}>${t}</h3><p className="sm" style=${{fontSize:26,margin:0}}>${s}</p><//>`)}
-    </div>
-    <${A} d=${2100} style=${{position:'absolute',left:140,bottom:110}}><div className="row" style=${{gap:28,fontSize:34,fontWeight:600}}>La venta perdida baja de <b className="big" style=${{fontSize:84}}>$386 mil</b><span style=${{fontSize:60}}>→</span><b className="big y" style=${{fontSize:84}}>$<${N} to=${192} on=${on} d=${2300}/> mil</b> por semana</div><//>
-  </div>`};
-
+  <${Hd} k="Nuestra propuesta" t=${html`Reabastecimiento <span className="y">inteligente</span>`}/>
+  <${A} d=${150}><p className="p sf" style=${{marginTop:16,maxWidth:1300}}>Mandar a cada tienda lo que su venta necesita y decirle al promotor qué hacer en cada visita.</p><//>
+  <div style=${{display:'grid',gridTemplateColumns:'1fr 50px 1fr 50px 1fr 50px 1fr',alignItems:'center',marginTop:50}}>
+    ${T.map(([t,d],k)=>html`${k>0&&html`<div key=${'ar'+k} style=${{textAlign:'center',fontSize:44,fontWeight:800,color:'var(--yel)',opacity:st>k?1:0,transition:'opacity .5s'}}>→</div>`}<div key=${t} className="card" style=${{padding:'26px 26px 28px',minHeight:330,opacity:st>k?1:0,transform:st>k?'none':'translateY(30px)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)',borderTop:'6px solid '+(k===3?'var(--yel)':'rgba(255,255,255,.25)')}}>
+      <div className="row" style=${{gap:12}}><span style=${{width:40,height:40,borderRadius:20,background:k===3?'var(--yel)':'#fff',color:'var(--blue)',display:'grid',placeItems:'center',fontWeight:800,fontSize:20}}>${k+1}</span><span style=${{fontSize:30,fontWeight:800}}>${t}</span></div>
+      <div className="vis" style=${{height:130,margin:'20px 0 14px'}}>${V[k]}</div>
+      <p style=${{fontSize:20,margin:0,color:'var(--soft)'}}>${d}</p></div>`)}
+  </div>
+  <div style=${{display:'grid',gridTemplateColumns:'420px minmax(0,1fr)',gap:40,alignItems:'center',marginTop:56,opacity:st>4?1:0,transition:'opacity .6s'}}>
+    <p className="p" style=${{fontWeight:700,fontSize:32}}>Venta perdida por semana</p>
+    <div>${[['Hoy',386,'#fff'],['Con la propuesta',192,'var(--yel)']].map(([l,v,c],k)=>html`<div key=${l} className="row" style=${{gap:20,marginBottom:12}}><span style=${{width:230,fontSize:22,fontWeight:600}}>${l}</span><div style=${{height:34,borderRadius:17,background:c,width:st>4?v/386*640:0,transition:'width 1.6s cubic-bezier(.65,0,.35,1) '+(k*400)+'ms'}}></div><b className="big" style=${{fontSize:44,color:c,whiteSpace:'nowrap'}}>$${v} mil</b></div>`)}</div>
+  </div></div>`};
 /* 6 Datos de Mars */
 const S6=({on})=>html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="Todo parte de los datos de Mars" t="Un mes de sell-out, tienda por tienda"/>
