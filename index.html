@@ -6,7 +6,7 @@
 <title>Mars Smart Snacking</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Outfit:wght@500;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a pitch deck shown to Mars, the numbers tell the story
    IDEA a Figma prototype of their own Canva deck, every chart built from its data
@@ -87,6 +87,7 @@ html,body{height:100%;margin:0;background:var(--deep);color:var(--ink);font-fami
 .on .rows{animation:rowsUp 14s linear infinite}
 @keyframes rowsUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 .typing{border-right:3px solid var(--blue);white-space:nowrap;overflow:hidden}
+.vis svg{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -290,23 +291,24 @@ const H4=({on})=>html`<div className=${'s '+(on?'on':'')}>
 
 /* R Resumen de innovaciones */
 const R1=({on})=>{const st=useStage(on,[200,500,800,1100,1400,1700,2000,2300]);
-  const T=[['Datos cruzados','Base de Mars + 5.3 M registros de gasto (ENIGH) + 1.28 M comercios (DENUE) + 14.3 M reseñas','38 / 38','cifras de control coinciden'],
-    ['Tiendas gemelas','Cada tienda contra sus 6 más parecidas, no contra el promedio','76 → 10 %','error al estimar la venta por estado'],
-    ['Lo que revelan','Producto que no llega al anaquel y productos que sus gemelas sí venden','158 · 942','casos fantasma · tiendas para crecer'],
-    ['Ubicación y rutas','Cada tienda con su punto en el mapa (INEGI) y las visitas en el orden más corto','−64 %','kilómetros en la ruta semanal'],
-    ['Calificación 0–100','Surtido, inventario, producto parado y envíos; debajo de 90 entra a la lista','316','tiendas A en la lista de trabajo'],
-    ['Alertas automáticas','Power Automate revisa cada lunes y manda la lista ordenada por dinero','59','tiendas = 81 % de la venta perdida'],
-    ['Simulador del JBP','Las 13 semanas jugadas 100 veces: seguir igual contra mandar lo justo','$192 mil','perdidos por semana (hoy $386 mil)'],
-    ['Radar de lanzamientos','Embeddings (CLIP) comparan un concepto con 4,000 productos y sus reseñas','≈ 5,000','piezas por semana, Brisa de Menta']];
+  const Y='#ffe14d',L='#8f93f2',W='#fff';
+  const V=[
+    html`<svg viewBox="0 0 200 110"><circle cx="60" cy="55" r="34" fill=${W} opacity=".9"/><circle cx="100" cy="55" r="34" fill=${L} opacity=".85"/><circle cx="140" cy="55" r="34" fill=${Y} opacity=".85"/><circle cx="100" cy="55" r="12" fill="#0a0a9e"/></svg>`,
+    html`<svg viewBox="-60 -55 120 110">${[0,1,2,3,4,5].map(k=>{const a=-Math.PI/2+k*Math.PI/3;return html`<g key=${k}><line x1="0" y1="0" x2=${Math.cos(a)*40} y2=${Math.sin(a)*40} stroke=${L} strokeWidth="2"/><circle cx=${Math.cos(a)*40} cy=${Math.sin(a)*40} r="9" fill=${W}/></g>`})}<circle r="15" fill=${Y}/></svg>`,
+    html`<svg viewBox="0 0 200 110">${[0,1,2,3,4,5,6,7].map(k=>{const x=18+(k%4)*44,y=14+Math.floor(k/4)*46,h=k===5||k===2;return html`<rect key=${k} x=${x} y=${y} width="36" height="36" rx="7" fill=${h?'none':W} stroke=${h?Y:'none'} strokeWidth="3" strokeDasharray=${h?'6 4':'0'}/>`})}<line x1="10" y1="56" x2="190" y2="56" stroke=${L} strokeWidth="3"/><line x1="10" y1="102" x2="190" y2="102" stroke=${L} strokeWidth="3"/></svg>`,
+    html`<svg viewBox="0 0 200 110"><path d="M20 85 L60 30 L95 60 L135 25 L180 70" fill="none" stroke=${Y} strokeWidth="5" strokeLinejoin="round"/>${[[20,85],[60,30],[95,60],[135,25],[180,70]].map(([x,y],k)=>html`<circle key=${k} cx=${x} cy=${y} r="8" fill=${W}/>`)}</svg>`,
+    html`<svg viewBox="-60 -55 120 110"><circle r="40" fill="none" stroke="#2a2ab8" strokeWidth="12"/><circle r="40" fill="none" stroke=${Y} strokeWidth="12" strokeLinecap="round" strokeDasharray=${2*Math.PI*40} strokeDashoffset=${2*Math.PI*40*.19} transform="rotate(-90)"/><text y="8" textAnchor="middle" fill=${W} fontSize="24" fontWeight="800">81</text></svg>`,
+    html`<svg viewBox="0 0 200 110"><rect x="18" y="22" width="54" height="62" rx="8" fill=${W}/><rect x="18" y="22" width="54" height="18" rx="8" fill=${Y}/><text x="45" y="70" textAnchor="middle" fontSize="16" fontWeight="800" fill="#0a0a9e">LUN</text><path d="M85 53 L110 53" stroke=${L} strokeWidth="4"/><path d="M104 45 L114 53 L104 61" fill="none" stroke=${L} strokeWidth="4"/><rect x="125" y="28" width="62" height="50" rx="6" fill=${W}/><path d="M125 30 L156 56 L187 30" fill="none" stroke="#0a0a9e" strokeWidth="4"/></svg>`,
+    html`<svg viewBox="0 0 200 110">${[[386,W,'Hoy'],[736,L,'Igual'],[192,Y,'Plan']].map(([v,c],k)=>html`<rect key=${k} x=${30+k*55} y=${100-v/736*85} width="38" height=${v/736*85} rx="6" fill=${c}/>`)}<line x1="15" y1="100" x2="190" y2="100" stroke=${L} strokeWidth="2"/></svg>`,
+    html`<svg viewBox="-60 -55 120 110">${Array.from({length:10},(_,k)=>{const a=k*Math.PI/5+.3,d=26+(k%3)*9;return html`<g key=${k}><line x1="0" y1="0" x2=${Math.cos(a)*d} y2=${Math.sin(a)*d} stroke=${Y} strokeWidth="1.5"/><circle cx=${Math.cos(a)*d} cy=${Math.sin(a)*d} r="5" fill=${W}/></g>`})}<circle r="11" fill=${Y} stroke="#0a0a9e" strokeWidth="3"/></svg>`];
+  const T=[['Datos cruzados','Mars + INEGI + 14.3 M reseñas','38/38','cifras de control coinciden'],['Tiendas gemelas','cada tienda vs sus 6 más parecidas','76→10 %','error por estado'],['Lo que revelan','fantasma y huecos en anaquel','158 · 942','casos · tiendas para crecer'],['Ubicación y rutas','cada tienda en su punto exacto','−64 %','kilómetros'],['Calificación 0–100','debajo de 90 entra a la lista','316','tiendas A en la lista'],['Alertas automáticas','Power Automate cada lunes','59','tiendas = 81 % de lo perdido'],['Simulador del JBP','13 semanas, 100 veces','$192 mil','perdidos/sem (hoy $386 mil)'],['Radar de lanzamientos','embeddings vs 4,000 productos','≈ 5,000','piezas/sem, Brisa de Menta']];
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="Lo que hay detrás del tablero" t=${html`Ocho piezas, <span className="y">un solo tablero</span>`}/>
-  <div style=${{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:24,marginTop:50}}>${T.map(([t,d,n,l],k)=>html`<div key=${t} className="card" style=${{padding:'26px 26px 24px',minHeight:330,display:'flex',flexDirection:'column',opacity:st>k?1:0,transform:st>k?'none':'translateY(30px)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)',borderTop:'6px solid '+(k===1?'var(--yel)':'rgba(255,255,255,.25)')}}>
-    <p style=${{fontSize:16,fontWeight:700,color:'var(--soft)',margin:0}}>${String(k+1).padStart(2,'0')}</p>
-    <p style=${{fontSize:27,fontWeight:800,margin:'6px 0 8px',lineHeight:1.15}}>${t}</p>
-    <p style=${{fontSize:18,margin:0,color:'var(--soft)',lineHeight:1.35,flex:1}}>${d}</p>
-    <div className="big y" style=${{fontSize:50,marginTop:16,whiteSpace:'nowrap'}}>${n}</div><p style=${{fontSize:17,margin:'4px 0 0',lineHeight:1.3}}>${l}</p></div>`)}</div>
+  <div style=${{display:'grid',gridTemplateColumns:'repeat(4,minmax(0,1fr))',gap:24,marginTop:44}}>${T.map(([t,d,n,l],k)=>html`<div key=${t} className="card" style=${{padding:'22px 24px',minHeight:340,opacity:st>k?1:0,transform:st>k?'none':'translateY(30px) scale(.97)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
+    <div style=${{height:120,display:'flex',alignItems:'center'}}><div className="vis" style=${{width:'100%',height:110}}>${V[k]}</div></div>
+    <p style=${{fontSize:26,fontWeight:800,margin:'12px 0 2px',lineHeight:1.15}}>${t}</p><p style=${{fontSize:17,margin:0,color:'var(--soft)'}}>${d}</p>
+    <div className="big y" style=${{fontSize:48,marginTop:14,whiteSpace:'nowrap'}}>${n}</div><p style=${{fontSize:17,margin:'2px 0 0'}}>${l}</p></div>`)}</div>
   <p className="src">Nada es inventado: datos de Mars, INEGI y fuentes académicas citadas. El radar y el simulador son estimaciones que valida el piloto.</p></div>`};
-
 /* 5 Propuesta */
 const S5=({on})=>{const St=[['Tiendas agrupadas','6 gemelas · 10 % de error por estado'],['Referencia de sus pares','158 fuera de anaquel · 942 para crecer'],['Estimar la necesidad','Demanda esperada − inventario útil'],['Recomendar acción','1,081 surtir · 5,048 frenar']];
   return html`<div className=${'s '+(on?'on':'')}>
@@ -656,62 +658,88 @@ const V5=({on})=>{const st=useStage(on,[300,1100,1900,2700]);const B=[['La misma
 const V6=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
   <div><${A} d=${200}><div className="big" style=${{fontSize:110,lineHeight:1.15}}>Cada nivel ve solo</div><//><${A} d=${800}><div className="big y" style=${{fontSize:110,lineHeight:1.15}}>lo que le toca decidir.</div><//></div></div>`;
 
-const NAV=['Dirección · Management','Regional · Middle management','Operación · Operations','CPFR · Cadenas','Simulador del plan · Todos','Pregúntale a la base · Todos'];
-const Shell=({on,sel,tag,cap,children})=>html`<div className=${'s '+(on?'on':'')}>
-  <div className="app"><div className="side"><div style=${{fontSize:40,fontWeight:800,lineHeight:1}}>MARS<span className="y">.</span></div><p style=${{fontSize:14,letterSpacing:'.14em',fontWeight:700,margin:'6px 0 28px',color:'var(--soft)'}}>RETAIL INTELLIGENCE</p>
-    ${NAV.map((n,i)=>html`<span key=${n} className=${'nav'+(on&&i===sel?' sel':'')}>${n}</span>`)}
-    <p style=${{fontSize:16,color:'var(--soft)',marginTop:40,lineHeight:1.4}}>El Power BI muestra qué pasa. Aquí: qué hacer, con la misma base.</p></div>
-    <div className="main">${children}</div></div>
-  <div className="cap a" style=${{'--d':'1400ms'}}><span className="k y" style=${{margin:0}}>${tag}</span><span style=${{fontSize:34,fontWeight:700}}>${cap}</span></div></div>`;
-const Ttl=({t,sub})=>html`<h3 style=${{fontSize:46,fontWeight:800,margin:'0 0 6px'}}>${t}</h3><p style=${{fontSize:16,color:'#6b6f93',margin:'0 0 24px'}}>${sub||'Misma base que el Power BI · Todo en GSV (lo que cobra Mars a la cadena)'}</p>`;
+const NAV=['🏢 Dirección · Management','🗺️ Regional · Middle management','🚚 Operación · Operations','🤝 CPFR · Cadenas','🎛️ Simulador del plan · Todos','🤖 Pregúntale a la base · Todos'];
+const INK='#0b0b45',LINE='#dde0f2',DOT={'🔴':'#e5484d','🟠':'#f5a524','🟢':'#1fa37a'};
+const Shell=({on,sel,tag,cap,children,scroll=0})=>html`<div className=${'s '+(on?'on':'')}>
+  <div className="app" style=${{fontFamily:"'DM Sans',sans-serif",background:'#f2f3fa',color:INK,gridTemplateColumns:'300px minmax(0,1fr)',bottom:140}}>
+    <div className="side" style=${{background:'#0000a0',padding:'30px 22px',display:'flex',flexDirection:'column'}}>
+      <div style=${{fontFamily:'Outfit',fontSize:38,fontWeight:800,lineHeight:1}}>MARS<span style=${{color:'var(--yel)'}}>.</span></div>
+      <p style=${{fontSize:11,letterSpacing:'.16em',fontWeight:700,margin:'6px 0 26px',color:'#c9cbff'}}>RETAIL INTELLIGENCE</p>
+      ${NAV.map((n,i)=>html`<span key=${n} style=${{display:'block',padding:'8px 12px',margin:'3px 0',borderRadius:10,fontSize:15,fontWeight:on&&i===sel?700:500,background:on&&i===sel?'var(--yel)':'transparent',color:on&&i===sel?'#0000a0':'#fff',transition:'background .5s,color .5s'}}>${n}</span>`)}
+      <div style=${{borderTop:'1px solid rgba(255,255,255,.2)',margin:'22px 0 16px'}}></div>
+      <p style=${{fontSize:13,color:'#c9cbff',lineHeight:1.45,margin:0}}>El Power BI muestra <b style=${{color:'#fff'}}>qué pasa</b>. Aquí: <b style=${{color:'#fff'}}>qué hacer</b>, con la misma base.</p>
+      ${['🔄 Actualizar ahora','›  Probar con otro Excel'].map(b=>html`<span key=${b} style=${{display:'block',border:'1px solid rgba(255,255,255,.35)',borderRadius:10,padding:'8px 12px',marginTop:12,fontSize:13,textAlign:'center'}}>${b}</span>`)}
+      <p style=${{fontSize:13,margin:'16px 0 0',color:'#c9cbff'}}>👤 Usuario Demo</p></div>
+    <div style=${{overflow:'hidden',position:'relative'}}><div style=${{padding:'34px 44px',transform:on?'translateY(-'+scroll+'px)':'none',transition:on?'transform 5s cubic-bezier(.45,0,.25,1) 2.4s':'none'}}>${children}</div></div></div>
+  <div className="cap a" style=${{'--d':'1200ms'}}><span className="k y" style=${{margin:0}}>${tag}</span><span style=${{fontSize:34,fontWeight:700}}>${cap}</span></div></div>`;
+const Head=({t,sel})=>html`<div className="row" style=${{gap:12,alignItems:'center'}}><h3 style=${{fontFamily:'Outfit',fontSize:44,fontWeight:800,margin:0,color:INK}}>${t}</h3><span style=${{background:'#1fa37a',color:'#fff',fontFamily:'Outfit',fontWeight:700,fontSize:12,borderRadius:99,padding:'3px 10px'}}>● EN VIVO</span></div>
+  <p style=${{fontSize:13,color:'#6b6f93',margin:'6px 0 16px'}}>Misma base que el Power BI · Google Drive «Mars_PowerBI_modelo.xlsx» · actualizada el 29/11/2026 a las 00:33 · Todo en GSV (lo que cobra Mars a la cadena)</p>
+  ${sel&&html`<p style=${{fontSize:14,margin:'0 0 6px'}}>${sel[0]}</p><div style=${{background:'#fff',border:'1px solid '+LINE,borderRadius:10,padding:'9px 14px',fontSize:15,marginBottom:18,display:'flex',justifyContent:'space-between'}}><span>${sel[1]}</span><span>⌄</span></div>`}`;
+const Hero=({k,t,sub})=>html`<div style=${{background:'#0000a0',color:'#fff',borderRadius:18,padding:'22px 28px',marginBottom:16}}><p style=${{fontFamily:'Outfit',fontSize:13,fontWeight:700,letterSpacing:'.12em',margin:0,color:'#c9cbff'}}>${k}</p><p style=${{fontFamily:'Outfit',fontSize:32,fontWeight:800,margin:'6px 0'}}>${t}</p><p style=${{fontSize:15,margin:0,color:'#dfe0ff'}}>${sub}</p></div>`;
+const Metrics=({m})=>html`<div style=${{display:'grid',gridTemplateColumns:'repeat('+m.length+',minmax(0,1fr))',gap:14,marginBottom:16}}>${m.map(([l,v,d])=>html`<div key=${l} style=${{background:'#fff',border:'1px solid '+LINE,borderRadius:18,padding:'14px 18px'}}><p style=${{fontSize:12,fontWeight:700,letterSpacing:'.08em',color:'#6b6f93',margin:0}}>${l}</p><p style=${{fontFamily:'Outfit',fontSize:34,fontWeight:800,margin:'2px 0'}}>${v}</p><p style=${{fontSize:13,color:'#6b6f93',margin:0}}>${d}</p></div>`)}</div>`;
+const Brief=()=>html`<div className="row" style=${{gap:18,margin:'4px 0 18px'}}><span style=${{background:'#0000a0',color:'#fff',borderRadius:10,padding:'8px 16px',fontSize:14,fontWeight:700}}>📝 Generar briefing</span><span style=${{fontSize:13,color:'#6b6f93'}}>Resumen de 5 líneas para esta área, escrito por IA solo con los datos de abajo.</span></div>`;
+const Cards=({list})=>html`${list.map(([e,t,b,si,c])=>html`<div key=${t} style=${{background:'#fff',borderRadius:16,borderLeft:'7px solid '+DOT[e],padding:'12px 16px',marginBottom:12}}><p style=${{fontWeight:700,fontSize:16,margin:'0 0 4px'}}>${e} ${t}</p><p style=${{fontSize:14,margin:0,lineHeight:1.4}}>${b}</p>${si&&html`<p style=${{background:'#fff8cc',borderRadius:8,padding:'4px 8px',fontSize:13,margin:'8px 0 0'}}>⏭️ <b>Si no se actúa:</b> ${si}</p>`}<p style=${{fontSize:12,color:'#6b6f93',margin:'6px 0 0'}}>Confianza: ${c}</p></div>`)}`;
+const Two=({r,a})=>html`<div style=${{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:22}}><div><p style=${{fontFamily:'Outfit',fontSize:22,fontWeight:800,margin:'0 0 10px'}}>🚨 Riesgos clave</p><${Cards} list=${r}/></div><div><p style=${{fontFamily:'Outfit',fontSize:22,fontWeight:800,margin:'0 0 10px'}}>🔔 Alertas</p><${Cards} list=${a}/></div></div>`;
+const Sec=({t,children})=>html`<p style=${{fontFamily:'Outfit',fontSize:22,fontWeight:800,margin:'20px 0 10px'}}>${t}</p>${children}`;
 
-const P1=({on})=>{const D=[['Mandar a cada tienda solo lo que vende','Inventario −$59.5 M · venta perdida −$7.1 M (13 sem)'],['Surtir primero en tiendas que no pueden fallar','203 tiendas A · $250 mil/semana'],['Dar cobertura de promotor a tiendas candidatas','55 tiendas sin promotor']];
-  return html`<${Shell} on=${on} sel=${0} tag="Dirección" cap="Tres decisiones, con su impacto en pesos y dónde pegan más">
-  <${Ttl} t="Dirección"/>
-  <div style=${{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:18,marginBottom:22}}>
-    <${A} d=${300}><div className="mini"><b style=${{fontSize:21}}>$9.6 M parados arriba de la meta</b><p style=${{fontSize:16,margin:'6px 0 0'}}>Hay $45.2 M de producto que no se mueve: 25 % de lo que hay en tienda (meta 20 %). Walmart concentra 52 %.</p></div><//>
-    <${A} d=${500}><div className="mini"><b style=${{fontSize:21}}>Se pierden $386 mil de venta cada semana</b><p style=${{fontSize:16,margin:'6px 0 0'}}>Falta producto que sí se vende en 776 tiendas. 203 son tiendas que no pueden fallar.</p></div><//></div>
-  <p style=${{fontSize:24,fontWeight:800,margin:'0 0 14px'}}>Decisiones del periodo</p>
-  <div style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:18}}>${D.map(([a,b],i)=>html`<${A} key=${a} d=${800+i*350}><div style=${{background:'#fff',borderRadius:16,padding:'20px 22px',borderTop:'6px solid var(--yel)',minHeight:200}}><p style=${{fontSize:14,fontWeight:700,color:'#6b6f93',margin:0}}>DECISIÓN ${i+1}</p><p style=${{fontSize:22,fontWeight:800,margin:'8px 0 10px'}}>${a}</p><p style=${{fontSize:18,fontWeight:700,color:'var(--blue)',margin:0}}>${b}</p></div><//>`)}</div><//>`};
+const P1=({on})=>html`<${Shell} on=${on} sel=${0} tag="Dirección" cap="Tres decisiones, con su impacto en pesos y dónde pegan más" scroll=${560}>
+  <${Head} t="Dirección" sel=${['Cadena','Todas']}/>
+  <${Hero} k="LA DECISIÓN DE ESTE PERIODO · TODAS" t="Mandar a cada tienda solo lo que vende" sub="Inventario −$59.5 M · venta perdida −$7.1 M (13 sem) contra seguir mandando igual. Responsable: Dirección comercial + CPFR."/>
+  <${Metrics} m=${[['PARADO HOY','$45.2 M','25 % del valor · meta 20 %'],['SE PIERDE CADA SEMANA','$386 mil','3.1 % de la venta · 776 tiendas'],['POR PARARSE','$4.1 M','producto que hoy se vende'],['DISPONIBILIDAD','94.3 %','meta 94 %']]}/>
+  <${Brief}/>
+  <${Two} r=${[['🔴','$9.6 M parados arriba de la meta','Hay $45.2 M de producto que no se mueve: 25 % de lo que hay en tienda (meta 20 %). Walmart concentra 52 % del total.','Si se sigue mandando igual, en 13 semanas el inventario llega a $172.8 M (con el plan, $113.4 M).','Alta'],['🔴','Se pierden $386 mil de venta cada semana','Falta producto que sí se vende en 776 tiendas (3.1 % de la venta). 203 de ellas son tiendas que no pueden fallar (clase A).','En 13 semanas: $9.6 M si se sigue igual vs. $2.5 M con el plan.','Alta']]} a=${[['🟠','$12.3 M en producto nuevo sin historia de venta','No se puede saber todavía si se vende: revisar en 2 a 3 semanas antes de decidir si se sigue mandando.',null,'Alta'],['🟠','Yucatán vende 51 % de lo que le toca','Hay tiendas, pero la venta es baja: faltan $274 mil por semana. Otros estados en la misma situación: Campeche, Colima.',null,'Media'],['🟢','Disponibilidad 94.3 %, arriba de la meta de 94 %','El problema principal no es que falte, sino que sobra.',null,'Alta']]}/>
+  <${Sec} t="✅ Decisiones del periodo"><div style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:14}}>${[['Mandar a cada tienda solo lo que vende (plan de envíos)','Inventario −$59.5 M · venta perdida −$7.1 M (13 sem)','Dirección comercial + CPFR'],['Surtir primero en tiendas que no pueden fallar','203 tiendas A · $250 mil/semana','Gerentes regionales'],['Dar cobertura de promotor a tiendas candidatas','55 tiendas sin promotor','Dirección de ventas (Route-to-market)']].map(([t,n,q],i)=>html`<div key=${t} style=${{background:'#fff',borderRadius:16,borderTop:'5px solid var(--yel)',padding:'14px 16px'}}><p style=${{fontSize:12,fontWeight:700,color:'#6b6f93',margin:0}}>DECISIÓN ${i+1}</p><p style=${{fontWeight:700,fontSize:16,margin:'6px 0'}}>${t}</p><p style=${{fontWeight:700,fontSize:15,color:'#0000a0',margin:'0 0 6px'}}>${n}</p><p style=${{fontSize:13,margin:0}}><b>Quién:</b> ${q}</p></div>`)}</div><//>
+<//>`;
 
-const P2=({on})=>html`<${Shell} on=${on} sel=${1} tag="Regional" cap="Qué tiendas y ejecutivos atender primero">
-  <${Ttl} t="Regional"/>
-  <${A} d=${300}><div className="hero"><p style=${{fontSize:15,fontWeight:700,letterSpacing:'.1em',margin:0,opacity:.85}}>REGIONAL AN2 · 421 TIENDAS</p><p style=${{fontSize:40,fontWeight:800,margin:'8px 0'}}>Surtir <span className="y">140 productos</span> y frenar <span className="y">1,288 envíos</span></p><p style=${{fontSize:18,margin:0,opacity:.85}}>$9.9 M parados (44 % de su valor; país 25 %) · $74 mil se pierden cada semana</p></div><//>
-  <div style=${{display:'grid',gridTemplateColumns:'repeat(2,minmax(0,1fr))',gap:18,marginTop:22}}>
-    <${A} d=${700}><div className="mini"><b style=${{fontSize:21}}>AN2: más producto detenido de lo esperado</b><p style=${{fontSize:16,margin:'6px 0 0'}}>Riesgo clave de la regional.</p></div><//>
-    <${A} d=${900}><div className="mini" style=${{borderLeftColor:'#f5a700'}}><b style=${{fontSize:21}}>35 casos de producto que no llega al anaquel</b><p style=${{fontSize:16,margin:'6px 0 0'}}>El sistema dice que hay, pero no se vende: buscar en bodega o corregir inventario.</p></div><//></div>
-  <${A} d=${1200}><p style=${{fontSize:24,fontWeight:800,margin:'26px 0 6px'}}>Lista para ejecutar: tienda por tienda</p><p style=${{fontSize:18,margin:0}}><b>1,428 renglones en 367 tiendas</b> · de lo que más vale a lo que menos</p><//><//>`;
+const P2=({on})=>html`<${Shell} on=${on} sel=${1} tag="Regional" cap="Qué tiendas y ejecutivos atender primero" scroll=${330}>
+  <${Head} t="Regional" sel=${['Regional','Todas']}/>
+  <${Hero} k="REGIONAL TODAS · 3,516 TIENDAS" t=${html`Surtir <span style=${{color:'var(--yel)'}}>1,081 productos</span> y frenar <span style=${{color:'var(--yel)'}}>5,048 envíos</span>`} sub="$45.2 M parados (25 % de su valor; país 25 %) · $386 mil se pierden cada semana."/>
+  <${Brief}/>
+  <${Two} r=${[['🔴','AN2 tiene más producto detenido de lo esperado','1.11 veces lo normal (416 tiendas, 10 ejecutivos). Empezar a frenar envíos ahí.',null,'Alta'],['🔴','203 tiendas que no pueden fallar tienen producto por surtir','Pierden $250 mil por semana. Son clase A: van primero en la ruta.',null,'Alta'],['🟠','10 tiendas tienen 8 % del dinero parado',"Atender esas 10 resuelve una parte grande del problema: Sam's Club Las Plazas Querétaro ($459 mil), Sam's Club Salina Cruz II ($425 mil), Sam's Club Poza Rica ($407 mil).",null,'Alta']]} a=${[['🔴','158 casos de producto que no llega al anaquel','El sistema dice que hay, pero no se vende (49 casi seguros). Buscar en bodega o corregir inventario fantasma.',null,'Alta en los casi seguros'],['🟠','756 productos con 50 % o más de probabilidad de agotarse','En 542 tiendas. Venta en riesgo $625 mil/semana.',null,'Media: predicción del modelo'],['🟠','490 productos con aviso de pararse la próxima semana','Valor en riesgo $509 mil. Revisarlos en la visita antes de que se detengan.',null,'Media: se cumplen 33 a 49 de cada 100']]}/>
+  <${Sec} t="📋 Lista para ejecutar: tienda por tienda"><p style=${{fontSize:15,margin:0}}><b>6,129 renglones en 2,326 tiendas</b> · de lo que más vale a lo que menos</p><//>
+<//>`;
 
-const P3=({on})=>{const R=[['Bolsa Candy Mix','Avisar que no manden más','vende 2.0/sem, tiene 115','$19 mil'],['Tubo Avellana','Avisar que no manden más','vende 1.0/sem, tiene 24','$265'],['Tubo José Cuervo','Surtir y ver si sube','vende 0.2/sem, tiene 0 · mandar 12 pzs','—'],['Tubo Turín Zero','Surtir y ver si sube','vende 0.0/sem, tiene 0','—']];
-  return html`<${Shell} on=${on} sel=${2} tag="Operación" cap="La ruta de la semana, parada por parada">
-  <${Ttl} t="Operación"/>
-  <${A} d=${300}><div className="hero"><p style=${{fontSize:15,fontWeight:700,letterSpacing:'.1em',margin:0,opacity:.85}}>PLAN DE LA SEMANA · EJECUTIVO 14 · 48 TIENDAS A CARGO</p><p style=${{fontSize:40,fontWeight:800,margin:'8px 0'}}>32 tareas en 10 paradas</p><p style=${{fontSize:18,margin:0,opacity:.85}}><b>10 visitas en 20 km</b> · cubren 60 % de lo que está en juego</p></div><//>
-  <${A} d=${800}><div style=${{background:'#fff',borderRadius:16,padding:'18px 24px',marginTop:22}}><p style=${{fontSize:19,fontWeight:700,margin:'0 0 10px'}}>01 · Bodega Aurrerá Bolívar (Walmart) — 4 tareas</p>
-    <table style=${{width:'100%',borderCollapse:'collapse',fontSize:17}}><thead><tr style=${{color:'#6b6f93',textAlign:'left'}}><th>Producto</th><th>Qué hacer</th><th>Detalle</th><th style=${{textAlign:'right'}}>Valor (GSV)</th></tr></thead>
-    <tbody>${R.map((r,i)=>html`<tr key=${r[0]} style=${{borderTop:'1px solid #e4e6f2',opacity:on?1:0,transition:'opacity .5s '+(on?1100+i*250:0)+'ms'}}><td style=${{padding:'9px 0'}}>${r[0]}</td><td style=${{fontWeight:700,color:i<2?'#c0181f':'var(--blue)'}}>${r[1]}</td><td>${r[2]}</td><td style=${{textAlign:'right'}}>${r[3]}</td></tr>`)}</tbody></table>
-    <p style=${{fontSize:15,color:'#6b6f93',margin:'10px 0 0'}}>Calificación 91/100 · punto débil: Envíos</p></div><//><//>`};
+const P3=({on})=>{const R=['01 · Bodega Aurrerá Bolivar (Walmart) — 4 tareas','02 · Walmart Supercenter Portal Centro (Walmart) · ⭐ no puede fallar — 3 tareas','03 · Soriana Calzada la Viga (Soriana) — 3 tareas','04 · Walmart Supercenter Balbuena (Walmart) · ⭐ no puede fallar — 3 tareas','05 · Walmart Supercenter Aeropuerto (Walmart) · ⭐ no puede fallar — 1 tareas','06 · Chedraui México Anfora (Chedraui) · ⭐ no puede fallar — 4 tareas',"07 · Sam's Club Tepeyac (Sam's Club) · ⭐ no puede fallar — 2 tareas",'08 · Walmart Supercenter Tepeyac (Walmart) · ⭐ no puede fallar — 4 tareas','09 · Soriana La Villa Tepeyac (Soriana) — 6 tareas','10 · Chedraui México Molina (Chedraui) · ⭐ no puede fallar — 2 tareas'];
+  return html`<${Shell} on=${on} sel=${2} tag="Operación" cap="La ruta de la semana, parada por parada" scroll=${420}>
+  <${Head} t="Operación" sel=${['Ejecutivo','Ejecutivo 14']}/>
+  <${Hero} k="PLAN DE LA SEMANA · EJECUTIVO 14 · 48 TIENDAS A CARGO" t="32 tareas en 10 paradas" sub="10 visitas en 20 km · cubren 60 % de lo que está en juego"/>
+  <${Brief}/>
+  <${Two} r=${[['🔴','3 tiendas que no pueden fallar tienen producto por surtir',"Hacerlas primero: Chedraui México Anfora, Sam's Club Tepeyac, Chedraui México Molina.",null,'Alta']]} a=${[['🔴','1 productos no llegan al anaquel','El sistema dice que hay, pero no se vende: buscar en bodega.',null,'Alta en los casi seguros'],['🟠','49 envíos por frenar en tus tiendas','$543 mil de producto de más. Avisar a la cadena que no manden más.',null,'Alta'],['🟠','7 productos con aviso de pararse en tus tiendas','Valor $11 mil. Revisa exhibición y precio en la visita.',null,'Media: se cumplen 33 a 49 de cada 100']]}/>
+  <${Sec} t="✅ Ruta: qué hacer en cada parada">${R.map((r,i)=>html`<div key=${r} style=${{background:'#fff',border:'1px solid '+LINE,borderRadius:12,padding:'10px 16px',marginBottom:8,fontSize:15}}><span style=${{color:'#6b6f93'}}>${i<2?'⌄':'›'}</span>  ${r}${i<2?html`<p style=${{fontSize:13,color:'#6b6f93',margin:'4px 0 0 18px'}}>Calificación ${i?98:91}/100 · punto débil: Envíos</p>`:''}</div>`)}<//>
+<//>`};
 
-const P4=({on})=>{const R=[["Sam's Club",'$12.6 M','3PK Piccolo Surtido, MIX MARS','$79 mil'],['Walmart','$12.0 M','Bolsa Candy Mix, Tubo Baileys','$245 mil'],['Costco','$4.1 M','Chocolate Baileys, Conejito Turín','—'],['HEB','$3.4 M','Bolsa Peanut, Tubo Baileys','$1.2 mil'],['Soriana','$2.4 M','Lucas Lenwas Mango, Tubo José Cuervo','$11 mil'],['Chedraui','$862 mil','Tubo Baileys, Vitrolero conejo','$14 mil'],['City Club','$18 mil','Vitrolero conejo','$37 mil']];
-  return html`<${Shell} on=${on} sel=${3} tag="CPFR" cap="Qué negociar con cada cadena">
-  <${Ttl} t="CPFR"/>
-  <${A} d=${300}><div className="hero"><p style=${{fontSize:15,fontWeight:700,letterSpacing:'.1em',margin:0,opacity:.85}}>CPFR · TODAS</p><p style=${{fontSize:36,fontWeight:800,margin:'8px 0'}}><span className="y">$35.4 M</span> de excedente y <span className="y">$386 mil</span> de faltante por semana</p><p style=${{fontSize:17,margin:0,opacity:.85}}>Excedente: se negocia con la cadena. Faltante: se surte esta semana. Fantasma: se pide conteo físico.</p></div><//>
-  <${A} d=${700}><div style=${{background:'#fff',borderRadius:16,padding:'16px 24px',marginTop:20}}><p style=${{fontSize:19,fontWeight:700,margin:'0 0 6px'}}>Agenda de negociación por cadena</p>
-    <table style=${{width:'100%',borderCollapse:'collapse',fontSize:16}}><thead><tr style=${{color:'#6b6f93',textAlign:'left'}}><th>Cadena</th><th style=${{textAlign:'right',paddingRight:20}}>Excedente</th><th>Negociar</th><th style=${{textAlign:'right'}}>Faltante / sem</th></tr></thead>
-    <tbody>${R.map((r,i)=>html`<tr key=${r[0]} style=${{borderTop:'1px solid #e4e6f2',opacity:on?1:0,transition:'opacity .5s '+(on?900+i*150:0)+'ms'}}><td style=${{padding:'7px 0',fontWeight:700}}>${r[0]}</td><td style=${{textAlign:'right',paddingRight:20}}>${r[1]}</td><td>${r[2]}</td><td style=${{textAlign:'right'}}>${r[3]}</td></tr>`)}</tbody></table></div><//><//>`};
+const P4=({on})=>html`<${Shell} on=${on} sel=${3} tag="CPFR" cap="Qué negociar con cada cadena" scroll=${260}>
+  <${Head} t="CPFR" sel=${['Cadena','Todas']}/>
+  <${Hero} k="CPFR · TODAS" t=${html`<span style=${{color:'var(--yel)'}}>$35.4 M</span> de excedente y <span style=${{color:'var(--yel)'}}>$386 mil</span> de faltante por semana`} sub="Excedente: se negocia con la cadena. Faltante: se surte esta semana. Fantasma: se pide conteo físico."/>
+  <${Brief}/>
+  <${Two} r=${[['🔴','$35.4 M de excedente; 5 productos tienen 58 %','Los que más: 3PK PICCOLO SURTIDO ($5.7 M), MIX MARS ($4.9 M), Tubo Baileys ($3.5 M).','Si se sigue mandando igual, en 13 semanas se envían $127.6 M (con el plan, $75.2 M).','Alta'],['🟠',"A Sam's Club solo le llegó 60 % de lo que venía en camino",'Semana 2 → 3: 25,116 pzs en camino, llegaron 14,956. Confirmar con la cadena si hay entregas atoradas en su CEDIS.',null,'Media: depende de cómo reporta la cadena'],['🟢','Vienen 0.99 pesos en camino por cada peso vendido','Lo que llega está alineado con lo que se vende. Tendencia: S1 0.76 → S2 0.80 → S3 0.99.',null,'Alta: sell in vs. sell out de la base']]} a=${[['🔴','988 casos de mucha venta y poco inventario','$436 mil de venta por semana en riesgo. Surtir esta semana.',null,'Alta'],['🔴','Walmart: 84 % de sus agotados siguen agotados una semana después','835 agotados en semanas 2 → 3 (antes 63 %). El resurtido no está reaccionando: pedir a la cadena revisar el pedido automático.',null,'Alta'],['🔴','HEB: 70 % de sus agotados siguen agotados una semana después','27 agotados en semanas 2 → 3 (antes 65 %). Pedir a la cadena revisar el pedido automático.',null,'Alta']]}/>
+<//>`;
 
-const P5=({on})=>{const q='¿Qué tiene que hacer el Ejecutivo 14 esta semana?';const n=Math.round(useCount(q.length,on,1200,2600));
+const P6=({on})=>{const G=[['Inventario al cierre',172.8,113.4],['Producto enviado',127.6,75.2],['Venta perdida',9.6,2.5]];
+  return html`<${Shell} on=${on} sel=${4} tag="Simulador del plan" cap="Qué pasa si el plan solo se cumple en parte">
+  <${Head} t="Simulador del plan"/>
+  <p style=${{fontSize:15,margin:'0 0 14px'}}>El modelo del equipo proyecta 13 semanas de dos formas: seguir mandando igual o el plan (mandar a cada tienda solo lo que vende). Aquí puedes ver qué pasa si el plan solo se cumple en parte.</p>
+  <p style=${{fontSize:14,margin:'0 0 8px'}}>Escenario rápido</p>
+  <div className="row" style=${{gap:10,marginBottom:16}}>${['Seguir igual','Solo frenar envíos','Solo surtir','Plan a medias','Plan completo'].map(b=>html`<span key=${b} style=${{border:'1px solid '+LINE,background:b==='Plan completo'?'#0000a0':'#fff',color:b==='Plan completo'?'#fff':INK,borderRadius:10,padding:'8px 14px',fontSize:14,fontWeight:600}}>${b}</span>`)}</div>
+  <${Metrics} m=${[['INVENTARIO AL CIERRE · 13 SEMANAS','$113.4 M','−$59.5 M vs. seguir igual ($172.8 M)'],['VENTA PERDIDA · 13 SEMANAS','$2.5 M','−$7.1 M vs. seguir igual ($9.6 M)'],['PRODUCTO ENVIADO · 13 SEMANAS','$75.2 M','−$52.4 M vs. seguir igual ($127.6 M)']]}/>
+  <div style=${{background:'#fff',border:'1px solid '+LINE,borderRadius:18,padding:'18px 24px'}}>${G.map(([l,a,b],i)=>html`<div key=${l} style=${{display:'grid',gridTemplateColumns:'190px minmax(0,1fr)',gap:16,alignItems:'center',marginBottom:12}}><span style=${{fontSize:15,fontWeight:700}}>${l}</span><div>${[[a,'#b8bce0','Seguir igual'],[b,'#0000a0','Plan completo']].map(([v,c,n],j)=>html`<div key=${n} className="row" style=${{gap:10,margin:'3px 0'}}><div style=${{height:16,borderRadius:8,background:c,width:on?v/180*85+'%':0,transition:'width 1.6s cubic-bezier(.65,0,.35,1) '+(on?1200+i*300+j*150:0)+'ms'}}></div><span style=${{fontSize:13,whiteSpace:'nowrap'}}>$${v} M</span></div>`)}</div></div>`)}<p style=${{fontSize:12,color:'#6b6f93',margin:0}}>Millones de pesos (GSV) · gris: seguir igual · azul: plan completo</p></div>
+<//>`};
+
+const P5=({on})=>{const q='¿Qué tiene que hacer el Ejecutivo 14 esta semana?';const n=Math.round(useCount(q.length,on,1400,2600));
   return html`<${Shell} on=${on} sel=${5} tag="Inteligencia artificial" cap="Pregúntale en español: responde con los mismos números">
-  <${Ttl} t="Pregúntale a la base" sub="Pregunta en español. Los números salen de la misma base del Power BI (no los inventa la IA)."/>
-  <p style=${{fontSize:20,fontWeight:700,margin:'10px 0 14px'}}>Prueba con:</p>
-  <div style=${{display:'flex',flexWrap:'wrap',gap:14}}>${[q,'¿Cuáles son los riesgos de Walmart?','¿Cómo va el 3PK Piccolo?'].map((c,i)=>html`<${A} key=${c} d=${300+i*200}><span style=${{display:'inline-block',border:'2px solid #d5d8ea',borderRadius:30,padding:'12px 22px',fontSize:19,background:'#fff'}}>${c}</span><//>`)}</div>
-  <div style=${{position:'absolute',left:380,right:50,bottom:40,background:'#fff',border:'2px solid var(--blue)',borderRadius:18,padding:'20px 26px',display:'flex',justifyContent:'space-between',alignItems:'center'}}><span style=${{fontSize:22}}>${q.slice(0,n)}<span style=${{borderRight:'3px solid var(--blue)',marginLeft:2}}></span></span><span style=${{width:44,height:44,borderRadius:22,background:'var(--blue)',color:'#fff',display:'grid',placeItems:'center',fontWeight:800}}>↑</span></div><//>`};
+  <${Head} t="Pregúntale a la base"/>
+  <p style=${{fontSize:15,margin:'0 0 16px'}}>Pregunta en español. Los números salen de la misma base del Power BI (no los inventa la IA).</p>
+  <p style=${{fontSize:15,fontWeight:700,margin:'0 0 10px'}}>Prueba con:</p>
+  <div style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:12}}>${[q,'¿Cómo va el 3PK Piccolo?','¿Cuáles son los riesgos de Walmart?','¿Qué pasa si solo se cumple la mitad del plan?','¿Qué regional tiene más dinero parado?','Resume la situación de Bodega Aurrerá Bolivar'].map((c,i)=>html`<${A} key=${c} d=${300+i*120}><span style=${{display:'block',border:'1px solid '+LINE,borderRadius:12,padding:'12px 16px',fontSize:15,background:'#fff',textAlign:'center'}}>${c}</span><//>`)}</div>
+  <div style=${{marginTop:60,background:'#fff',border:'2px solid #0000a0',borderRadius:16,padding:'16px 22px',display:'flex',justifyContent:'space-between',alignItems:'center'}}><span style=${{fontSize:18}}>${q.slice(0,n)}<span style=${{borderRight:'2px solid #0000a0',marginLeft:2}}></span></span><span style=${{width:40,height:40,borderRadius:20,background:'#0000a0',color:'#fff',display:'grid',placeItems:'center',fontWeight:800}}>↑</span></div>
+<//>`};
 
 const V7=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
   <div><${A} d=${200}><div className="big" style=${{fontSize:96,lineHeight:1.15}}>El Power BI muestra qué pasa.</div><//><${A} d=${900}><div className="big y" style=${{fontSize:96,lineHeight:1.15}}>La plataforma dice qué hacer.</div><//>
     <${A} d=${1700} style=${{marginTop:70}}><${Brand} size=${80}/><p className="sf" style=${{fontSize:28,margin:'8px 0 0'}}>Retail Intelligence · del dato a la decisión</p><//></div></div>`;
 
-const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,S6,S7,S8,S9a,S9,S10,S11,S12,S13,S14,S15,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P5,V7,S31b,S32];
-const SHORT=[S1,S2,S3,S4,H1,F3,H3,S5,S10,R1,S14,S28,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P5,V7,S31b,S32];
+const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,S6,S7,S8,S9a,S9,S10,S11,S12,S13,S14,S15,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,S31b,S32];
+const SHORT=[S1,S2,S3,S4,H1,F3,H3,S5,S10,R1,S14,S28,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,S31b,S32];
 const SL=/pitch|corta/i.test(location.pathname)?SHORT:FULL;
 const BIi=SL.indexOf(V2);
 
