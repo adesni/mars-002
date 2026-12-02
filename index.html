@@ -129,10 +129,10 @@ const Hd=({k,t,d=0})=>html`<${A} d=${d}>${k&&html`<p className="k">${k}</p>`}<h2
 /* 1 Portada */
 const S1=({on})=>html`<div className="s white ${on?'on':''}" style=${{background:'#fff'}}>
     <img src=${MM} alt="M&M's azul" style=${{position:'absolute',left:0,bottom:70,height:900,transformOrigin:'0% 100%',transform:on?'none':'translateX(-700px) rotate(-10deg)',opacity:on?1:0,transition:on?'transform 1.3s cubic-bezier(.3,1.25,.5,1) .7s, opacity .4s .7s':'none',zIndex:1,filter:'drop-shadow(0 30px 30px rgba(0,0,0,.12))'}}/>
-    <div style=${{position:'absolute',left:640,top:270,width:1180,zIndex:2}}>
+    <div style=${{position:'absolute',left:640,top:0,bottom:0,width:1180,zIndex:2,display:'flex',flexDirection:'column',justifyContent:'center'}}>
       <${A} d=${200}><div className="big" style=${{fontSize:190,lineHeight:.9,color:'var(--blue)'}}>SMART<br/>SNACKING</div><//>
       <${A} d=${500}><div style=${{fontSize:54,fontWeight:800,color:'#f5a700',marginTop:26,letterSpacing:'-.01em'}}>DATOS PARA DOMINAR EL ANAQUEL</div><//>
-      <div style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:18,marginTop:46,width:940}}>${[['3,516','tiendas'],['34,206','productos en tienda'],['$279.9 M','de producto Mars en anaquel']].map(([v,l],k)=>html`<${A} key=${l} d=${900+k*200}><div style=${{background:'#eef0ff',borderRadius:22,padding:'16px 26px',borderLeft:'6px solid '+(k===2?'#f5a700':'var(--blue)')}}><div className="big" style=${{fontSize:46,color:'var(--blue)'}}>${v}</div><p style=${{fontSize:18,fontWeight:600,color:'var(--blue)',margin:'4px 0 0',opacity:.75}}>${l}</p></div><//>`)}</div>
+      <div style=${{display:'flex',marginTop:44}}>${[['3,516','tiendas'],['34,206','productos en tienda'],['$279.9 M','de producto Mars en anaquel']].map(([v,l],k)=>html`<${A} key=${l} d=${900+k*200}><div style=${{padding:k?'0 36px':'0 36px 0 0',borderLeft:k?'2px solid #d5d8f2':'0'}}><div className="big" style=${{fontSize:36,color:'var(--blue)'}}>${v}</div><p style=${{fontSize:17,fontWeight:500,color:'#6b6f93',margin:'4px 0 0'}}>${l}</p></div><//>`)}</div>
     </div></div>`;
 
 /* 2 Problema */
