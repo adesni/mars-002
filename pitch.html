@@ -658,7 +658,7 @@ const V7=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid
 
 const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,F5,H3,H4,S5,S6,S7,S8,S9a,S9,S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P5,V7,S31,S32];
 const SHORT=[S1,S2,S3,S4,H1,F5,H3,S5,S9a,S10,S11,S12,S14,S16,S17,S18,S21,S24,S28,V4,V5,V2,P5,S32];
-const SL=/corta/i.test(location.pathname)?SHORT:FULL;
+const SL=/pitch|corta/i.test(location.pathname)?SHORT:FULL;
 const BIi=SL.indexOf(V2);
 
 function App(){
