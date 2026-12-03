@@ -918,9 +918,9 @@ const G1=({on})=>{const st=useStage(on,[900,1700,2100,2500,2900,3300,3700]);
 <//>`};
 
 const P5=({on})=>{const q='¿Qué tiene que hacer el Ejecutivo 14 esta semana?';const n=Math.round(useCount(q.length,on,900,1700));const st=useStage(on,[2900,3300]);
-  return html`<${Shell} on=${on} sel=${5} tag="Consultas" cap="Lo que no viene en el reporte, se pregunta en español">
+  return html`<${Shell} on=${on} sel=${5} tag="Consultas" cap="Lo que no viene en el reporte, se le pregunta a la base">
   <${Head} t="Pregúntale a la base"/>
-  <p style=${{fontSize:15,margin:'0 0 16px'}}>Pregunta en español. Los números salen de la misma base del Power BI (no los inventa la IA).</p>
+  <p style=${{fontSize:15,margin:'0 0 16px'}}>Los números salen de la misma base del Power BI (no los inventa la IA).</p>
   <p style=${{fontSize:15,fontWeight:700,margin:'0 0 10px'}}>Prueba con:</p>
   <div style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:12}}>${[q,'¿Cómo va el 3PK Piccolo?','¿Cuáles son los riesgos de Walmart?','¿Qué pasa si solo se cumple la mitad del plan?','¿Qué regional tiene más dinero parado?','Resume la situación de Bodega Aurrerá Bolivar'].map((c,i)=>html`<${A} key=${c} d=${300+i*120}><span style=${{display:'block',border:'1px solid '+LINE,borderRadius:12,padding:'12px 16px',fontSize:15,background:'#fff',textAlign:'center'}}>${c}</span><//>`)}</div>
   <div style=${{marginTop:24,background:'#fff',border:'2px solid #0000a0',borderRadius:16,padding:'16px 22px',display:'flex',justifyContent:'space-between',alignItems:'center'}}><span style=${{fontSize:18}}>${q.slice(0,n)}<span style=${{borderRight:'2px solid #0000a0',marginLeft:2}}></span></span><span style=${{width:40,height:40,borderRadius:20,background:'#0000a0',color:'#fff',display:'grid',placeItems:'center',fontWeight:800}}>↑</span></div>
