@@ -679,11 +679,19 @@ const S31b=({on})=>{const M=[['Semana 0','Arranque','Elegir 2 cadenas, 5 rutas y
   </div></div>`};
 
 /* 32 Cierre */
-const S32=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
-  <div><${A} d=${150}><p className="k" style=${{color:'var(--yel)',marginBottom:28}}>El anaquel del principio</p><//>
-  <${A} d=${400}><div className="big" style=${{fontSize:132,whiteSpace:'nowrap'}}>El chocolate ya existe.</div><//><${A} d=${800}><div className="big y" style=${{fontSize:132,whiteSpace:'nowrap',marginTop:10}}>Que esté donde lo buscan.</div><//>
-  <${A} d=${1300}><div style=${{display:'inline-flex',alignItems:'center',gap:28,marginTop:64,padding:'22px 40px',border:'2px solid var(--yel)',borderRadius:999,fontSize:30,fontWeight:700}}><span className="y">El primer paso</span><span>6 semanas</span><span className="sf">·</span><span>2 cadenas</span><span className="sf">·</span><span>5 rutas</span><span className="sf">·</span><span>un grupo control para medirlo</span></div><//>
-  <${A} d=${1700}><div className="row" style=${{justifyContent:'center',alignItems:'center',gap:36,marginTop:70}}><img src=${LOGO} alt="Mars" style=${{height:56}}/><div style=${{width:2,height:56,background:'rgba(255,255,255,.25)'}}></div><div style=${{textAlign:'left'}}><div className="big" style=${{fontSize:44}}>Sweet Spot<span className="y">.</span></div><p className="p sf" style=${{fontSize:24}}>Lo justo para cada tienda</p></div></div><p className="p sf" style=${{marginTop:44,fontSize:22}}>Marisol Manzanarez · Camila Díaz · Andrea Desni · María Fernanda Lomelí · Diego Castillo</p><//></div></div>`;
+const S32=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center'}}>
+  <div style=${{display:'flex',flexDirection:'column',alignItems:'center'}}>
+  <div className="row" style=${{alignItems:'center',gap:90}}>
+    <${A} d=${100}><div style=${{transform:'scale(.92)',transformOrigin:'center'}}><${Shelf} mode="refill" go=${on}/></div><//>
+    <div style=${{maxWidth:820}}>
+      <${A} d=${300}><p className="k" style=${{color:'var(--yel)',marginBottom:24}}>El anaquel del principio</p><//>
+      <${A} d=${2300}><div className="big" style=${{fontSize:112}}>Ahora sí</div><div className="big y" style=${{fontSize:112,marginTop:6}}>está aquí.</div><//>
+      <${A} d=${2900}><p className="p" style=${{marginTop:34,fontSize:32,fontWeight:600}}>Mars sí tenía ese chocolate. Sweet Spot lo lleva a la tienda donde lo buscan, en la cantidad justa.</p><//>
+      <${A} d=${3400}><div style=${{display:'inline-flex',alignItems:'center',gap:16,marginTop:40,padding:'16px 30px',border:'2px solid var(--yel)',borderRadius:999,fontSize:24,fontWeight:700,whiteSpace:'nowrap'}}><span className="y">El primer paso</span><span>6 semanas</span><span className="sf">·</span><span>2 cadenas</span><span className="sf">·</span><span>5 rutas</span><span className="sf">·</span><span>grupo control</span></div><//>
+    </div>
+  </div>
+  <${A} d=${3800}><div className="row" style=${{justifyContent:'center',alignItems:'center',gap:32,marginTop:56}}><img src=${LOGO} alt="Mars" style=${{height:46}}/><div style=${{width:2,height:46,background:'rgba(255,255,255,.25)'}}></div><div className="big" style=${{fontSize:38}}>Sweet Spot<span className="y">.</span></div><p className="p sf" style=${{fontSize:24}}>Lo justo para cada tienda</p></div><p className="p sf" style=${{marginTop:22,fontSize:20,textAlign:'center'}}>Marisol Manzanarez · Camila Díaz · Andrea Desni · María Fernanda Lomelí · Diego Castillo</p><//>
+  </div></div>`;
 
 /* V Plataforma */
 const V1=({on})=>html`<div className=${'s '+(on?'on':'')}>
@@ -981,7 +989,7 @@ const Shelf=({mode,go})=>{const X=[30,141,252,363,474,585],W=86;const pack=(x,y,
     ${[180,360,540].map(y=>html`<rect key=${y} x="0" y=${y} width="700" height="10" fill="var(--lav)"/>`)}
     ${X.map((x,k)=>pack(x,40,'#fff','t'+k,false))}
     ${mode==='full'&&X.map((x,k)=>pack(x+14,224,'#c9ad2e','ff'+k,false,126))}
-    ${X.map((x,k)=>html`<g key=${'m'+k} className="pk" style=${{opacity:mode==='empty'&&go?0:1,transitionDelay:mode==='empty'&&go?(700+k*260)+'ms':'0ms'}}>${pack(x,236,'var(--yel)','mm'+k,true,114)}</g>`)}
+    ${X.map((x,k)=>html`<g key=${'m'+k} className="pk" style=${mode==='refill'?{opacity:go?1:0,transform:go?'none':'translateY(-60px)',transitionDelay:go?(900+k*220)+'ms':'0ms'}:{opacity:mode==='empty'&&go?0:1,transitionDelay:mode==='empty'&&go?(700+k*260)+'ms':'0ms'}}>${pack(x,236,'var(--yel)','mm'+k,true,114)}</g>`)}
     ${X.map((x,k)=>html`<g key=${'b'+k} className="pk" style=${k===2&&mode==='empty'?{opacity:go?0:1,transform:go?'translateY(-320px)':'none',transitionDelay:go?'4200ms':'0ms',transitionDuration:'1.2s'}:{}}>${pack(x,400,'#5d61c9','bb'+k,false)}</g>`)}
     <rect x="30" y="376" width="140" height="30" rx="6" fill="var(--lav)"/><text x="44" y="398" fontSize="18" fontWeight="700" fill="var(--blue)">Otra marca</text><rect x="30" y="196" width="190" height="30" rx="6" fill="#fff"/><text x="44" y="218" fontSize="18" fontWeight="700" fill="var(--blue)">Chocolate Mars</text>
   </svg>`};
