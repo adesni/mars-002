@@ -841,32 +841,40 @@ const M2=({on})=>{const st=useStage(on,[300,1300,2300,3300,4300]);
 
 /* I1 Integración: se conecta a lo que Mars ya hace */
 const I1=({on})=>{const SRC=[['Bot de Walmart','descarga automática',120],['Bot de Costco','descarga automática',275],['A mano','el resto de las cadenas',430]];
-  const pS=c=>`M 372 ${c} C 420 ${c}, 410 275, 460 275`,pR='M 760 275 L 1310 275';
+  const pS=c=>`M 312 ${c} C 352 ${c}, 342 275, 382 275`,pR='M 640 275 L 990 275',pT='M 990 275 C 1045 275, 1025 158, 1082 158',pB='M 990 275 C 1045 275, 1025 398, 1082 398';
+  const chip=(t,bg,c)=>html`<span key=${t} style=${{background:bg,color:c||'var(--blue)',borderRadius:20,padding:'5px 14px',fontSize:16,fontWeight:700,whiteSpace:'nowrap'}}>${t}</span>`;
+  const Out=({x,y,d,bg,k,t,sub,ill,chips,cb})=>html`<${A} c="z" d=${d} style=${{position:'absolute',left:x,top:y,width:558,height:228}}><div style=${{height:'100%',borderRadius:28,background:bg,color:'var(--blue)',padding:'20px 26px 20px 30px',boxShadow:'0 30px 60px rgba(0,0,0,.25)',display:'flex',flexDirection:'column',position:'relative',overflow:'hidden'}}>
+      <p style=${{fontSize:14,fontWeight:800,letterSpacing:'.12em',textTransform:'uppercase',margin:0,opacity:.6}}>${k}</p>
+      <p className="big" style=${{fontSize:40,margin:'4px 0 0'}}>${t}</p>
+      <p style=${{fontSize:19,fontWeight:600,margin:'4px 0 0',lineHeight:1.25,maxWidth:290}}>${sub}</p>
+      <div style=${{position:'absolute',right:24,top:22,width:200,height:128}}>${ill}</div>
+      <div style=${{display:'flex',flexWrap:'wrap',gap:6,marginTop:'auto'}}>${chips.map(c=>chip(c,cb))}</div></div><//>`;
+  const BIill=html`<svg viewBox="0 0 150 96" width="200" height="128"><rect x="0" y="0" width="150" height="96" rx="14" fill="#eef0f8"/>${[[14,38],[38,58],[62,30],[86,68],[110,48]].map(([x,h],k)=>html`<rect key=${k} x=${x} y=${84-h} width="18" height=${on?h:0} rx="4" fill=${k===3?'var(--yel)':'var(--blue)'} style=${{transition:`height .8s cubic-bezier(.2,.8,.2,1) ${3600+k*90}ms, y .8s`}}/>`)}<line x1="10" y1="85" x2="140" y2="85" stroke="#c9cbff" strokeWidth="2"/></svg>`;
+  const STill=html`<svg viewBox="0 0 150 96" width="200" height="128"><rect x="6" y="2" width="144" height="34" rx="14" fill="var(--blue)"/><text x="78" y="23.5" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#fff">¿Por qué bajó Puebla?</text><rect x="0" y="44" width="134" height="50" rx="14" fill="#fff"/><rect x="12" y="56" width="96" height="7" rx="3.5" fill="var(--lav)"/><rect x="12" y="69" width="110" height="7" rx="3.5" fill="#c9cbff"/><rect x="12" y="82" width="70" height="5" rx="2.5" fill="#dfe0ff"/></svg>`;
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="Cómo se conecta con Mars" t=${html`Nos conectamos a lo que Mars <span className="y">ya hace</span>`}/>
   <div style=${{position:'relative',width:1640,height:560,marginTop:46}}>
     <svg viewBox="0 0 1640 560" style=${{position:'absolute',inset:0,width:1640,height:560}}>
       ${SRC.map(([t,,c],k)=>html`<path key=${t} className="draw" pathLength="1" style=${{'--d':900+k*150+'ms'}} d=${pS(c)} fill="none" stroke="var(--track)" strokeWidth="10" strokeLinecap="round"/>`)}
-      <path className="draw" pathLength="1" style=${{'--d':'2500ms'}} d=${pR} fill="none" stroke="var(--track)" strokeWidth="16" strokeLinecap="round"/></svg>
+      <path className="draw" pathLength="1" style=${{'--d':'2500ms'}} d=${pR} fill="none" stroke="var(--track)" strokeWidth="16" strokeLinecap="round"/>
+      ${[pT,pB].map((d,k)=>html`<path key=${'b'+k} className="draw" pathLength="1" style=${{'--d':3200+k*500+'ms'}} d=${d} fill="none" stroke="var(--track)" strokeWidth="12" strokeLinecap="round"/>`)}</svg>
     ${Array.from({length:6},(_,k)=>html`<div key=${'l'+k} className="flow" style=${{offsetPath:`path('${pS(SRC[k%3][2])}')`,background:'#fff',width:16,height:16,margin:'-8px 0 0 -8px','--d':2200+k*600+'ms'}}></div>`)}
-    ${Array.from({length:8},(_,k)=>html`<div key=${'r'+k} className="flow" style=${{offsetPath:`path('${pR}')`,background:'var(--yel)','--d':3800+k*450+'ms'}}></div>`)}
+    ${Array.from({length:5},(_,k)=>html`<div key=${'r'+k} className="flow" style=${{offsetPath:`path('${pR}')`,background:'var(--yel)','--d':3800+k*700+'ms'}}></div>`)}
+    ${Array.from({length:6},(_,k)=>html`<div key=${'o'+k} className="flow" style=${{offsetPath:`path('${k%2?pB:pT}')`,background:'var(--yel)',width:18,height:18,margin:'-9px 0 0 -9px','--d':4400+k*500+'ms'}}></div>`)}
     <${A} d=${100} style=${{position:'absolute',left:0,top:0}}><p className="k" style=${{margin:0,color:'var(--lav)'}}>Lo que Mars ya hace</p><//>
-    <${A} d=${2900} style=${{position:'absolute',left:900,top:0}}><p className="k y" style=${{margin:0}}>Lo que agregamos</p><//>
-    ${SRC.map(([t,s,c],k)=>html`<${A} key=${t} c="l" d=${300+k*200} style=${{position:'absolute',left:0,top:c-60,width:360,height:120}}><div className="card" style=${{height:'100%',padding:'18px 26px',borderRadius:22,display:'flex',flexDirection:'column',justifyContent:'center'}}><p style=${{fontSize:28,fontWeight:800,margin:0}}>${t}</p><p style=${{fontSize:19,margin:'4px 0 0',color:'var(--soft)'}}>${s}</p></div><//>`)}
-    <${A} c="z" d=${1300} style=${{position:'absolute',left:460,top:185,width:300,height:180}}><div style=${{height:'100%',borderRadius:24,background:'var(--track)',border:'2px solid var(--lav)',padding:'20px 26px',display:'flex',flexDirection:'column',justifyContent:'center'}}><p style=${{fontSize:28,fontWeight:800,margin:0,lineHeight:1.15}}>La base de la semana</p><p style=${{fontSize:19,margin:'8px 0 0',color:'var(--soft)',lineHeight:1.3}}>un Excel por tienda, producto y semana</p></div><//>
-    <div style=${{position:'absolute',left:833,top:50,height:430,borderLeft:'4px dashed var(--yel)',opacity:on?1:0,transition:on?'opacity .8s 2s':'opacity .2s'}}></div>
-    <${A} c="z" d=${2100} style=${{position:'absolute',left:665,top:494,width:340,textAlign:'center'}}><span style=${{display:'inline-block',background:'var(--yel)',color:'var(--blue)',fontWeight:800,fontSize:24,borderRadius:30,padding:'10px 26px',whiteSpace:'nowrap'}}>Aquí nos conectamos</span><//>
-    ${[['Python','revisa y calcula',900,2700,['29 reglas','Gemelas','Listas']],['Power BI','cada quien ve lo suyo',1310,3300,['Dirección','Regionales','Promotores']]].map(([t,s,x,d,P],k)=>html`<${A} key=${t} c="z" d=${d} style=${{position:'absolute',left:x,top:70,width:330,height:240}}><div style=${{height:'100%',borderRadius:28,background:'#fff',color:'var(--blue)',padding:'26px 30px',boxShadow:'0 30px 60px rgba(0,0,0,.25)',display:'flex',flexDirection:'column',justifyContent:'center'}}>
-      <p className="big" style=${{fontSize:46,margin:0}}>${t}</p><p style=${{fontSize:22,fontWeight:600,margin:'10px 0 0',lineHeight:1.3}}>${s}</p>
-      ${html`<div style=${{display:'flex',flexWrap:'wrap',gap:8,marginTop:14}}>${P.map(p=>html`<span key=${p} style=${{background:'var(--yel)',borderRadius:20,padding:'4px 14px',fontSize:17,fontWeight:700}}>${p}</span>`)}</div>`}
-    </div><//>`)}
-    <div style=${{position:'absolute',left:1474,top:310,height:30,borderLeft:'4px dashed var(--yel)',opacity:on?1:0,transition:on?'opacity .6s 4.1s':'opacity .2s'}}></div>
-    <${A} c="z" d=${4300} style=${{position:'absolute',left:900,top:340,width:740,height:136}}><div style=${{height:'100%',borderRadius:28,background:'var(--yel)',color:'var(--blue)',padding:'18px 30px',boxShadow:'0 30px 60px rgba(0,0,0,.25)',display:'flex',alignItems:'center',gap:28}}>
-      <div style=${{flex:'none',width:300}}><p className="big" style=${{fontSize:42,margin:0}}>Streamlit</p><p style=${{fontSize:21,fontWeight:600,margin:'8px 0 0',lineHeight:1.25}}>para entender y consultar el Power BI</p></div>
-      <div style=${{display:'flex',flexWrap:'wrap',gap:8}}>${['Explica cada indicador','Responde preguntas','Briefs y reportes'].map(p=>html`<span key=${p} style=${{background:'#fff',borderRadius:20,padding:'5px 14px',fontSize:17,fontWeight:700}}>${p}</span>`)}</div>
-    </div><//>
+    <${A} d=${2900} style=${{position:'absolute',left:730,top:0}}><p className="k y" style=${{margin:0}}>Lo que agregamos</p><//>
+    ${SRC.map(([t,s,c],k)=>html`<${A} key=${t} c="l" d=${300+k*200} style=${{position:'absolute',left:0,top:c-60,width:300,height:120}}><div className="card" style=${{height:'100%',padding:'18px 26px',borderRadius:22,display:'flex',flexDirection:'column',justifyContent:'center'}}><p style=${{fontSize:28,fontWeight:800,margin:0}}>${t}</p><p style=${{fontSize:19,margin:'4px 0 0',color:'var(--soft)'}}>${s}</p></div><//>`)}
+    <${A} c="z" d=${1300} style=${{position:'absolute',left:382,top:185,width:258,height:180}}><div style=${{height:'100%',borderRadius:24,background:'var(--track)',border:'2px solid var(--lav)',padding:'20px 26px',display:'flex',flexDirection:'column',justifyContent:'center'}}><p style=${{fontSize:28,fontWeight:800,margin:0,lineHeight:1.15}}>La base de la semana</p><p style=${{fontSize:19,margin:'8px 0 0',color:'var(--soft)',lineHeight:1.3}}>un Excel por tienda, producto y semana</p></div><//>
+    <div style=${{position:'absolute',left:688,top:50,height:430,borderLeft:'4px dashed var(--yel)',opacity:on?1:0,transition:on?'opacity .8s 2s':'opacity .2s'}}></div>
+    <${A} c="z" d=${2100} style=${{position:'absolute',left:518,top:494,width:340,textAlign:'center'}}><span style=${{display:'inline-block',background:'var(--yel)',color:'var(--blue)',fontWeight:800,fontSize:24,borderRadius:30,padding:'10px 26px',whiteSpace:'nowrap'}}>Aquí nos conectamos</span><//>
+    <${A} c="z" d=${2700} style=${{position:'absolute',left:730,top:160,width:260,height:230}}><div style=${{height:'100%',borderRadius:28,background:'#fff',color:'var(--blue)',padding:'22px 26px',boxShadow:'0 30px 60px rgba(0,0,0,.25)',display:'flex',flexDirection:'column'}}>
+      <p style=${{fontSize:14,fontWeight:800,letterSpacing:'.12em',textTransform:'uppercase',margin:0,opacity:.6}}>El motor</p>
+      <p className="big" style=${{fontSize:40,margin:'4px 0 0'}}>Python</p><p style=${{fontSize:19,fontWeight:600,margin:'4px 0 0'}}>revisa y calcula</p>
+      <div style=${{display:'flex',flexWrap:'wrap',gap:6,marginTop:'auto'}}>${['29 reglas','Gemelas','Listas'].map(c=>chip(c,'var(--yel)'))}</div></div><//>
+    <${Out} x=${1082} y=${44} d=${3400} bg="#fff" k="Para ver" t="Power BI" sub="cada quien ve lo suyo" ill=${BIill} chips=${['Dirección','Regionales','Promotores']} cb="var(--yel)"/>
+    <${Out} x=${1082} y=${284} d=${3900} bg="var(--yel)" k="Para entender y preguntar" t="Streamlit" sub="lee los mismos datos y te explica el tablero" ill=${STill} chips=${['Explica indicadores','Briefs y reportes']} cb="#fff"/>
   </div>
-  <${A} d=${3900} style=${{marginTop:30}}><div className="row" style=${{gap:16}}>${['Power BI','Python','R'].map(t=>html`<span key=${t} className="pill" style=${{height:56,minWidth:0,fontSize:24,padding:'0 28px'}}>${t}</span>`)}<p className="p" style=${{fontWeight:700,marginLeft:14}}>Las tres ya las usa Mars. Streamlit corre en Python.</p></div><//>
+  <${A} d=${4600} style=${{marginTop:30}}><div className="row" style=${{gap:16}}>${['Power BI','Python','R'].map(t=>html`<span key=${t} className="pill" style=${{height:56,minWidth:0,fontSize:24,padding:'0 28px'}}>${t}</span>`)}<p className="p" style=${{fontWeight:700,marginLeft:14}}>Las tres ya las usa Mars. Streamlit corre en Python.</p></div><//>
   <p className="src">Minuta de la sesión con Mars: bots de descarga solo en Walmart y Costco; usan Power BI, Python y R. Las tablas limpias también se leen en R.</p></div>`};
 
 /* I2 Integración: cada semana */
