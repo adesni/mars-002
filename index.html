@@ -343,7 +343,7 @@ const S5=({on})=>{const st=useStage(on,[300,1000,1700,2400,3300]);const Y='#ffe1
     html`<svg viewBox="0 0 200 110"><rect x="10" y="14" width="180" height="36" rx="18" fill=${Y}/><text x="100" y="38" textAnchor="middle" fontSize="17" fontWeight="800" fill="#0a0a9e">Surtir 1,081</text><rect x="10" y="62" width="180" height="36" rx="18" fill="none" stroke=${W} strokeWidth="3"/><text x="100" y="86" textAnchor="middle" fontSize="17" fontWeight="800" fill=${W}>Frenar 5,048</text></svg>`];
   const T=[['Agrupar','Cada tienda con sus 10 gemelas'],['Comparar','¿Vende como sus gemelas?'],['Estimar','Venta esperada − inventario útil'],['Actuar','Una acción para el promotor']];
   return html`<div className=${'s '+(on?'on':'')}>
-  <${Hd} k="Nuestra propuesta" t=${html`Reabastecimiento <span className="y">inteligente</span>`}/>
+  <${Hd} k="Nuestra propuesta · Brújula Mars" t=${html`Reabastecimiento <span className="y">inteligente</span>`}/>
   <${A} d=${150}><p className="p sf" style=${{marginTop:16,maxWidth:1300}}>Mandar a cada tienda lo que su venta necesita y decirle al promotor qué hacer en cada visita.</p><//>
   <div style=${{display:'grid',gridTemplateColumns:'1fr 50px 1fr 50px 1fr 50px 1fr',alignItems:'center',marginTop:50}}>
     ${T.map(([t,d],k)=>html`${k>0&&html`<div key=${'ar'+k} style=${{textAlign:'center',fontSize:44,fontWeight:800,color:'var(--yel)',opacity:st>k?1:0,transition:'opacity .5s'}}>→</div>`}<div key=${t} className="card" style=${{padding:'26px 26px 28px',minHeight:330,opacity:st>k?1:0,transform:st>k?'none':'translateY(30px)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)',borderTop:'6px solid '+(k===3?'var(--yel)':'rgba(255,255,255,.25)')}}>
@@ -944,16 +944,17 @@ const Shelf=({mode,go})=>{const X=[30,141,252,363,474,585],W=86;const pack=(x,y,
 function Intro({active,onDone}){
   const [ph,setPh]=useState(0),[notes,setNotes]=useState([]),[hits,setHits]=useState({}),[rips,setRips]=useState([]),[flash,setFlash]=useState(0),[fin,setFin]=useState(false),[cnt,setCnt]=useState(0);
   const phR=useRef(0),finR=useRef(false),t0=useRef({}),tm=useRef([]);
-  const DUR={1:4500,5:8500};const NX=p=>p===1?5:p===4?1:p+1;
+  const DUR={1:4500,5:7500,10:7000};const NX=p=>p===1?5:p===4?1:p===5?10:p===10?6:p+1;
   const clear=()=>{tm.current.forEach(clearTimeout);tm.current=[]};
   const later=(f,ms)=>{tm.current.push(setTimeout(f,ms))};
-  const spawn=(n,gap,st)=>{if(phR.current!==5)return;const r=Math.random,e=performance.now()-st;
-    setNotes(a=>{const b=[...a,{id:n,k:n%NT.length,neat:n<5,x:960+r()*190,y:120+r()*780,rot:(r()-.5)*14,sc:.8+r()*.24}];return b.length>80?b.slice(b.length-80):b});
-    const c=NTC[n%NT.length];if(c){setHits(h=>({...h,[c]:(h[c]||0)+1}));setRips(a=>[...a.slice(-24),{id:n,c}])}else setFlash(n);
-    setCnt(Math.min(6129,Math.round(6129*Math.pow(Math.min(1,e/DUR[5]),1.8))));SND.pop(n);
+  const spawn=(n,gap,st)=>{const P=phR.current;if(P!==5&&P!==10)return;const r=Math.random,e=performance.now()-st;
+    if(P===10)setNotes(a=>{const b=[...a,{id:n,k:n%NT.length,neat:n<5,x:80+r()*1000,y:60+r()*760,rot:(r()-.5)*14,sc:.8+r()*.24}];return b.length>80?b.slice(b.length-80):b});
+    const c=NTC[n%NT.length];if(P!==5){}else if(c){setHits(h=>({...h,[c]:(h[c]||0)+1}));setRips(a=>[...a.slice(-24),{id:n,c}])}else setFlash(n);
+    if(P===5)setCnt(Math.min(6129,Math.round(6129*Math.pow(Math.min(1,e/DUR[5]),1.8))));SND.pop(n);
     later(()=>spawn(n+1,Math.max(55,gap*.86),st),gap)};
   const enter=p=>{clear();phR.current=p;t0.current[p]=performance.now();setPh(p);
-    if(p===5){setNotes([]);setHits({});setRips([]);setCnt(0);SND.drone();SND.riser(DUR[5]/1000);later(()=>spawn(0,950,performance.now()),700);later(()=>setCnt(6129),DUR[5]-200)}
+    if(p===5){setNotes([]);setHits({});setRips([]);setCnt(0);SND.drone();SND.riser((DUR[5]+DUR[10])/1000);later(()=>spawn(0,700,performance.now()),900);later(()=>setCnt(6129),DUR[5]-200)}
+    if(p===10){setNotes([]);setCnt(6129);later(()=>spawn(0,850,performance.now()),500)}
     if(p===2){SND.chord()}
     if(p===3){[0,1,2,3,4,5].forEach(k=>later(()=>SND.pop(k),700+k*260));later(()=>SND.swoosh(true),4200)}
     if(p===4){SND.swoosh(false);later(()=>SND.ding(),2300)}
@@ -962,18 +963,18 @@ function Intro({active,onDone}){
     if(DUR[p])later(()=>enter(NX(p)),DUR[p])};
   const finish=()=>{clear();SND.cut();phR.current=8;onDone()};
   useEffect(()=>{if(!active)return;clear();phR.current=0;finR.current=false;t0.current={};setPh(0);setNotes([]);setFin(false);setCnt(0);setHits({});setRips([]);
-    INTRO.next=()=>{const p=phR.current;if(p===0){SND.start();enter(2);return true}if(p<=5){enter(NX(p));return true}if(p===6){if(finR.current)enter(7);return true}if(p===7){finish();return true}return false};
+    INTRO.next=()=>{const p=phR.current;if(p===0){SND.start();enter(2);return true}if(p<=5||p===10){enter(NX(p));return true}if(p===6){if(finR.current)enter(7);return true}if(p===7){finish();return true}return false};
     INTRO.skip=finish;
     return()=>{INTRO.next=null;INTRO.skip=null;clear();SND.cut()}},[active]);
   const neat=notes.filter(n=>n.neat),nn=neat.length;
   const vis=(on,d=0)=>({opacity:on?1:0,transform:on?'none':'translateY(26px)',transition:on?`opacity .8s ease ${d}ms,transform 1s cubic-bezier(.2,.8,.2,1) ${d}ms`:'opacity .4s,transform .4s'});
   return html`<div className="intro" style=${{opacity:active?1:0,pointerEvents:active?'auto':'none',visibility:active?'visible':'hidden',transition:active?'none':'opacity 1.1s ease, visibility 0s 1.1s'}}>
-    <svg viewBox="0 0 1920 1080" style=${{position:'absolute',inset:0,width:'100%',height:'100%',opacity:ph===1||ph===5?1:0,transition:'opacity .8s'}}>
+    <svg viewBox="0 0 1920 1080" style=${{position:'absolute',inset:0,width:'100%',height:'100%',opacity:ph===1||ph===5?1:0,transition:'opacity .8s'}}><g style=${{transform:ph===5?'translateX(330px)':'none',transition:'transform 1.4s cubic-bezier(.6,0,.2,1)'}}>
       <path d=${MXP} pathLength="1" className=${'mxp'+(ph>=1?' drawn':'')}/>
       ${flash?html`<path key=${'f'+flash} d=${MXP} className="mxf"/>`:null}
       ${rips.map(r=>{const [x,y]=CITY[r.c];return html`<circle key=${'r'+r.id} cx=${x} cy=${y} r="10" className="rip"/>`})}
       ${Object.keys(hits).map(c=>{const [x,y,l,an]=CITY[c],n=hits[c],rr=7+Math.min(n,14)*1.6;return html`<g key=${c}><circle cx=${x} cy=${y} r=${rr} fill="var(--yel)" style=${{transition:'r .3s'}}/><text x=${an==='end'?x-rr-12:x+rr+12} y=${c==='pue'?y+26:c==='poz'?y-12:c==='qro'?y-14:c==='mx'?y+30:y+8} textAnchor=${an} fontSize="24" fontWeight="700" fill="#fff">${l}</text></g>`})}
-    </svg>
+    </g></svg>
     <p style=${{position:'absolute',left:0,right:0,bottom:70,textAlign:'center',fontSize:20,color:'var(--lav)',margin:0,opacity:ph===0?.45:0,transition:'opacity .5s'}}>Clic o → para empezar · M: silenciar · Esc: saltar</p>
     <div style=${{position:'absolute',left:140,right:140,top:300,textAlign:'center'}}>
       <p className="k" style=${vis(ph===2,200)}>Chocolate en México</p>
@@ -997,13 +998,13 @@ function Intro({active,onDone}){
     <p className="p" style=${{position:'absolute',left:1080,width:700,top:880,textAlign:'center',fontWeight:700,...vis(ph===4,1500)}}>Misma cadena: <span className="y">tres semanas sin venderse</span></p>
     <p className="p" style=${{position:'absolute',left:140,right:140,bottom:40,textAlign:'center',fontSize:34,fontWeight:700,...vis(ph===4,3200)}}>Y no es un caso: pasa en todo el país, cada semana.</p>
     <div style=${{position:'absolute',left:1100,width:760,top:ph===1?360:64,textAlign:'center',transitionProperty:'opacity,transform,top',...vis(ph===1||ph===5,ph===1?600:0)}}><p className="k" style=${{margin:'0 0 6px'}}>Lunes</p><div className="big" style=${{fontSize:200}}>7:00</div><p className="p" style=${{marginTop:18,color:'var(--soft)',opacity:ph===1?1:0,transition:'opacity .6s ease 1.4s'}}>Así se entera Mars.</p></div>
-    <div className=${'nts'+(ph>=6?' gone':'')} style=${{display:ph>=5&&ph<=6?'block':'none'}}>${notes.map(n=>{const [t,b]=NT[n.k];const st=n.neat?{left:1100,top:350+(nn-1-n.id)*136,'--r':'0deg','--s':1}:{left:n.x,top:n.y,'--r':n.rot+'deg','--s':n.sc,zIndex:10+n.id};return html`<${Ntf} key=${n.id} t=${t} b=${b} style=${st}/>`})}</div>
-    <div style=${{position:'absolute',left:1100,width:760,bottom:46,textAlign:'center',zIndex:200,...vis(ph===5&&cnt>0,0)}}><span className="pill" style=${{background:'var(--blue)',height:72,fontSize:28}}><span className="y" style=${{fontVariantNumeric:'tabular-nums',marginRight:10}}>${fmt(cnt)}</span> pendientes esta semana${cnt>=6129?' · en 2,326 tiendas':''}</span></div>
+    <div className=${'nts'+(ph===6?' gone':'')} style=${{display:ph===10||ph===6?'block':'none'}}>${notes.map(n=>{const [t,b]=NT[n.k];const st=n.neat?{left:580,top:230+(nn-1-n.id)*136,'--r':'0deg','--s':1}:{left:n.x,top:n.y,'--r':n.rot+'deg','--s':n.sc,zIndex:10+n.id};return html`<${Ntf} key=${n.id} t=${t} b=${b} style=${st}/>`})}</div>
+    <div style=${{position:'absolute',left:0,right:0,bottom:46,textAlign:'center',zIndex:200,...vis((ph===5||ph===10)&&cnt>0,0)}}><span className="pill" style=${{background:'var(--blue)',height:72,fontSize:28}}><span className="y" style=${{fontVariantNumeric:'tabular-nums',marginRight:10}}>${fmt(cnt)}</span> pendientes esta semana${cnt>=6129?' · en 2,326 tiendas':''}</span></div>
     ${fin&&html`<${Ntf} cls=${'fin'+(ph===7?' exp':'')} h="Alerta del lunes" w="7:00" t="59 tiendas primero" b="Ahí está 81 % de la venta perdida de las 715 tiendas con calificación. Empieza aquí." style=${{left:470,top:400}}/>`}
     <div style=${{position:'absolute',left:140,right:140,top:330,textAlign:'center'}}>
       <p className="k y" style=${vis(ph===7,300)}>La lista del lunes</p>
       <h2 className="big" style=${{fontSize:96,lineHeight:1.08,margin:'10px 0 0',...vis(ph===7,450)}}>No les falta información.<br/><span className="y">Les falta saber por dónde empezar.</span></h2>
-      <p className="p" style=${{fontSize:38,fontWeight:700,marginTop:56,...vis(ph===7,2600)}}>Encontrarlo cada lunes: esa es nuestra propuesta.</p>
+      <p className="p" style=${{fontSize:44,fontWeight:700,marginTop:56,...vis(ph===7,2600)}}>Por eso creamos <span className="y">Brújula Mars</span>: cada lunes, el camino a seguir.</p>
     </div>
   </div>`}
 
