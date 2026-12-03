@@ -101,12 +101,20 @@ html,body{height:100%;margin:0;background:var(--deep);color:var(--ink);font-fami
 @keyframes bz0{0%,100%{translate:0 0}20%{translate:calc(var(--a)*-1) 0}40%{translate:var(--a) 0}60%{translate:calc(var(--a)*-.6) 0}80%{translate:calc(var(--a)*.6) 0}}
 @keyframes bz1{0%,100%{translate:0 0}20%{translate:calc(var(--a)*-1) 0}40%{translate:var(--a) 0}60%{translate:calc(var(--a)*-.6) 0}80%{translate:calc(var(--a)*.6) 0}}
 .pk{transition:opacity .5s ease,transform 1s cubic-bezier(.5,0,.3,1)}
-.idot{position:absolute;border-radius:50%;background:var(--yel);translate:-50% -50%;transition:left 1.1s cubic-bezier(.6,0,.2,1),top 1.1s cubic-bezier(.6,0,.2,1),width 1.1s cubic-bezier(.6,0,.2,1),height 1.1s cubic-bezier(.6,0,.2,1),opacity .6s ease}
-.idot.pl{animation:dpl 2.4s ease-in-out infinite}
-@keyframes dpl{0%,100%{scale:1}50%{scale:1.18}}
-.sdot{display:inline-block;width:.15em;height:.15em;border-radius:50%;background:var(--yel);margin-left:.05em}
-.sdot.go{animation:dropDot 1.3s cubic-bezier(.45,0,.55,1) both}
-@keyframes dropDot{0%{transform:translateY(-8em);opacity:0}12%{opacity:1}55%{transform:translateY(0)}70%{transform:translateY(-.9em)}84%{transform:translateY(0)}93%{transform:translateY(-.25em)}100%{transform:translateY(0)}}
+.idot{position:absolute;border-radius:50%;background:var(--yel);translate:-50% -50%;box-shadow:0 0 0 0 rgba(255,222,77,0);transition:left 1.1s cubic-bezier(.6,0,.2,1),top 1.1s cubic-bezier(.6,0,.2,1),width 1.1s cubic-bezier(.6,0,.2,1),height 1.1s cubic-bezier(.6,0,.2,1),opacity .6s ease;z-index:150}
+.idot.in{animation:idrop 1.4s cubic-bezier(.5,0,.5,1) .3s both,dpl 2.6s ease-in-out 2s infinite}
+.idot.pl{animation:dpl 2.6s ease-in-out infinite}
+.idot.hop{animation:hop 1.4s cubic-bezier(.55,0,.35,1) both}
+@keyframes hop{0%{left:490px;top:593px}35%{left:850px;top:560px}62%{left:960px;top:470px}100%{left:1070px;top:560px}}
+@keyframes idrop{0%{transform:translateY(-640px) scale(.6,1.4);opacity:0}10%{opacity:1}52%{transform:translateY(0) scale(1.45,.6)}64%{transform:translateY(-120px) scale(.9,1.12)}76%{transform:translateY(0) scale(1.2,.8)}86%{transform:translateY(-28px)}94%,100%{transform:none}}
+@keyframes dpl{0%,100%{scale:1}50%{scale:1.16}}
+.iring{position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;border:3px solid var(--yel);translate:-50% -50%;opacity:0;pointer-events:none;animation:ring 1.1s ease-out both}
+@keyframes ring{0%{transform:scale(1);opacity:0}2%{opacity:.95}100%{transform:scale(7);opacity:0}}
+.sdot{position:relative;display:inline-block;width:.15em;height:.15em;border-radius:50%;background:var(--yel);margin-left:.05em;transform-origin:50% 100%}
+.sdot.go{animation:dropM 2.6s cubic-bezier(.45,0,.55,1) both}
+.sdot.go::after{content:'';position:absolute;inset:0;border-radius:50%;border:.012em solid var(--yel);animation:ring 1.2s ease-out both;animation-delay:inherit}
+.sdot.go::after{animation-delay:calc(var(--land,1.87s))}
+@keyframes dropM{0%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}8%{opacity:1}36%,46%{transform:translate(var(--dx),var(--dy)) scale(2.4)}72%{transform:translate(0,0) scale(1.5,.6)}80%{transform:translate(0,-.75em) scale(.92,1.1)}89%{transform:translate(0,0) scale(1.15,.85)}95%{transform:translate(0,-.16em)}100%{transform:none;opacity:1}}
 .scn{position:absolute;inset:0;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .gd{transition:fill .5s ease,r .5s ease}
 .shf{position:absolute;top:300px;width:700px;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
@@ -718,7 +726,9 @@ const ROI=({on})=>{const st=useStage(on,[300,1100,1900,2700,3500]);
 
 /* 32 Cierre */
 const GRID=(()=>{let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647;const lit=new Set();while(lit.size<59)lit.add(Math.floor(r()*715));const o=[...lit];for(let k=o.length-1;k>0;k--){const m=Math.floor(r()*(k+1));[o[k],o[m]]=[o[m],o[k]]}const ord={};o.forEach((v,k)=>ord[v]=k);return ord})();
-const S32=({on})=>{const [st,setSt]=useState(0);const stR=useRef(0);
+const S32=({on})=>{const [st,setSt]=useState(0);const stR=useRef(0);const dR=useRef();const [dv,setDv]=useState([0,-400]);
+  useEffect(()=>{const e=dR.current;if(!e)return;let x=e.offsetWidth/2,y=e.offsetHeight/2,n=e;while(n&&!n.classList.contains('s')){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}setDv([Math.round(960-x),Math.round(170-y)])},[on]);
+  useEffect(()=>{if(!(on&&st===3))return;const a=[];SND.swoosh(true);a.push(setTimeout(()=>SND.thud(),1870));a.push(setTimeout(()=>SND.chord(),1900));return()=>a.forEach(clearTimeout)},[on,st]);
   useEffect(()=>{stR.current=0;setSt(0);if(!on)return;STEP.next=()=>{if(stR.current<3){stR.current+=1;setSt(stR.current);return true}return false};return()=>{STEP.next=null}},[on]);
   const sc=(k)=>({opacity:on&&st===k?1:0,transform:on&&st===k?'none':(st>k?'translateY(-30px)':'translateY(30px)'),pointerEvents:'none'});
   const v=(k,d)=>({opacity:on&&st===k?1:0,transform:on&&st===k?'none':'translateY(24px)',transition:on&&st===k?`opacity .7s ease ${d}ms,transform .9s cubic-bezier(.2,.8,.2,1) ${d}ms`:'opacity .3s,transform .3s'});
@@ -737,9 +747,12 @@ const S32=({on})=>{const [st,setSt]=useState(0);const stR=useRef(0);
       <div className="big" style=${{fontSize:72,lineHeight:1.1,...v(1,250)}}>Ese punto está repartido en cientos de anaqueles.</div>
       <div className="big y" style=${{fontSize:72,lineHeight:1.1,marginTop:8,...v(1,1700)}}>Ya sabemos por cuáles empezar.</div>
     </div>
-    <svg viewBox="0 0 1430 338" style=${{position:'absolute',left:245,top:470,width:1430,height:338}}>${Array.from({length:715},(_,k)=>{const o=GRID[k],l=o!==undefined&&on&&st>=1;return html`<circle key=${k} className="gd" cx=${13+(k%55)*26} cy=${13+Math.floor(k/55)*26} r=${l?10:6} fill=${l?'var(--yel)':'rgba(143,147,242,.38)'} style=${{transitionDelay:l?(1100+o*28)+'ms':'0ms'}}/>`})}</svg>
+
     <div className="row" style=${{position:'absolute',left:0,right:0,top:850,justifyContent:'center',gap:50,fontSize:28,fontWeight:700,...v(1,2700)}}><span className="row" style=${{gap:14}}><svg width="22" height="22"><circle cx="11" cy="11" r="10" fill="var(--yel)"/></svg>59 tiendas primero: 81 % de la venta perdida</span><span className="row sf" style=${{gap:14}}><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="rgba(143,147,242,.6)"/></svg>las demás, después</span></div>
   </div>
+  <svg viewBox="0 0 1430 338" style=${{position:'absolute',left:245,top:470,width:1430,height:338,overflow:'visible',pointerEvents:'none',opacity:on&&(st===1||st===3)?1:0,transition:st===3?'opacity .2s':'opacity .6s'}}>${Array.from({length:715},(_,k)=>{const o=GRID[k],lit=o!==undefined,l=lit&&on&&st>=1,cx=13+(k%55)*26,cy=13+Math.floor(k/55)*26,m=on&&st===3;
+    const tr=m&&lit?`translate(${715-cx}px,${-300-cy}px)`:'none';
+    return html`<circle key=${k} cx=${cx} cy=${cy} r=${l?10:6} fill=${l?'var(--yel)':'rgba(143,147,242,.38)'} style=${{transform:tr,opacity:m?(lit?0:0):1,transition:m?(lit?`transform 1s cubic-bezier(.6,0,.25,1) ${o*6}ms,opacity .2s ease ${880+o*6}ms`:'opacity .3s'):`fill .5s ease ${l?(1100+o*28):0}ms,r .5s ease ${l?(1100+o*28):0}ms,opacity .3s`}}/>`})}</svg>
   <div className="scn" style=${sc(2)}>
     <div style=${{position:'absolute',left:0,right:0,top:200,textAlign:'center'}}>
       <p className="k y" style=${v(2,100)}>El primer paso</p>
@@ -749,7 +762,7 @@ const S32=({on})=>{const [st,setSt]=useState(0);const stR=useRef(0);
   </div>
   <div className="scn" style=${sc(3)}>
     <div style=${{position:'absolute',left:0,right:0,top:250,textAlign:'center'}}>
-      <div className="big" style=${{fontSize:230,...v(3,200)}}>Sweet Spot<span className=${'sdot'+(on&&st===3?' go':'')} style=${{animationDelay:'.9s'}}></span></div>
+      <div className="big" style=${{fontSize:230,...v(3,950)}}>Sweet Spot<span ref=${dR} className=${'sdot'+(on&&st===3?' go':'')} style=${{'--dx':dv[0]+'px','--dy':dv[1]+'px'}}></span></div>
       <p className="p sf" style=${{fontSize:40,marginTop:30,...v(3,2300)}}>Lo justo para cada tienda</p>
       <div style=${v(3,2700)}><img src=${LOGO} alt="Mars" style=${{height:56,marginTop:80}}/><p className="p sf" style=${{marginTop:30,fontSize:22}}>Marisol Manzanarez · Camila Díaz · Andrea Desni · María Fernanda Lomelí · Diego Castillo</p></div>
     </div>
@@ -1044,6 +1057,7 @@ const SND=(()=>{let ac=null,master=null,muted=false,live=[],nb=null;
     pop(k=0){const f=[988,1175,1319,1109][k%4]*(1+(Math.random()-.5)*.05);tone(f,.06,.11);tone(f*1.5,.03,.09,'sine',.055)},
     cut(){if(!ac)return;const t=ac.currentTime;live.forEach(n=>{if(n.g){n.g.gain.cancelScheduledValues(t);n.g.gain.setTargetAtTime(.0001,t,.012)}else{try{n.stop(t+.15)}catch(e){}}});live=[]},
     swoosh(up){const c=ctx();if(!c)return;const t=c.currentTime,s=c.createBufferSource(),bp=c.createBiquadFilter(),g=c.createGain();s.buffer=noise();bp.type='bandpass';bp.frequency.setValueAtTime(up?300:2800,t);bp.frequency.exponentialRampToValueAtTime(up?2400:180,t+.45);env(g,t,.02,.22,.45);s.connect(bp);bp.connect(g);g.connect(master);s.start(t);s.stop(t+.6)},
+    thud(){const c=ctx();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(50,t+.28);env(g,t,.004,.55,.4);o.connect(g);g.connect(master);o.start(t);o.stop(t+.5);tone(1975,.05,.3,'sine',.01)},
     ding(){tone(880,.34,2.8);tone(1760,.08,1.6);tone(2637,.035,.9);tone(1318.5,.12,2.4,'sine',.16)},
     buzz(k){const a=Math.min(.16,.05+k*.006);tone(92,a,.16,'square');tone(184,a*.4,.12,'square',.02)},
     chord(){[220,277.18,329.63,440,554.37].forEach((f,k)=>tone(f,.045,3.6,'sine',k*.06,.7))}
@@ -1063,7 +1077,7 @@ const Shelf=({mode,go})=>{const X=[30,141,252,363,474,585],W=86;const pack=(x,y,
     ${X.map((x,k)=>html`<g key=${'b'+k} className="pk" style=${k===2&&mode==='empty'?{opacity:go?0:1,transform:go?'translateY(-320px)':'none',transitionDelay:go?'2400ms':'0ms',transitionDuration:'1s'}:{}}>${pack(x,400,'#5d61c9','bb'+k,false)}</g>`)}
     <rect x="30" y="376" width="140" height="30" rx="6" fill="var(--lav)"/><text x="44" y="398" fontSize="18" fontWeight="700" fill="var(--blue)">Otra marca</text><rect x="30" y="196" width="190" height="30" rx="6" fill="#fff"/><text x="44" y="218" fontSize="18" fontWeight="700" fill="var(--blue)">Chocolate Mars</text>
   </svg>`};
-const DOTY=478;
+const DOTY=478;const DP={0:[960,500,46,1.03],11:[960,500,46,null],2:[960,DOTY,40,1.1],3:[490,593,30,1.1],4:[1070,560,30,1.4],1:[1078,733,24,1.4],5:[1078,733,24,null]};
 function Intro({active,onDone}){
   const [ph,setPh]=useState(0),[notes,setNotes]=useState([]),[hits,setHits]=useState({}),[rips,setRips]=useState([]),[flash,setFlash]=useState(0),[fin,setFin]=useState(false),[cnt,setCnt]=useState(0);
   const phR=useRef(0),finR=useRef(false),t0=useRef({}),tm=useRef([]);const [bz,setBz]=useState(0);
@@ -1078,11 +1092,11 @@ function Intro({active,onDone}){
   const enter=p=>{clear();phR.current=p;t0.current[p]=performance.now();setPh(p);
     if(p===5){setNotes([]);setHits({});setRips([]);setCnt(0);SND.drone();SND.riser((DUR[5]+DUR[10])/1000);later(()=>spawn(0,380,performance.now()),300);later(()=>setCnt(6129),DUR[5]-200)}
     if(p===10){setNotes([]);setBz(0);setCnt(6129);later(()=>spawn(0,420,performance.now()),400)}
-    if(p===11){SND.chord()}if(p===2){SND.swoosh(true)}
-    if(p===3){[0,1,2,3,4,5].forEach(k=>later(()=>SND.pop(k),500+k*160));later(()=>SND.swoosh(true),2400)}
-    if(p===4){SND.swoosh(false);later(()=>SND.ding(),2300)}
+    if(p===11){SND.chord()}if(p===2){SND.swoosh(true);later(()=>SND.thud(),1050)}if(p===1){later(()=>SND.thud(),1350)}
+    if(p===3){later(()=>SND.thud(),1050);[0,1,2,3,4,5].forEach(k=>later(()=>SND.pop(k),500+k*160));later(()=>SND.swoosh(true),2400)}
+    if(p===4){SND.swoosh(false);later(()=>SND.thud(),1350);later(()=>SND.ding(),2300)}
     if(p===6){SND.cut();SND.swoosh(false);finR.current=false;setFin(false);later(()=>{finR.current=true;setFin(true);SND.ding()},1900)}
-    if(p===7){SND.swoosh(true);SND.chord()}
+    if(p===7){SND.swoosh(true);later(()=>{SND.thud();SND.chord()},1870)}
     };
   const finish=()=>{clear();SND.cut();phR.current=8;onDone()};
   useEffect(()=>{if(!active)return;clear();phR.current=0;finR.current=false;t0.current={};setPh(0);setNotes([]);setFin(false);setCnt(0);setHits({});setRips([]);
@@ -1099,7 +1113,7 @@ function Intro({active,onDone}){
       ${Object.keys(hits).map(c=>{const [x,y,l,an]=CITY[c],n=hits[c],rr=7+Math.min(n,14)*1.6;return html`<g key=${c}><circle cx=${x} cy=${y} r=${rr} fill="var(--yel)" style=${{transition:'r .3s'}}/><text x=${an==='end'?x-rr-12:x+rr+12} y=${c==='pue'?y+26:c==='poz'?y-12:c==='qro'?y-14:c==='mx'?y+30:y+8} textAnchor=${an} fontSize="24" fontWeight="700" fill="#fff">${l}</text></g>`})}
     </g></svg>
     <p style=${{position:'absolute',left:0,right:0,bottom:70,textAlign:'center',fontSize:20,color:'var(--lav)',margin:0,opacity:ph===0?.45:0,transition:'opacity .5s'}}>Clic o → para empezar · M: silenciar · Esc: saltar</p>
-    <div className=${'idot'+(ph===0||ph===11?' pl':'')} style=${{left:960,top:ph===2?DOTY:500,width:ph===2?40:46,height:ph===2?40:46,opacity:ph===0||ph===11||ph===2?1:0}}></div>
+    <div className=${'idot'+(ph===0?' in':ph===11?' pl':ph===4?' hop':'')} style=${{left:DP[ph]?DP[ph][0]:960,top:DP[ph]?DP[ph][1]:300,width:DP[ph]?DP[ph][2]:10,height:DP[ph]?DP[ph][2]:10,opacity:DP[ph]?1:0}}>${DP[ph]&&DP[ph][3]!=null&&html`<span key=${'r'+ph} className="iring" style=${{animationDelay:DP[ph][3]+'s'}}></span>`}</div>
     <p className="big" style=${{position:'absolute',left:0,right:0,top:600,textAlign:'center',fontSize:60,margin:0,...vis(ph===11,300)}}>Todo lo que van a ver hoy<br/>trata de <span className="y">un punto.</span></p>
     <p className="k" style=${{position:'absolute',left:0,right:0,top:170,textAlign:'center',...vis(ph===2,200)}}>Participación en chocolate, México 2026</p>
     <div className="big" style=${{position:'absolute',left:0,right:0,top:230,display:'flex',fontSize:300,lineHeight:1,opacity:ph===2?1:0,transition:ph===2?'opacity .7s ease .7s':'opacity .3s'}}><span style=${{flex:1,textAlign:'right'}}>0</span><span style=${{width:70}}></span><span className="y" style=${{flex:1,textAlign:'left'}}>72</span></div>
@@ -1148,7 +1162,7 @@ function Intro({active,onDone}){
     ${fin&&html`<${Ntf} cls=${'fin'+(ph===7?' exp':'')} h="Mars · Alerta del lunes" w="7:00" t="59 tiendas primero" b="Ahí está 81 % de la venta perdida de las 715 tiendas con calificación. Empieza aquí." style=${{left:470,top:400}}/>`}
     <div style=${{position:'absolute',left:140,right:140,top:280,textAlign:'center'}}>
       <p className="k y" style=${vis(ph===7,300)}>Cada lunes</p>
-      <div className="big" style=${{fontSize:200,margin:'10px 0 0',...vis(ph===7,500)}}>Sweet Spot<span className=${'sdot'+(ph===7?' go':'')}></span></div>
+      <div className="big" style=${{fontSize:200,margin:'10px 0 0',...vis(ph===7,500)}}>Sweet Spot<span className=${'sdot'+(ph===7?' go':'')} style=${{'--dx':'-2.2em','--dy':'-1.6em'}}></span></div>
       <p className="p" style=${{fontSize:46,fontWeight:700,marginTop:60,...vis(ph===7,1900)}}>Encontrar el <span className="y">punto justo</span> de cada tienda.</p>
     </div>
   </div>`}
