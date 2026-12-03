@@ -1053,7 +1053,7 @@ function Intro({active,onDone}){
     </div></div></div>
     <div className=${'nts'+(ph===6?' gone':'')} style=${{display:ph===10||ph===6?'block':'none'}}>${notes.map(n=>{const [t,b]=NT[n.k];const st=n.neat?{left:764,top:334+(nn-1-n.id)*80,'--r':'0deg','--s':.515,transformOrigin:'0 0'}:{left:n.x,top:n.y,'--r':n.rot+'deg','--s':n.sc,zIndex:10+n.id};return html`<${Ntf} key=${n.id} cls=${n.neat?'ios':''} t=${t} b=${b} style=${st}/>`})}</div>
     <div style=${{position:'absolute',left:0,right:0,bottom:46,textAlign:'center',zIndex:200,...vis((ph===5||ph===10)&&cnt>0,0)}}><span className="pill" style=${{background:'var(--blue)',height:72,fontSize:28}}><span className="y" style=${{fontVariantNumeric:'tabular-nums',marginRight:10}}>${fmt(cnt)}</span> pendientes esta semana${cnt>=6129?' · en 2,326 tiendas':''}</span></div>
-    ${fin&&html`<${Ntf} cls=${'fin'+(ph===7?' exp':'')} h="Mars · Alerta del lunes" w="7:00" t="59 tiendas primero" b="Ahí está 81 % de la venta perdida de las 715 tiendas con calificación. Empieza aquí. Lo demás puede esperar al café." style=${{left:470,top:400}}/>`}
+    ${fin&&html`<${Ntf} cls=${'fin'+(ph===7?' exp':'')} h="Mars · Alerta del lunes" w="7:00" t="59 tiendas primero" b="Ahí está 81 % de la venta perdida de las 715 tiendas con calificación. Empieza aquí." style=${{left:470,top:400}}/>`}
     <div style=${{position:'absolute',left:140,right:140,top:330,textAlign:'center'}}>
       <p className="k y" style=${vis(ph===7,300)}>Cada lunes</p>
       <h2 className="big" style=${{fontSize:84,lineHeight:1.1,margin:'10px 0 0',...vis(ph===7,450)}}>Los datos ya están.<br/><span className="y">Lo difícil es elegir por dónde empezar.</span></h2>
