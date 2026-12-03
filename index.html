@@ -837,10 +837,10 @@ const M1=({on})=>{const st=useStage(on,[300,900,1500,2100,2900,3700]);
 
 /* M2 Gemelas contra grupos: KNN y clustering */
 const M2=({on})=>{const st=useStage(on,[300,1200,2200,3100,4000]);
-  const W=760,H=380,K=10;
-  const D=useMemo(()=>{const P=[],G=[{cx:235,cy:195,rx:170,ry:120,n:16},{cx:545,cy:195,rx:150,ry:115,n:14}];
+  const W=760,H=300,K=10;
+  const D=useMemo(()=>{const P=[],G=[{cx:235,cy:150,rx:170,ry:105,n:16},{cx:545,cy:150,rx:150,ry:100,n:14}];
     G.forEach((g,gi)=>{for(let i=0;i<g.n;i++){const a=i*2.39996+gi*1.3,d=Math.sqrt((i+.5)/g.n)*.9;P.push({x:g.cx+Math.cos(a)*d*g.rx,y:g.cy+Math.sin(a)*d*g.ry,g:gi})}});
-    const S={x:388,y:172};const ok=P.filter(p=>Math.hypot(p.x-S.x,p.y-S.y)>34);
+    const S={x:388,y:130};const ok=P.filter(p=>Math.hypot(p.x-S.x,p.y-S.y)>34);
     const near=ok.map(p=>[Math.hypot(p.x-S.x,p.y-S.y),p]).sort((a,b)=>a[0]-b[0]).slice(0,K);
     return {G,P:ok,S,near:near.map(([_,p])=>p),rad:near[K-1][0]+24}},[]);
   const {G,P,S,near,rad}=D;
@@ -854,15 +854,22 @@ const M2=({on})=>{const st=useStage(on,[300,1200,2200,3100,4000]);
       ${P.map((p,i)=>html`<circle key=${i} cx=${p.x} cy=${p.y} r="10" fill=${p.g?'var(--lav)':'#fff'} opacity=${act&&!lit(p)?.25:1} style=${{transition:'opacity .8s'}}/>`)}
       <circle cx=${S.x} cy=${S.y} r="17" fill="var(--yel)" stroke="var(--blue)" strokeWidth="5"/>
     </svg>
-    <p style=${{fontSize:22,fontWeight:600,margin:'6px 0 0',lineHeight:1.35,opacity:act?1:0,transition:'opacity .6s .9s'}}>${cap}</p></div>`};
+    <p style=${{fontSize:20,fontWeight:600,margin:'2px 0 0',lineHeight:1.3,opacity:act?1:0,transition:'opacity .6s .9s'}}>${cap}</p></div>`};
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="KNN y clustering" t=${html`Las gemelas se buscan <span className="y">alrededor de cada tienda</span>, no dentro de un grupo`}/>
-  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:80,marginTop:30}}>
-    <${Panel} knn=${false} show=${st>0} act=${st>1} chip="K-means" t="Por grupos" cap=${html`Se compara con <b>todo su grupo</b>, aunque algunas tiendas estén lejos.`}/>
+  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:80,marginTop:22}}>
+    <${Panel} knn=${false} show=${st>0} act=${st>1} chip="K-means" t="Por grupos" cap=${html`Se compara con <b>todo su grupo</b>, aunque esté lejos. Sirve para el surtido.`}/>
     <${Panel} knn=${true} show=${st>2} act=${st>3} chip="KNN" t="Tiendas gemelas" cap=${html`Se compara con sus <b className="y">10 más parecidas</b>, sean del grupo que sean.`}/>
   </div>
-  <p className="p" style=${{fontWeight:700,marginTop:26,opacity:st>4?1:0,transition:'opacity .8s'}}>Usamos los dos: <span className="y">KNN para comparar</span> cada tienda y K-means para decidir el surtido de cada tipo.</p>
-  <p className="src">Dibujo ilustrativo: cada punto es una tienda; la amarilla es la que se evalúa.</p></div>`};
+  <div style=${{marginTop:26,opacity:st>4?1:0,transform:st>4?'none':'translateY(20px)',transition:'opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
+    <p className="k y" style=${{margin:'0 0 12px'}}>Lo más útil: saber qué atender primero en el inventario</p>
+    <div style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:24}}>
+      ${[['158','productos que no llegan al anaquel','La tienda tiene inventario, pero vende la décima parte que sus gemelas: buscar en bodega.','Gemelas',0],['942','tiendas donde crecer','No tienen productos que sus gemelas sí venden: unas 1,900 piezas más por semana.','Gemelas',0],['−64 %','kilómetros en la ruta','Con la ubicación de cada tienda, las visitas se ordenan por lo que hay en juego y por el camino más corto.','Gemelas + DENUE',1]].map(([n,t,d,tag,u])=>html`<div key=${t} style=${{borderRadius:24,padding:'18px 24px',background:u?'var(--yel)':'rgba(255,255,255,.07)',color:u?'var(--blue)':'#fff',border:u?'0':'2px solid rgba(255,255,255,.14)'}}>
+        <div style=${{display:'flex',alignItems:'center',gap:12}}><span className="big" style=${{fontSize:46,lineHeight:1,whiteSpace:'nowrap',color:u?'var(--blue)':'var(--yel)'}}>${n}</span><span style=${{marginLeft:'auto',fontSize:13,fontWeight:800,borderRadius:14,padding:'3px 10px',background:u?'var(--blue)':'#fff',color:u?'var(--yel)':'var(--blue)',whiteSpace:'nowrap'}}>${tag}</span></div>
+        <b style=${{display:'block',fontSize:21,marginTop:6}}>${t}</b>
+        <p style=${{fontSize:17,margin:'6px 0 0',lineHeight:1.35,opacity:.9}}>${d}</p></div>`)}
+    </div></div>
+  <p className="src">Dibujo ilustrativo: cada punto es una tienda; la amarilla es la que se evalúa. Cifras: cuaderno de tiendas gemelas y rutas con DENUE 2026 (INEGI), periodo 11.</p></div>`};
 
 /* I1 Integración: se conecta a lo que Mars ya hace */
 const I1=({on})=>{const SRC=[['Bot de Walmart','descarga automática',120],['Bot de Costco','descarga automática',275],['A mano','el resto de las cadenas',430]];
