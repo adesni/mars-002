@@ -833,47 +833,37 @@ const M1=({on})=>{const st=useStage(on,[300,900,1500,2100,2900,3700]);
   <p className="src">Error con tiendas que el modelo no vio. Calificación, simulación e inventario: tablero de Power BI, periodo 11. Gráficas de cada paso: ilustrativas.</p></div>`};
 
 /* M2 Gemelas contra grupos: KNN y clustering */
-const M2=({on})=>{const st=useStage(on,[300,1300,2300,3300,4300]);
-  const W=760,H=370,K=10,GC=['#ffffff','#8f93f2','#5b60e6'];
-  const D=useMemo(()=>{const r=rng(17),G=[{cx:205,cy:190,rx:150,ry:100,n:24,l:'Tipo A',lx:40,ly:74},{cx:555,cy:142,rx:150,ry:72,n:18,l:'Tipo B',lx:700,ly:50},{cx:560,cy:298,rx:150,ry:34,n:11,l:'Tipo C',lx:735,ly:352}],P=[];
-    G.forEach((g,gi)=>{for(let i=0;i<g.n;i++){const a=i*2.39996+gi,d=Math.sqrt((i+.6)/g.n)*.92;P.push({x:g.cx+Math.cos(a)*d*g.rx+(r()-.5)*14,y:g.cy+Math.sin(a)*d*g.ry+(r()-.5)*14,g:gi})}});
-    const S={x:372,y:162,g:0};const near=P.map((p,i)=>[Math.hypot(p.x-S.x,p.y-S.y),i]).sort((a,b)=>a[0]-b[0]).slice(0,K);
-    const ga=P.filter(p=>p.g===0),cen={x:ga.reduce((t,p)=>t+p.x,0)/ga.length,y:ga.reduce((t,p)=>t+p.y,0)/ga.length};
-    return {G,P,S,near:near.map(([_,i])=>i),rad:near[K-1][0]+22,cen}},[]);
-  const {G,P,S,near,rad,cen}=D;
-  const Panel=({knn,show,t,sub,res,d0})=>{const lit=i=>knn?near.includes(i):P[i].g===0;const act=knn?st>3:st>1;
+const M2=({on})=>{const st=useStage(on,[300,1200,2200,3100,4000]);
+  const W=760,H=380,K=10;
+  const D=useMemo(()=>{const P=[],G=[{cx:235,cy:195,rx:170,ry:120,n:16},{cx:545,cy:195,rx:150,ry:115,n:14}];
+    G.forEach((g,gi)=>{for(let i=0;i<g.n;i++){const a=i*2.39996+gi*1.3,d=Math.sqrt((i+.5)/g.n)*.9;P.push({x:g.cx+Math.cos(a)*d*g.rx,y:g.cy+Math.sin(a)*d*g.ry,g:gi})}});
+    const S={x:388,y:172};const ok=P.filter(p=>Math.hypot(p.x-S.x,p.y-S.y)>34);
+    const near=ok.map(p=>[Math.hypot(p.x-S.x,p.y-S.y),p]).sort((a,b)=>a[0]-b[0]).slice(0,K);
+    return {G,P:ok,S,near:near.map(([_,p])=>p),rad:near[K-1][0]+24}},[]);
+  const {G,P,S,near,rad}=D;
+  const Panel=({knn,show,act,chip,t,cap})=>{const lit=p=>knn?near.includes(p):p.g===0;
     return html`<div style=${{opacity:show?1:0,transform:show?'none':'translateY(30px)',transition:'opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)'}}>
-    <div className="row" style=${{gap:14,alignItems:'baseline'}}><span style=${{background:knn?'var(--yel)':'#fff',color:'var(--blue)',borderRadius:20,padding:'4px 16px',fontSize:18,fontWeight:800}}>${knn?'KNN':'K-means'}</span><p style=${{fontSize:30,fontWeight:800,margin:0}}>${t}</p></div>
-    <p style=${{fontSize:21,margin:'6px 0 12px',color:'var(--soft)',whiteSpace:'nowrap'}}>${sub}</p>
-    <div style=${{position:'relative',borderRadius:26,overflow:'hidden',background:'rgba(255,255,255,.05)',border:'2px solid '+(knn&&act?'var(--yel)':'rgba(255,255,255,.12)'),transition:'border-color .8s'}}>
-    <svg viewBox=${`0 0 ${W} ${H}`} style=${{display:'block',width:'100%'}}>
-      ${G.map((g,gi)=>html`<g key=${gi}><ellipse cx=${g.cx} cy=${g.cy} rx=${g.rx+22} ry=${g.ry+22} fill=${GC[gi]} fillOpacity=${!knn&&gi===0&&act?.14:.05} stroke=${GC[gi]} strokeOpacity=${!knn&&gi===0&&act?.9:.3} strokeWidth="2.5" strokeDasharray="8 7" style=${{transition:'fill-opacity .8s,stroke-opacity .8s'}}/><text x=${g.lx} y=${g.ly} fontSize="19" fontWeight="800" fill=${GC[gi]} opacity=${knn&&act?.35:.85} textAnchor=${gi===0?'start':'end'} style=${{transition:'opacity .8s'}}>${g.l}</text></g>`)}
-      ${knn?html`<circle cx=${S.x} cy=${S.y} r=${act?rad:0} fill="rgba(255,225,77,.13)" stroke="var(--yel)" strokeWidth="3" strokeDasharray="10 8" style=${{transition:'r 1s cubic-bezier(.2,.8,.2,1)'}}/>`:null}
-      ${P.map((p,i)=>lit(i)?html`<line key=${'l'+i} x1=${knn?S.x:cen.x} y1=${knn?S.y:cen.y} x2=${p.x} y2=${p.y} stroke=${knn?'var(--yel)':'rgba(255,255,255,.55)'} strokeWidth=${knn?3:1.6} pathLength="1" strokeDasharray="1" strokeDashoffset=${act?0:1} style=${{transition:`stroke-dashoffset .8s ease ${act?d0+(i%26)*35:0}ms`}}/>`:null)}
-      ${!knn?html`<line x1=${S.x} y1=${S.y} x2=${cen.x} y2=${cen.y} stroke="var(--yel)" strokeWidth="5" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset=${act?0:1} style=${{transition:'stroke-dashoffset .8s ease '+(act?d0+900:0)+'ms'}}/>`:null}
-      ${P.map((p,i)=>{const on2=!act||lit(i);return html`<circle key=${i} cx=${p.x} cy=${p.y} r=${act&&lit(i)?10:8} fill=${GC[p.g]} opacity=${on2?1:.25} style=${{transition:'opacity .8s, r .5s'}}/>`})}
-      ${!knn?html`<g opacity=${act?1:0} style=${{transition:'opacity .6s '+(d0+700)+'ms'}}><circle cx=${cen.x} cy=${cen.y} r="17" fill="var(--blue)" stroke="#fff" strokeWidth="3"/><path d=${`M${cen.x-7} ${cen.y-7} L${cen.x+7} ${cen.y+7} M${cen.x+7} ${cen.y-7} L${cen.x-7} ${cen.y+7}`} stroke="#fff" strokeWidth="3.5" strokeLinecap="round"/><rect x=${cen.x-88} y=${cen.y+24} width="176" height="30" rx="15" fill="#fff"/><text x=${cen.x} y=${cen.y+45} textAnchor="middle" fontSize="16" fontWeight="800" fill="var(--blue)">promedio del grupo</text></g>`:null}
-      <circle cx=${S.x} cy=${S.y} r="24" fill="none" stroke="var(--yel)" strokeWidth="3" opacity=".5"><animate attributeName="r" values="18;34;18" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2.4s" repeatCount="indefinite"/></circle>
-      <circle cx=${S.x} cy=${S.y} r="16" fill="var(--yel)" stroke="var(--blue)" strokeWidth="4"/>
-      <text x="22" y=${H-14} fontSize="14" fontWeight="600" fill="var(--soft)" opacity=".8">Más cerca = más parecida</text>
-    </svg></div>
-    <div className="row" style=${{gap:12,marginTop:12,opacity:act?1:0,transition:'opacity .6s 1.4s'}}><span className="big" style=${{fontSize:34,color:knn?'var(--yel)':'#fff'}}>${res[0]}</span><p style=${{fontSize:19,fontWeight:600,margin:0,lineHeight:1.25,maxWidth:560}}>${res[1]}</p></div></div>`};
+    <div className="row" style=${{gap:14}}><span style=${{background:knn?'var(--yel)':'#fff',color:'var(--blue)',borderRadius:20,padding:'4px 16px',fontSize:18,fontWeight:800}}>${chip}</span><p style=${{fontSize:30,fontWeight:800,margin:0}}>${t}</p></div>
+    <svg viewBox=${`0 0 ${W} ${H}`} style=${{display:'block',width:'100%',marginTop:8}}>
+      ${G.map((g,gi)=>html`<ellipse key=${gi} cx=${g.cx} cy=${g.cy} rx=${g.rx+26} ry=${g.ry+26} fill=${gi?'var(--lav)':'#fff'} fillOpacity=${!knn&&gi===0&&act?.12:.05} style=${{transition:'fill-opacity .8s'}}/>`)}
+      ${knn?html`<circle cx=${S.x} cy=${S.y} r=${act?rad:0} fill="rgba(255,225,77,.12)" stroke="var(--yel)" strokeWidth="3" strokeDasharray="9 8" style=${{transition:'r 1s cubic-bezier(.2,.8,.2,1)'}}/>`:null}
+      ${P.map((p,i)=>lit(p)?html`<line key=${'l'+i} x1=${S.x} y1=${S.y} x2=${p.x} y2=${p.y} stroke="var(--yel)" strokeWidth="2.5" pathLength="1" strokeDasharray="1" strokeDashoffset=${act?0:1} style=${{transition:`stroke-dashoffset .7s ease ${act?150+i*45:0}ms`}}/>`:null)}
+      ${P.map((p,i)=>html`<circle key=${i} cx=${p.x} cy=${p.y} r="10" fill=${p.g?'var(--lav)':'#fff'} opacity=${act&&!lit(p)?.25:1} style=${{transition:'opacity .8s'}}/>`)}
+      <circle cx=${S.x} cy=${S.y} r="17" fill="var(--yel)" stroke="var(--blue)" strokeWidth="5"/>
+    </svg>
+    <p style=${{fontSize:22,fontWeight:600,margin:'6px 0 0',lineHeight:1.35,opacity:act?1:0,transition:'opacity .6s .9s'}}>${cap}</p></div>`};
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="KNN y clustering" t=${html`Las gemelas se buscan <span className="y">alrededor de cada tienda</span>, no dentro de un grupo`}/>
-  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:60,marginTop:26}}>
-    <${Panel} knn=${false} show=${st>0} t="Por grupos" sub="La compara con el promedio de su grupo, aunque esté lejos" res=${['1 promedio','para todo el grupo, aunque ella esté en la orilla']} d0=${200}/>
-    <${Panel} knn=${true} show=${st>2} t="Tiendas gemelas" sub=${`La compara con sus ${K} más parecidas, sean del tipo que sean`} res=${['10 gemelas','con nombre, aunque sean de otro tipo']} d0=${200}/>
+  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:80,marginTop:30}}>
+    <${Panel} knn=${false} show=${st>0} act=${st>1} chip="K-means" t="Por grupos" cap=${html`Se compara con <b>todo su grupo</b>, aunque algunas tiendas estén lejos.`}/>
+    <${Panel} knn=${true} show=${st>2} act=${st>3} chip="KNN" t="Tiendas gemelas" cap=${html`Se compara con sus <b className="y">10 más parecidas</b>, sean del grupo que sean.`}/>
   </div>
-  <div className="row" style=${{gap:16,marginTop:22,opacity:st>4?1:0,transform:st>4?'none':'translateY(16px)',transition:'opacity .7s,transform .8s'}}>
-    <p style=${{fontSize:24,fontWeight:800,margin:0}}>Usamos los dos:</p>
-    <span style=${{background:'var(--yel)',color:'var(--blue)',borderRadius:30,padding:'8px 22px',fontSize:21,fontWeight:700}}><b>KNN</b> para comparar cada tienda</span>
-    <span style=${{border:'2px solid #fff',borderRadius:30,padding:'6px 22px',fontSize:21,fontWeight:700}}><b>K-means</b> para decidir el surtido de cada tipo</span>
-  </div>
+  <p className="p" style=${{fontWeight:700,marginTop:26,opacity:st>4?1:0,transition:'opacity .8s'}}>Usamos los dos: <span className="y">KNN para comparar</span> cada tienda y K-means para decidir el surtido de cada tipo.</p>
   <p className="src">Dibujo ilustrativo: cada punto es una tienda; la amarilla es la que se evalúa.</p></div>`};
 
 /* I1 Integración: se conecta a lo que Mars ya hace */
 const I1=({on})=>{const SRC=[['Bot de Walmart','descarga automática',120],['Bot de Costco','descarga automática',275],['A mano','el resto de las cadenas',430]];
-  const pS=c=>`M 312 ${c} C 352 ${c}, 342 275, 382 275`,pR='M 640 275 L 1040 275',pT='M 1040 275 C 1080 275, 1060 158, 1102 158',pB='M 1040 275 C 1080 275, 1060 398, 1102 398';
+  const pS=c=>`M 312 ${c} C 352 ${c}, 342 275, 382 275`,pR='M 640 275 L 1040 275',pT='M 1040 275 C 1080 275, 1060 158, 1102 158',pB='M 1040 275 C 1080 275, 1060 371, 1102 371';
   const chip=(t,bg,c)=>html`<span key=${t} style=${{background:bg,color:c||'var(--blue)',borderRadius:20,padding:'5px 14px',fontSize:16,fontWeight:700,whiteSpace:'nowrap'}}>${t}</span>`;
   const Out=({x,y,d,bg,k,t,sub,ill,chips,cb})=>html`<${A} c="z" d=${d} style=${{position:'absolute',left:x,top:y,width:538,height:228}}><div style=${{height:'100%',borderRadius:28,background:bg,color:'var(--blue)',padding:'20px 26px 20px 30px',boxShadow:'0 30px 60px rgba(0,0,0,.25)',display:'flex',flexDirection:'column',position:'relative',overflow:'hidden'}}>
       <p style=${{fontSize:14,fontWeight:800,letterSpacing:'.12em',textTransform:'uppercase',margin:0,opacity:.6}}>${k}</p>
@@ -882,7 +872,6 @@ const I1=({on})=>{const SRC=[['Bot de Walmart','descarga automática',120],['Bot
       <div style=${{position:'absolute',right:22,top:22,width:180,height:115}}>${ill}</div>
       <div style=${{display:'flex',flexWrap:'wrap',gap:6,marginTop:'auto'}}>${chips.map(c=>chip(c,cb))}</div></div><//>`;
   const BIill=html`<svg viewBox="0 0 150 96" width="180" height="115"><rect x="0" y="0" width="150" height="96" rx="14" fill="#eef0f8"/>${[[14,38],[38,58],[62,30],[86,68],[110,48]].map(([x,h],k)=>html`<rect key=${k} x=${x} y=${84-h} width="18" height=${on?h:0} rx="4" fill=${k===3?'var(--yel)':'var(--blue)'} style=${{transition:`height .8s cubic-bezier(.2,.8,.2,1) ${3600+k*90}ms, y .8s`}}/>`)}<line x1="10" y1="85" x2="140" y2="85" stroke="#c9cbff" strokeWidth="2"/></svg>`;
-  const STill=html`<svg viewBox="0 0 150 96" width="180" height="115"><rect x="6" y="2" width="144" height="34" rx="14" fill="var(--blue)"/><text x="78" y="23.5" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#fff">¿Por qué bajó Puebla?</text><rect x="0" y="44" width="134" height="50" rx="14" fill="#fff"/><rect x="12" y="56" width="96" height="7" rx="3.5" fill="var(--lav)"/><rect x="12" y="69" width="110" height="7" rx="3.5" fill="#c9cbff"/><rect x="12" y="82" width="70" height="5" rx="2.5" fill="#dfe0ff"/></svg>`;
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="Cómo se conecta con Mars" t=${html`Nos conectamos a lo que Mars <span className="y">ya hace</span>`}/>
   <div style=${{position:'relative',width:1640,height:560,marginTop:46}}>
@@ -905,7 +894,9 @@ const I1=({on})=>{const SRC=[['Bot de Walmart','descarga automática',120],['Bot
       ${['29 reglas de calidad','Datos cruzados','Tiendas gemelas','Fantasma y huecos','Ubicación y rutas','Calificación 0–100','Alertas del lunes','Simulador y calculadora','Radar de lanzamientos','Planograma con IA'].map((t,k)=>html`<div key=${t} style=${{display:'flex',alignItems:'center',gap:10,padding:'3px 0',borderTop:k?'1px solid #e6e8f6':'0',opacity:on?1:0,transform:on?'none':'translateX(-12px)',transition:`opacity .5s ${3000+k*120}ms, transform .6s ${3000+k*120}ms`}}><span style=${{width:26,height:22,flex:'none',borderRadius:11,background:'var(--yel)',fontSize:12,fontWeight:800,display:'grid',placeItems:'center'}}>${k+1}</span><span style=${{fontSize:15.5,fontWeight:700,whiteSpace:'nowrap'}}>${t}</span></div>`)}
     </div><//>
     <${Out} x=${1102} y=${44} d=${3400} bg="#fff" k="Para ver" t="Power BI" sub="cada quien ve lo suyo" ill=${BIill} chips=${['Dirección','Regionales','Promotores']} cb="var(--yel)"/>
-    <${Out} x=${1102} y=${284} d=${3900} bg="var(--yel)" k="Para entender y preguntar" t="Streamlit" sub="lee los mismos datos y te explica el tablero" ill=${STill} chips=${['Explica indicadores','Briefs y reportes']} cb="#fff"/>
+    <${A} c="z" d=${3900} style=${{position:'absolute',left:1102,top:296,width:538,height:150}}><div style=${{height:'100%',borderRadius:28,background:'var(--yel)',color:'var(--blue)',padding:'22px 30px',boxShadow:'0 30px 60px rgba(0,0,0,.25)',display:'flex',flexDirection:'column',justifyContent:'center'}}>
+      <p style=${{fontSize:14,fontWeight:800,letterSpacing:'.12em',textTransform:'uppercase',margin:0,opacity:.6}}>Para preguntar</p>
+      <p style=${{margin:'4px 0 0',fontSize:22,fontWeight:600,lineHeight:1.3}}><b className="big" style=${{fontSize:36,marginRight:12}}>Streamlit</b>explica lo que dice el tablero y arma briefs y reportes</p></div><//>
   </div>
   <${A} d=${4600} style=${{marginTop:30}}><div className="row" style=${{gap:16}}>${['Power BI','Python','R'].map(t=>html`<span key=${t} className="pill" style=${{height:56,minWidth:0,fontSize:24,padding:'0 28px'}}>${t}</span>`)}<p className="p" style=${{fontWeight:700,marginLeft:14}}>Las tres ya las usa Mars. Streamlit corre en Python.</p></div><//>
   <p className="src">Minuta de la sesión con Mars: bots de descarga solo en Walmart y Costco; usan Power BI, Python y R. Las tablas limpias también se leen en R.</p></div>`};
