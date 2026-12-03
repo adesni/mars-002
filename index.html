@@ -936,7 +936,8 @@ const I2=({on})=>{const st=useStage(on,[300,1100,1900,2700,3600,4400]);const Y='
     <div><p style=${{fontSize:22,fontWeight:700,margin:'0 0 14px'}}>Tres de las 29 reglas, sacadas de la base del periodo 11:</p>
       <div style=${{display:'flex',flexWrap:'wrap',gap:12}}>${['Chedraui: ceros que eran inventario no reportado','Walmart: semana 4 incompleta','Soriana: inventario que se repite'].map(t=>html`<span key=${t} style=${{border:'2px solid var(--lav)',borderRadius:26,padding:'8px 20px',fontSize:20,fontWeight:600}}>${t}</span>`)}</div></div>
     <div className="card" style=${{padding:'22px 30px',borderLeft:'6px solid var(--yel)',borderRadius:22}}><p style=${{fontSize:24,fontWeight:800,margin:0}}>¿Otra cadena u otro bot?</p><p style=${{fontSize:21,margin:'6px 0 0',color:'var(--soft)',lineHeight:1.35}}>Se agrega un traductor en Python.<br/>El modelo y el tablero no cambian.</p></div>
-  </div></div>`};
+  </div>
+  <div style=${{display:'flex',alignItems:'center',gap:16,marginTop:34,padding:'16px 26px',borderRadius:22,background:'rgba(255,225,77,.12)',border:'2px solid rgba(255,225,77,.45)',opacity:st>5?1:0,transition:'opacity .7s .3s'}}><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="var(--yel)" strokeWidth="2.2" strokeLinecap="round"><circle cx="6" cy="5" r="2.4"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="8" r="2.4"/><path d="M6 7.4v9.2M18 10.4c0 4-6 3.6-11 7"/></svg><p style=${{fontSize:23,margin:0,fontWeight:600}}>Todo el flujo, de la carpeta a la alerta del lunes, vive en un <b className="y">repositorio de GitHub, listo para correr</b>.</p></div></div>`};
 
 /* 0 Entrada cinematográfica: del caos al orden (solo pitch) */
 const INTRO={next:null,skip:null};
