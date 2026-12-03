@@ -101,6 +101,14 @@ html,body{height:100%;margin:0;background:var(--deep);color:var(--ink);font-fami
 @keyframes bz0{0%,100%{translate:0 0}20%{translate:calc(var(--a)*-1) 0}40%{translate:var(--a) 0}60%{translate:calc(var(--a)*-.6) 0}80%{translate:calc(var(--a)*.6) 0}}
 @keyframes bz1{0%,100%{translate:0 0}20%{translate:calc(var(--a)*-1) 0}40%{translate:var(--a) 0}60%{translate:calc(var(--a)*-.6) 0}80%{translate:calc(var(--a)*.6) 0}}
 .pk{transition:opacity .5s ease,transform 1s cubic-bezier(.5,0,.3,1)}
+.idot{position:absolute;border-radius:50%;background:var(--yel);translate:-50% -50%;transition:left 1.1s cubic-bezier(.6,0,.2,1),top 1.1s cubic-bezier(.6,0,.2,1),width 1.1s cubic-bezier(.6,0,.2,1),height 1.1s cubic-bezier(.6,0,.2,1),opacity .6s ease}
+.idot.pl{animation:dpl 2.4s ease-in-out infinite}
+@keyframes dpl{0%,100%{scale:1}50%{scale:1.18}}
+.sdot{display:inline-block;width:.15em;height:.15em;border-radius:50%;background:var(--yel);margin-left:.05em}
+.sdot.go{animation:dropDot 1.3s cubic-bezier(.45,0,.55,1) both}
+@keyframes dropDot{0%{transform:translateY(-8em);opacity:0}12%{opacity:1}55%{transform:translateY(0)}70%{transform:translateY(-.9em)}84%{transform:translateY(0)}93%{transform:translateY(-.25em)}100%{transform:translateY(0)}}
+.scn{position:absolute;inset:0;transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.gd{transition:fill .5s ease,r .5s ease}
 .shf{position:absolute;top:300px;width:700px;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .mxp{fill:rgba(255,255,255,0);stroke:var(--lav);stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3.2s cubic-bezier(.4,0,.2,1),fill 1.2s ease 2.6s}
 .mxp.drawn{stroke-dashoffset:0;fill:rgba(255,255,255,.06)}
@@ -709,19 +717,44 @@ const ROI=({on})=>{const st=useStage(on,[300,1000,1700,2500,3300]);
   <p className="src">Simulador del tablero (13 semanas, 100 corridas), en GSV. Es venta, no utilidad: no tenemos los márgenes de Mars. *Precio de lista, a confirmar con Mars.</p></div>`};
 
 /* 32 Cierre */
-const S32=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center'}}>
-  <div style=${{display:'flex',flexDirection:'column',alignItems:'center'}}>
-  <div className="row" style=${{alignItems:'center',gap:90}}>
-    <${A} d=${100}><div style=${{transform:'scale(.92)',transformOrigin:'center'}}><${Shelf} mode="refill" go=${on}/></div><//>
-    <div style=${{maxWidth:820}}>
-      <${A} d=${300}><p className="k" style=${{color:'var(--yel)',marginBottom:24}}>El anaquel del principio</p><//>
-      <${A} d=${2300}><div className="big" style=${{fontSize:112}}>Ahora sí</div><div className="big y" style=${{fontSize:112,marginTop:6}}>está aquí.</div><//>
-      <${A} d=${2900}><p className="p" style=${{marginTop:34,fontSize:32,fontWeight:600}}>Mars sí tenía ese chocolate. Sweet Spot lo lleva a la tienda donde lo buscan, en la cantidad justa.</p><//>
-      <${A} d=${3400}><div style=${{display:'inline-flex',alignItems:'center',gap:16,marginTop:40,padding:'16px 30px',border:'2px solid var(--yel)',borderRadius:999,fontSize:24,fontWeight:700,whiteSpace:'nowrap'}}><span className="y">El primer paso</span><span>6 semanas</span><span className="sf">·</span><span>2 cadenas</span><span className="sf">·</span><span>5 rutas</span><span className="sf">·</span><span>grupo control</span></div><//>
+const GRID=(()=>{let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647;const lit=new Set();while(lit.size<59)lit.add(Math.floor(r()*715));const o=[...lit];for(let k=o.length-1;k>0;k--){const m=Math.floor(r()*(k+1));[o[k],o[m]]=[o[m],o[k]]}const ord={};o.forEach((v,k)=>ord[v]=k);return ord})();
+const S32=({on})=>{const [st,setSt]=useState(0);const stR=useRef(0);
+  useEffect(()=>{stR.current=0;setSt(0);if(!on)return;STEP.next=()=>{if(stR.current<3){stR.current+=1;setSt(stR.current);return true}return false};return()=>{STEP.next=null}},[on]);
+  const sc=(k)=>({opacity:on&&st===k?1:0,transform:on&&st===k?'none':(st>k?'translateY(-30px)':'translateY(30px)'),pointerEvents:'none'});
+  const v=(k,d)=>({opacity:on&&st===k?1:0,transform:on&&st===k?'none':'translateY(24px)',transition:on&&st===k?`opacity .7s ease ${d}ms,transform .9s cubic-bezier(.2,.8,.2,1) ${d}ms`:'opacity .3s,transform .3s'});
+  return html`<div className=${'s '+(on?'on':'')} style=${{padding:0}}>
+  <div className="scn" style=${sc(0)}>
+    <div style=${{position:'absolute',left:170,top:250}}><${Shelf} mode="refill" go=${on&&st===0}/></div>
+    <div style=${{position:'absolute',left:1000,top:330,width:800}}>
+      <p className="k y" style=${v(0,200)}>El anaquel del principio</p>
+      <div className="big" style=${{fontSize:104,lineHeight:1.05,...v(0,1700)}}>Empezamos<br/>con un punto.</div>
+      <div className="big y" style=${{fontSize:104,lineHeight:1.05,marginTop:24,...v(0,2500)}}>Menos de uno.</div>
     </div>
   </div>
-  <${A} d=${3800}><div className="row" style=${{justifyContent:'center',alignItems:'center',gap:32,marginTop:56}}><img src=${LOGO} alt="Mars" style=${{height:46}}/><div style=${{width:2,height:46,background:'rgba(255,255,255,.25)'}}></div><div className="big" style=${{fontSize:38}}>Sweet Spot<span className="y">.</span></div><p className="p sf" style=${{fontSize:24}}>Lo justo para cada tienda</p></div><p className="p sf" style=${{marginTop:22,fontSize:20,textAlign:'center'}}>Marisol Manzanarez · Camila Díaz · Andrea Desni · María Fernanda Lomelí · Diego Castillo</p><//>
-  </div></div>`;
+  <div className="scn" style=${sc(1)}>
+    <div style=${{position:'absolute',left:0,right:0,top:120,textAlign:'center'}}>
+      <p className="k" style=${v(1,100)}>715 tiendas con calificación</p>
+      <div className="big" style=${{fontSize:72,lineHeight:1.1,...v(1,250)}}>Ese punto está repartido en cientos de anaqueles.</div>
+      <div className="big y" style=${{fontSize:72,lineHeight:1.1,marginTop:8,...v(1,1700)}}>Ya sabemos por cuáles empezar.</div>
+    </div>
+    <svg viewBox="0 0 1430 338" style=${{position:'absolute',left:245,top:470,width:1430,height:338}}>${Array.from({length:715},(_,k)=>{const o=GRID[k],l=o!==undefined&&on&&st>=1;return html`<circle key=${k} className="gd" cx=${13+(k%55)*26} cy=${13+Math.floor(k/55)*26} r=${l?10:6} fill=${l?'var(--yel)':'rgba(143,147,242,.38)'} style=${{transitionDelay:l?(1100+o*28)+'ms':'0ms'}}/>`})}</svg>
+    <div className="row" style=${{position:'absolute',left:0,right:0,top:850,justifyContent:'center',gap:50,fontSize:28,fontWeight:700,...v(1,2700)}}><span className="row" style=${{gap:14}}><svg width="22" height="22"><circle cx="11" cy="11" r="10" fill="var(--yel)"/></svg>59 tiendas primero: 81 % de la venta perdida</span><span className="row sf" style=${{gap:14}}><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="rgba(143,147,242,.6)"/></svg>las demás, después</span></div>
+  </div>
+  <div className="scn" style=${sc(2)}>
+    <div style=${{position:'absolute',left:0,right:0,top:200,textAlign:'center'}}>
+      <p className="k y" style=${v(2,100)}>El primer paso</p>
+      <div className="row" style=${{justifyContent:'center',gap:110,marginTop:40}}>${[['6','semanas'],['2','cadenas'],['5','rutas']].map(([n,l],k)=>html`<div key=${l} style=${v(2,300+k*350)}><div className="big" style=${{fontSize:220}}>${n}</div><p className="p" style=${{fontSize:40,fontWeight:700}}>${l}</p></div>`)}</div>
+      <p className="p" style=${{fontSize:40,fontWeight:700,marginTop:70,...v(2,1500)}}>Medido contra un <span className="y">grupo control</span>, para decidir con datos si se escala.</p>
+    </div>
+  </div>
+  <div className="scn" style=${sc(3)}>
+    <div style=${{position:'absolute',left:0,right:0,top:250,textAlign:'center'}}>
+      <div className="big" style=${{fontSize:230,...v(3,200)}}>Sweet Spot<span className=${'sdot'+(on&&st===3?' go':'')} style=${{animationDelay:'.9s'}}></span></div>
+      <p className="p sf" style=${{fontSize:40,marginTop:30,...v(3,2300)}}>Lo justo para cada tienda</p>
+      <div style=${v(3,2700)}><img src=${LOGO} alt="Mars" style=${{height:56,marginTop:80}}/><p className="p sf" style=${{marginTop:30,fontSize:22}}>Marisol Manzanarez · Camila Díaz · Andrea Desni · María Fernanda Lomelí · Diego Castillo</p></div>
+    </div>
+  </div>
+  </div>`};
 
 /* V Plataforma */
 const V1=({on})=>html`<div className=${'s '+(on?'on':'')}>
@@ -996,7 +1029,7 @@ const I2=({on})=>{const st=useStage(on,[300,1100,1900,2700,3600,4400]);const Y='
   </div></div>`};
 
 /* 0 Entrada cinematográfica: del caos al orden (solo pitch) */
-const INTRO={next:null,skip:null};
+const INTRO={next:null,skip:null};const STEP={next:null};
 const SND=(()=>{let ac=null,master=null,muted=false,live=[],nb=null;
   const ctx=()=>{if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C();master=ac.createGain();master.gain.value=muted?0:.9;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac};
   const env=(g,t,a,peak,dec)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+dec)};
@@ -1026,33 +1059,34 @@ const Shelf=({mode,go})=>{const X=[30,141,252,363,474,585],W=86;const pack=(x,y,
     ${[180,360,540].map(y=>html`<rect key=${y} x="0" y=${y} width="700" height="10" fill="var(--lav)"/>`)}
     ${X.map((x,k)=>pack(x,40,'#fff','t'+k,false))}
     ${mode==='full'&&X.map((x,k)=>pack(x+14,224,'#c9ad2e','ff'+k,false,126))}
-    ${X.map((x,k)=>html`<g key=${'m'+k} className="pk" style=${mode==='refill'?{opacity:go?1:0,transform:go?'none':'translateY(-60px)',transitionDelay:go?(900+k*220)+'ms':'0ms'}:{opacity:mode==='empty'&&go?0:1,transitionDelay:mode==='empty'&&go?(700+k*260)+'ms':'0ms'}}>${pack(x,236,'var(--yel)','mm'+k,true,114)}</g>`)}
-    ${X.map((x,k)=>html`<g key=${'b'+k} className="pk" style=${k===2&&mode==='empty'?{opacity:go?0:1,transform:go?'translateY(-320px)':'none',transitionDelay:go?'4200ms':'0ms',transitionDuration:'1.2s'}:{}}>${pack(x,400,'#5d61c9','bb'+k,false)}</g>`)}
+    ${X.map((x,k)=>html`<g key=${'m'+k} className="pk" style=${mode==='refill'?{opacity:go?1:0,transform:go?'none':'translateY(-60px)',transitionDelay:go?(900+k*220)+'ms':'0ms'}:{opacity:mode==='empty'&&go?0:1,transitionDelay:mode==='empty'&&go?(500+k*160)+'ms':'0ms'}}>${pack(x,236,'var(--yel)','mm'+k,true,114)}</g>`)}
+    ${X.map((x,k)=>html`<g key=${'b'+k} className="pk" style=${k===2&&mode==='empty'?{opacity:go?0:1,transform:go?'translateY(-320px)':'none',transitionDelay:go?'2400ms':'0ms',transitionDuration:'1s'}:{}}>${pack(x,400,'#5d61c9','bb'+k,false)}</g>`)}
     <rect x="30" y="376" width="140" height="30" rx="6" fill="var(--lav)"/><text x="44" y="398" fontSize="18" fontWeight="700" fill="var(--blue)">Otra marca</text><rect x="30" y="196" width="190" height="30" rx="6" fill="#fff"/><text x="44" y="218" fontSize="18" fontWeight="700" fill="var(--blue)">Chocolate Mars</text>
   </svg>`};
+const DOTY=478;
 function Intro({active,onDone}){
   const [ph,setPh]=useState(0),[notes,setNotes]=useState([]),[hits,setHits]=useState({}),[rips,setRips]=useState([]),[flash,setFlash]=useState(0),[fin,setFin]=useState(false),[cnt,setCnt]=useState(0);
   const phR=useRef(0),finR=useRef(false),t0=useRef({}),tm=useRef([]);const [bz,setBz]=useState(0);
-  const DUR={1:4500,5:7500,10:7000};const NX=p=>p===1?5:p===4?1:p===5?10:p===10?6:p+1;
+  const DUR={5:3600,10:3600};const NX=p=>({0:11,11:2,2:3,3:4,4:1,1:5,5:10,10:6})[p];
   const clear=()=>{tm.current.forEach(clearTimeout);tm.current=[]};
   const later=(f,ms)=>{tm.current.push(setTimeout(f,ms))};
-  const spawn=(n,gap,st)=>{const P=phR.current;if(P!==5&&P!==10)return;const r=Math.random,e=performance.now()-st;
+  const spawn=(n,gap,st)=>{const P=phR.current;if(P!==5&&P!==10)return;const r=Math.random,e=performance.now()-st;if(e>DUR[P])return;
     if(P===10)setNotes(a=>{const b=[...a,{id:n,k:n%NT.length,neat:n<7,x:40+r()*1180,y:30+r()*820,rot:(r()-.5)*14,sc:.8+r()*.24}];return b.length>80?b.slice(b.length-80):b});
     const c=NTC[n%NT.length];if(P!==5){}else if(c){setHits(h=>({...h,[c]:(h[c]||0)+1}));setRips(a=>[...a.slice(-24),{id:n,c}])}else setFlash(n);
     if(P===5)setCnt(Math.min(6129,Math.round(6129*Math.pow(Math.min(1,e/DUR[5]),1.8))));if(P===10){setBz(n+1);SND.buzz(n)}else SND.pop(n);
     later(()=>spawn(n+1,Math.max(55,gap*.86),st),gap)};
   const enter=p=>{clear();phR.current=p;t0.current[p]=performance.now();setPh(p);
-    if(p===5){setNotes([]);setHits({});setRips([]);setCnt(0);SND.drone();SND.riser((DUR[5]+DUR[10])/1000);later(()=>spawn(0,700,performance.now()),900);later(()=>setCnt(6129),DUR[5]-200)}
-    if(p===10){setNotes([]);setBz(0);setCnt(6129);later(()=>spawn(0,850,performance.now()),500)}
-    if(p===2){SND.chord()}
-    if(p===3){[0,1,2,3,4,5].forEach(k=>later(()=>SND.pop(k),700+k*260));later(()=>SND.swoosh(true),4200)}
+    if(p===5){setNotes([]);setHits({});setRips([]);setCnt(0);SND.drone();SND.riser((DUR[5]+DUR[10])/1000);later(()=>spawn(0,380,performance.now()),300);later(()=>setCnt(6129),DUR[5]-200)}
+    if(p===10){setNotes([]);setBz(0);setCnt(6129);later(()=>spawn(0,420,performance.now()),400)}
+    if(p===11){SND.chord()}if(p===2){SND.swoosh(true)}
+    if(p===3){[0,1,2,3,4,5].forEach(k=>later(()=>SND.pop(k),500+k*160));later(()=>SND.swoosh(true),2400)}
     if(p===4){SND.swoosh(false);later(()=>SND.ding(),2300)}
     if(p===6){SND.cut();SND.swoosh(false);finR.current=false;setFin(false);later(()=>{finR.current=true;setFin(true);SND.ding()},1900)}
     if(p===7){SND.swoosh(true);SND.chord()}
-    if(DUR[p])later(()=>enter(NX(p)),DUR[p])};
+    };
   const finish=()=>{clear();SND.cut();phR.current=8;onDone()};
   useEffect(()=>{if(!active)return;clear();phR.current=0;finR.current=false;t0.current={};setPh(0);setNotes([]);setFin(false);setCnt(0);setHits({});setRips([]);
-    INTRO.next=()=>{const p=phR.current;if(p===0){SND.start();enter(2);return true}if(p<=5||p===10){enter(NX(p));return true}if(p===6){if(finR.current)enter(7);return true}if(p===7){finish();return true}return false};
+    INTRO.next=()=>{const p=phR.current;if(p===0){SND.start();enter(11);return true}if(p===11||p<=5||p===10){enter(NX(p));return true}if(p===6){if(finR.current)enter(7);return true}if(p===7){finish();return true}return false};
     INTRO.skip=finish;
     return()=>{INTRO.next=null;INTRO.skip=null;clear();SND.cut()}},[active]);
   const neat=notes.filter(n=>n.neat),nn=neat.length;
@@ -1065,35 +1099,36 @@ function Intro({active,onDone}){
       ${Object.keys(hits).map(c=>{const [x,y,l,an]=CITY[c],n=hits[c],rr=7+Math.min(n,14)*1.6;return html`<g key=${c}><circle cx=${x} cy=${y} r=${rr} fill="var(--yel)" style=${{transition:'r .3s'}}/><text x=${an==='end'?x-rr-12:x+rr+12} y=${c==='pue'?y+26:c==='poz'?y-12:c==='qro'?y-14:c==='mx'?y+30:y+8} textAnchor=${an} fontSize="24" fontWeight="700" fill="#fff">${l}</text></g>`})}
     </g></svg>
     <p style=${{position:'absolute',left:0,right:0,bottom:70,textAlign:'center',fontSize:20,color:'var(--lav)',margin:0,opacity:ph===0?.45:0,transition:'opacity .5s'}}>Clic o → para empezar · M: silenciar · Esc: saltar</p>
-    <div style=${{position:'absolute',left:140,right:140,top:300,textAlign:'center'}}>
-      <p className="k" style=${vis(ph===2,200)}>Chocolate en México</p>
-      <h2 className="big" style=${{fontSize:104,lineHeight:1.06,margin:'10px 0 0',...vis(ph===2,500)}}>Mars está a menos de un punto<br/>de ser el número uno.</h2>
-      <p className="p" style=${{fontSize:42,fontWeight:700,marginTop:60,...vis(ph===2,2600)}}>Esa distancia no se gana en una junta. <span className="y">Se gana en el anaquel.</span></p>
-    </div>
+    <div className=${'idot'+(ph===0||ph===11?' pl':'')} style=${{left:960,top:ph===2?DOTY:500,width:ph===2?40:46,height:ph===2?40:46,opacity:ph===0||ph===11||ph===2?1:0}}></div>
+    <p className="big" style=${{position:'absolute',left:0,right:0,top:600,textAlign:'center',fontSize:60,margin:0,...vis(ph===11,300)}}>Todo lo que van a ver hoy<br/>trata de <span className="y">un punto.</span></p>
+    <p className="k" style=${{position:'absolute',left:0,right:0,top:170,textAlign:'center',...vis(ph===2,200)}}>Participación en chocolate, México 2026</p>
+    <div className="big" style=${{position:'absolute',left:0,right:0,top:230,display:'flex',fontSize:300,lineHeight:1,opacity:ph===2?1:0,transition:ph===2?'opacity .7s ease .7s':'opacity .3s'}}><span style=${{flex:1,textAlign:'right'}}>0</span><span style=${{width:70}}></span><span className="y" style=${{flex:1,textAlign:'left'}}>72</span></div>
+    <p className="p" style=${{position:'absolute',left:0,right:0,top:590,textAlign:'center',fontSize:46,fontWeight:700,...vis(ph===2,1200)}}>puntos separan a Mars del primer lugar.</p>
+    <p className="p" style=${{position:'absolute',left:0,right:0,top:720,textAlign:'center',fontSize:40,fontWeight:600,color:'var(--soft)',...vis(ph===2,2200)}}>Esa distancia no se gana en una junta. <span className="y">Se gana en el anaquel.</span></p>
     <div className="shf" style=${{left:140,opacity:ph===3||ph===4?1:0,transform:ph===3||ph===4?'none':'translateY(40px)'}}><${Shelf} mode="empty" go=${ph>=3}/></div>
     <p className="p" style=${{position:'absolute',left:140,width:700,top:880,textAlign:'center',fontWeight:700,...vis(ph===4,900)}}>Una tienda: <span className="y">agotado</span></p>
     <div style=${{position:'absolute',left:1000,width:800,top:330}}>
-      <p className="k" style=${vis(ph===3,200)}>Un sábado cualquiera</p>
+      <p className="k" style=${vis(ph===3,200)}>Un punto de venta, un sábado</p>
       <p className="big" style=${{fontSize:64,lineHeight:1.12,margin:'0 0 46px',...vis(ph===3,400)}}>Alguien va por su chocolate Mars.</p>
-      <p className="big y" style=${{fontSize:64,lineHeight:1.12,margin:'0 0 46px',...vis(ph===3,2500)}}>El anaquel está vacío.</p>
-      <p className="big" style=${{fontSize:64,lineHeight:1.12,margin:0,...vis(ph===3,4300)}}>No espera.<br/>Se lleva otra marca.</p>
+      <p className="big y" style=${{fontSize:64,lineHeight:1.12,margin:'0 0 46px',...vis(ph===3,1300)}}>El anaquel está vacío.</p>
+      <p className="big" style=${{fontSize:64,lineHeight:1.12,margin:0,...vis(ph===3,2400)}}>No espera.<br/>Se lleva otra marca.</p>
     </div>
     <div style=${{position:'absolute',left:140,right:140,top:96,textAlign:'center'}}>
       <p className="k" style=${vis(ph===4,100)}>Esa misma semana</p>
-      <h2 className="big" style=${{fontSize:70,lineHeight:1.08,whiteSpace:'nowrap',margin:'6px 0 0',...vis(ph===4,300)}}>Mars sí tenía ese chocolate. <span className="y">En otra tienda.</span></h2>
+      <h2 className="big" style=${{fontSize:70,lineHeight:1.08,whiteSpace:'nowrap',margin:'6px 0 0',...vis(ph===4,300)}}>Sí existía. <span className="y">Estaba en otro punto de venta.</span></h2>
     </div>
     <div className="shf" style=${{left:1080,opacity:ph===4?1:0,transform:ph===4?'none':'translateX(60px)',transitionDelay:ph===4?'.6s':'0s'}}><${Shelf} mode="full" go=${false}/></div>
     <svg viewBox="0 0 1920 1080" style=${{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none'}}><path d="M850 560 C 920 470, 1000 470, 1070 560" fill="none" stroke="var(--yel)" strokeWidth="5" strokeDasharray="12 12" strokeLinecap="round" style=${{opacity:ph===4?1:0,transition:'opacity .8s ease 1.6s'}}/></svg>
     <p className="p" style=${{position:'absolute',left:1080,width:700,top:880,textAlign:'center',fontWeight:700,...vis(ph===4,1500)}}>Misma cadena: <span className="y">tres semanas sin venderse</span></p>
-    <p className="p" style=${{position:'absolute',left:140,right:140,bottom:40,textAlign:'center',fontSize:34,fontWeight:700,...vis(ph===4,3200)}}>Y no es un caso: pasa en todo el país, cada semana.</p>
+    <p className="p" style=${{position:'absolute',left:140,right:140,bottom:40,textAlign:'center',fontSize:34,fontWeight:700,...vis(ph===4,2300)}}>Y no es un caso: pasa en todo el país, cada semana.</p>
     <div style=${{position:'absolute',left:0,right:0,top:64,display:'flex',justifyContent:'center',...vis((ph===1||ph===5),ph===1?900:0)}}><div style=${{display:'flex',alignItems:'center',gap:22,padding:'14px 34px 14px 16px',borderRadius:60,background:'rgba(255,255,255,.07)',boxShadow:'inset 0 0 0 1.5px rgba(143,147,242,.55)'}}>
       <svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="35" fill="#fff"/>${Array.from({length:12},(_,k)=>html`<line key=${k} x1="38" y1=${k%3?7:6} x2="38" y2=${k%3?11:14} stroke="var(--blue)" strokeWidth=${k%3?2:3.5} strokeLinecap="round" transform=${`rotate(${k*30} 38 38)`}/>`)}
-        <g style=${{transformOrigin:'38px 38px',transform:`rotate(${(ph===1||ph===5)?210:150}deg)`,transition:'transform 3.2s cubic-bezier(.3,0,.2,1) 1s'}}><line x1="38" y1="38" x2="38" y2="20" stroke="var(--blue)" strokeWidth="5" strokeLinecap="round"/></g>
-        <g style=${{transformOrigin:'38px 38px',transform:`rotate(${(ph===1||ph===5)?0:-720}deg)`,transition:'transform 3.2s cubic-bezier(.3,0,.2,1) 1s'}}><line x1="38" y1="38" x2="38" y2="12" stroke="var(--blue)" strokeWidth="3" strokeLinecap="round"/></g>
+        <g style=${{transformOrigin:'38px 38px',transform:`rotate(${(ph===1||ph===5)?210:150}deg)`,transition:'transform 2.2s cubic-bezier(.3,0,.2,1) .5s'}}><line x1="38" y1="38" x2="38" y2="20" stroke="var(--blue)" strokeWidth="5" strokeLinecap="round"/></g>
+        <g style=${{transformOrigin:'38px 38px',transform:`rotate(${(ph===1||ph===5)?0:-720}deg)`,transition:'transform 2.2s cubic-bezier(.3,0,.2,1) .5s'}}><line x1="38" y1="38" x2="38" y2="12" stroke="var(--blue)" strokeWidth="3" strokeLinecap="round"/></g>
         <circle cx="38" cy="38" r="4" fill="var(--yel)" stroke="var(--blue)" strokeWidth="2"/></svg>
       <div style=${{textAlign:'left'}}><p style=${{margin:0,fontSize:20,fontWeight:700,letterSpacing:'.14em',textTransform:'uppercase',color:'var(--soft)'}}>Lunes</p><p style=${{margin:'2px 0 0',fontSize:44,fontWeight:800,letterSpacing:'-.01em',lineHeight:1}}>7:00 <span style=${{fontSize:26,fontWeight:600,color:'var(--soft)'}}>a.m.</span></p></div>
     </div></div>
-    <p className="p" style=${{position:'absolute',left:0,right:0,bottom:70,textAlign:'center',color:'var(--soft)',...vis(ph===1,1800)}}>Así empieza la semana en Mars.</p>
+    <p className="p" style=${{position:'absolute',left:0,right:0,bottom:70,textAlign:'center',color:'var(--soft)',...vis(ph===1,1200)}}>Miles de puntos de venta. Así empieza el lunes en Mars.</p>
     <div className="phn" style=${{opacity:ph===10||ph===6?1:0,transform:ph===10||ph===6?'none':'translateY(120px)','--a':Math.min(2+bz*.5,16)+'px',animation:ph===10&&bz?`bz${bz%2} ${bz>12?.22:.32}s linear`:'none'}}>
       <i style=${{left:-3,top:170,height:34}}></i><i style=${{left:-3,top:232,height:62}}></i><i style=${{left:-3,top:306,height:62}}></i><i style=${{right:-3,top:250,height:96}}></i>
       <div className="phn-b"><div className="phn-s">
@@ -1111,10 +1146,10 @@ function Intro({active,onDone}){
     <div className=${'nts'+(ph===6?' gone':'')} style=${{display:ph===10||ph===6?'block':'none'}}>${notes.map(n=>{const [t,b]=NT[n.k];const st=n.neat?{left:764,top:334+(nn-1-n.id)*80,'--r':'0deg','--s':.515,transformOrigin:'0 0'}:{left:n.x,top:n.y,'--r':n.rot+'deg','--s':n.sc,zIndex:10+n.id};return html`<${Ntf} key=${n.id} cls=${n.neat?'ios':''} t=${t} b=${b} style=${st}/>`})}</div>
     <div style=${{position:'absolute',left:0,right:0,bottom:46,textAlign:'center',zIndex:200,...vis((ph===5||ph===10)&&cnt>0,0)}}><span className="pill" style=${{background:'var(--blue)',height:72,fontSize:28}}><span className="y" style=${{fontVariantNumeric:'tabular-nums',marginRight:10}}>${fmt(cnt)}</span> pendientes esta semana${cnt>=6129?' · en 2,326 tiendas':''}</span></div>
     ${fin&&html`<${Ntf} cls=${'fin'+(ph===7?' exp':'')} h="Mars · Alerta del lunes" w="7:00" t="59 tiendas primero" b="Ahí está 81 % de la venta perdida de las 715 tiendas con calificación. Empieza aquí." style=${{left:470,top:400}}/>`}
-    <div style=${{position:'absolute',left:140,right:140,top:330,textAlign:'center'}}>
+    <div style=${{position:'absolute',left:140,right:140,top:280,textAlign:'center'}}>
       <p className="k y" style=${vis(ph===7,300)}>Cada lunes</p>
-      <h2 className="big" style=${{fontSize:84,lineHeight:1.1,margin:'10px 0 0',...vis(ph===7,450)}}>Los datos ya están.<br/><span className="y">Lo difícil es elegir por dónde empezar.</span></h2>
-      <p className="p" style=${{fontSize:38,fontWeight:700,marginTop:56,...vis(ph===7,2600)}}>Para eso hicimos <span className="y">Sweet Spot</span>: empezar cada semana por lo que más importa.</p>
+      <div className="big" style=${{fontSize:200,margin:'10px 0 0',...vis(ph===7,500)}}>Sweet Spot<span className=${'sdot'+(ph===7?' go':'')}></span></div>
+      <p className="p" style=${{fontSize:46,fontWeight:700,marginTop:60,...vis(ph===7,1900)}}>Encontrar el <span className="y">punto justo</span> de cada tienda.</p>
     </div>
   </div>`}
 
@@ -1127,12 +1162,12 @@ function App(){
   const start=()=>{const m=/^#s(\d+)$/.exec(location.hash);return m?Math.min(SL.length-1,Math.max(0,m[1]-1)):0};
   const [i,setI]=useState(start);const hasIntro=SL===SHORT;const [intro,setIntro]=useState(()=>hasIntro&&start()===0);const [sc,setSc]=useState(1);const [seen,setSeen]=useState(false);const [cur,setCur]=useState(-1);const st=useRef();
   useEffect(()=>{let a,b;a=requestAnimationFrame(()=>{b=requestAnimationFrame(()=>setCur(i))});return()=>{cancelAnimationFrame(a);cancelAnimationFrame(b)}},[i]);
-  const fwd=()=>{if(INTRO.next&&INTRO.next())return;go(v=>v+1)};
+  const fwd=()=>{if(INTRO.next&&INTRO.next())return;if(STEP.next&&STEP.next())return;go(v=>v+1)};
   const go=n=>setI(v=>Math.max(0,Math.min(SL.length-1,typeof n==='function'?n(v):n)));
   useEffect(()=>{const f=()=>setSc(Math.min(innerWidth/1920,innerHeight/1080));f();addEventListener('resize',f);return()=>removeEventListener('resize',f)},[]);
   useEffect(()=>{try{history.replaceState(null,'','#s'+(i+1))}catch(e){} if(Math.abs(i-BIi)<=1)setSeen(true)},[i]);
   useEffect(()=>{const k=e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();fwd()}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(v=>v-1)}else if(e.key==='Escape'){if(INTRO.skip)INTRO.skip()}else if(e.key==='m'||e.key==='M')SND.mute();else if(e.key==='i'||e.key==='I'){if(hasIntro){go(0);setIntro(true)}}else if(e.key==='Home')go(0);else if(e.key==='End')go(SL.length-1);else if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}};addEventListener('keydown',k);return()=>removeEventListener('keydown',k)},[]);
-  const click=e=>{if(e.target.closest('button,a,iframe,.no-adv'))return;if(INTRO.next){fwd();return}const r=st.current.getBoundingClientRect();if((e.clientX-r.left)<r.width*.25)go(v=>v-1);else fwd()};
+  const click=e=>{if(e.target.closest('button,a,iframe,.no-adv'))return;if(INTRO.next||STEP.next){fwd();return}const r=st.current.getBoundingClientRect();if((e.clientX-r.left)<r.width*.25)go(v=>v-1);else fwd()};
   return html`<div>
     <div ref=${st} className="stage" onClick=${click} style=${{transform:`scale(${sc}) translate(-50%,-50%)`}}>
       ${SL.map((S,j)=>Math.abs(j-i)<=1||(j===BIi&&seen)?html`<${S} key=${j} on=${j===i&&cur===i&&!(j===0&&intro)} seen=${seen}/>`:null)}
