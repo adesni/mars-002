@@ -343,7 +343,7 @@ const S5=({on})=>{const st=useStage(on,[300,1000,1700,2400,3300]);const Y='#ffe1
     html`<svg viewBox="0 0 200 110"><rect x="10" y="14" width="180" height="36" rx="18" fill=${Y}/><text x="100" y="38" textAnchor="middle" fontSize="17" fontWeight="800" fill="#0a0a9e">Surtir 1,081</text><rect x="10" y="62" width="180" height="36" rx="18" fill="none" stroke=${W} strokeWidth="3"/><text x="100" y="86" textAnchor="middle" fontSize="17" fontWeight="800" fill=${W}>Frenar 5,048</text></svg>`];
   const T=[['Agrupar','Cada tienda con sus 10 gemelas'],['Comparar','¿Vende como sus gemelas?'],['Estimar','Venta esperada − inventario útil'],['Actuar','Una acción para el promotor']];
   return html`<div className=${'s '+(on?'on':'')}>
-  <${Hd} k="Nuestra propuesta · Brújula Mars" t=${html`Reabastecimiento <span className="y">inteligente</span>`}/>
+  <${Hd} k="Nuestra propuesta · Sweet Spot" t=${html`Reabastecimiento <span className="y">inteligente</span>`}/>
   <${A} d=${150}><p className="p sf" style=${{marginTop:16,maxWidth:1300}}>Mandar a cada tienda lo que su venta necesita y decirle al promotor qué hacer en cada visita.</p><//>
   <div style=${{display:'grid',gridTemplateColumns:'1fr 50px 1fr 50px 1fr 50px 1fr',alignItems:'center',marginTop:50}}>
     ${T.map(([t,d],k)=>html`${k>0&&html`<div key=${'ar'+k} style=${{textAlign:'center',fontSize:44,fontWeight:800,color:'var(--yel)',opacity:st>k?1:0,transition:'opacity .5s'}}>→</div>`}<div key=${t} className="card" style=${{padding:'26px 26px 28px',minHeight:330,opacity:st>k?1:0,transform:st>k?'none':'translateY(30px)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)',borderTop:'6px solid '+(k===3?'var(--yel)':'rgba(255,255,255,.25)')}}>
@@ -691,9 +691,9 @@ const V4=({on})=>{const st=useStage(on,[300,900,1500,2600]);const R=[['Director'
   <div style=${{position:'relative',marginTop:60,background:'var(--yel)',color:'var(--blue)',borderRadius:24,padding:'30px 40px',textAlign:'center',opacity:st>3?1:0,transform:st>3?'none':'scale(.94)',transition:'opacity .6s,transform .8s cubic-bezier(.3,1.4,.5,1)'}}><p style=${{fontSize:34,fontWeight:600,margin:0}}>Hoy tendrían que buscarlo entre</p><p className="big" style=${{fontSize:84,margin:'6px 0 0'}}>34,206 renglones</p></div></div>`};
 
 const Brand=({size=150})=>html`<span className="big" style=${{fontSize:size}}>MARS<span className="y">.</span></span>`;
-const V5=({on})=>{const st=useStage(on,[300,1100,1900,2700]);const B=[['La misma base','del Power BI',0],['Mars Retail','Intelligence',1],['Qué hacer','en cada nivel',2]];
+const V5=({on})=>{const st=useStage(on,[300,1100,1900,2700]);const B=[['La misma base','del Power BI',0],['Sweet Spot','de Mars',1],['Qué hacer','en cada nivel',2]];
   return html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
-  <div><${A} d=${100}><p className="k">Por eso creamos</p><${Brand} size=${190}/><p style=${{fontSize:52,fontWeight:700,margin:'10px 0 0'}}>Retail Intelligence</p><//>
+  <div><${A} d=${100}><p className="k">Les presentamos</p><div className="big" style=${{fontSize:170}}>Sweet Spot<span className="y">.</span></div><p style=${{fontSize:46,fontWeight:700,margin:'14px 0 0'}}>El punto dulce de cada tienda</p><//>
     <div className="row" style=${{justifyContent:'center',gap:30,marginTop:80}}>${B.map(([a,b,i])=>html`<div key=${a} className="row" style=${{gap:30,opacity:st>i+1?1:0,transform:st>i+1?'none':'translateX(-30px)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>${i>0&&html`<span className="y" style=${{fontSize:60,fontWeight:800}}>→</span>`}<div style=${{border:'3px solid #fff',background:i===1?'var(--yel)':'#fff',borderColor:i===1?'var(--yel)':'#fff',color:'var(--blue)',borderRadius:22,padding:'26px 40px',minWidth:330}}><p style=${{fontSize:34,fontWeight:800,margin:0}}>${a}</p><p style=${{fontSize:26,fontWeight:600,margin:0}}>${b}</p></div></div>`)}</div></div></div>`};
 
 const V6=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
@@ -706,7 +706,7 @@ const Shell=({on,sel,tag,cap,children,scroll=0})=>html`<div className=${'s '+(on
   <div className="app" style=${{fontFamily:"'DM Sans',sans-serif",background:'#f2f3fa',color:INK,gridTemplateColumns:'300px minmax(0,1fr)',bottom:140}}>
     <div className="side" style=${{background:'#0000a0',padding:'30px 22px',display:'flex',flexDirection:'column'}}>
       <div style=${{fontFamily:'Outfit',fontSize:38,fontWeight:800,lineHeight:1}}>MARS<span style=${{color:'var(--yel)'}}>.</span></div>
-      <p style=${{fontSize:11,letterSpacing:'.16em',fontWeight:700,margin:'6px 0 26px',color:'#c9cbff'}}>RETAIL INTELLIGENCE</p>
+      <p style=${{fontSize:11,letterSpacing:'.16em',fontWeight:700,margin:'6px 0 26px',color:'#c9cbff'}}>SWEET SPOT</p>
       ${NAV.map((n,i)=>html`<span key=${n} style=${{display:'block',padding:'8px 12px',margin:'3px 0',borderRadius:10,fontSize:15,fontWeight:on&&i===sel?700:500,background:on&&i===sel?'var(--yel)':'transparent',color:on&&i===sel?'#0000a0':'#fff',transition:'background .5s,color .5s'}}>${EM(n)}</span>`)}
       <div style=${{borderTop:'1px solid rgba(255,255,255,.2)',margin:'22px 0 16px'}}></div>
       <p style=${{fontSize:13,color:'#c9cbff',lineHeight:1.45,margin:0}}>El Power BI muestra <b style=${{color:'#fff'}}>qué pasa</b>. Aquí: <b style=${{color:'#fff'}}>qué hacer</b>, con la misma base.</p>
@@ -783,7 +783,7 @@ const P5=({on})=>{const q='¿Qué tiene que hacer el Ejecutivo 14 esta semana?';
 
 const V7=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
   <div><${A} d=${200}><div className="big" style=${{fontSize:96,lineHeight:1.15}}>El Power BI muestra qué pasa.</div><//><${A} d=${900}><div className="big y" style=${{fontSize:96,lineHeight:1.15}}>La plataforma dice qué hacer.</div><//>
-    <${A} d=${1700} style=${{marginTop:70}}><${Brand} size=${80}/><p className="sf" style=${{fontSize:28,margin:'8px 0 0'}}>Retail Intelligence · del dato a la decisión</p><//></div></div>`;
+    <${A} d=${1700} style=${{marginTop:70}}><div className="big" style=${{fontSize:80}}>Sweet Spot<span className="y">.</span></div><p className="sf" style=${{fontSize:28,margin:'8px 0 0'}}>El punto dulce de cada tienda · del dato a la decisión</p><//></div></div>`;
 
 /* M1 El motor: qué hace cada modelo */
 const M1=({on})=>{const st=useStage(on,[300,900,1500,2100,2900,3700]);
@@ -1024,7 +1024,7 @@ function Intro({active,onDone}){
     <div style=${{position:'absolute',left:140,right:140,top:330,textAlign:'center'}}>
       <p className="k y" style=${vis(ph===7,300)}>La lista del lunes</p>
       <h2 className="big" style=${{fontSize:96,lineHeight:1.08,margin:'10px 0 0',...vis(ph===7,450)}}>No les falta información.<br/><span className="y">Les falta saber por dónde empezar.</span></h2>
-      <p className="p" style=${{fontSize:44,fontWeight:700,marginTop:56,...vis(ph===7,2600)}}>Por eso creamos <span className="y">Brújula Mars</span>: cada lunes, el camino a seguir.</p>
+      <p className="p" style=${{fontSize:44,fontWeight:700,marginTop:56,...vis(ph===7,2600)}}>Por eso creamos <span className="y">Sweet Spot</span>: el punto dulce de cada tienda.</p>
     </div>
   </div>`}
 
