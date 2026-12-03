@@ -671,8 +671,10 @@ const S31b=({on})=>{const M=[['Semana 0','Arranque','Elegir 2 cadenas, 5 rutas y
 
 /* 32 Cierre */
 const S32=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
-  <div><${A} d=${200}><div className="big" style=${{fontSize:180}}>Del dato</div><//><${A} d=${500}><div className="big y" style=${{fontSize:180}}>al anaquel.</div><//>
-  <${A} d=${900}><div className="big" style=${{fontSize:64,marginTop:60}}>Sweet Spot<span className="y">.</span></div><p className="p sf" style=${{marginTop:8}}>Lo justo para cada tienda</p><img src=${LOGO} alt="Mars" style=${{height:70,marginTop:40}}/><//><${A} d=${1200}><p className="p sf" style=${{marginTop:50}}>Marisol Manzanarez · Camila Díaz · Andrea Desni · María Fernanda Lomelí · Diego Castillo</p><//></div></div>`;
+  <div><${A} d=${150}><p className="k" style=${{color:'var(--yel)',marginBottom:28}}>El anaquel del principio</p><//>
+  <${A} d=${400}><div className="big" style=${{fontSize:132,whiteSpace:'nowrap'}}>El chocolate ya existe.</div><//><${A} d=${800}><div className="big y" style=${{fontSize:132,whiteSpace:'nowrap',marginTop:10}}>Que esté donde lo buscan.</div><//>
+  <${A} d=${1300}><div style=${{display:'inline-flex',alignItems:'center',gap:28,marginTop:64,padding:'22px 40px',border:'2px solid var(--yel)',borderRadius:999,fontSize:30,fontWeight:700}}><span className="y">El primer paso</span><span>6 semanas</span><span className="sf">·</span><span>2 cadenas</span><span className="sf">·</span><span>5 rutas</span><span className="sf">·</span><span>un grupo control para medirlo</span></div><//>
+  <${A} d=${1700}><div className="row" style=${{justifyContent:'center',alignItems:'center',gap:36,marginTop:70}}><img src=${LOGO} alt="Mars" style=${{height:56}}/><div style=${{width:2,height:56,background:'rgba(255,255,255,.25)'}}></div><div style=${{textAlign:'left'}}><div className="big" style=${{fontSize:44}}>Sweet Spot<span className="y">.</span></div><p className="p sf" style=${{fontSize:24}}>Lo justo para cada tienda</p></div></div><p className="p sf" style=${{marginTop:44,fontSize:22}}>Marisol Manzanarez · Camila Díaz · Andrea Desni · María Fernanda Lomelí · Diego Castillo</p><//></div></div>`;
 
 /* V Plataforma */
 const V1=({on})=>html`<div className=${'s '+(on?'on':'')}>
