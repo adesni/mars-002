@@ -991,7 +991,7 @@ function Intro({active,onDone}){
   const neat=notes.filter(n=>n.neat),nn=neat.length;
   const vis=(on,d=0)=>({opacity:on?1:0,transform:on?'none':'translateY(26px)',transition:on?`opacity .8s ease ${d}ms,transform 1s cubic-bezier(.2,.8,.2,1) ${d}ms`:'opacity .4s,transform .4s'});
   return html`<div className="intro" style=${{opacity:active?1:0,pointerEvents:active?'auto':'none',visibility:active?'visible':'hidden',transition:active?'none':'opacity 1.1s ease, visibility 0s 1.1s'}}>
-    <svg viewBox="0 0 1920 1080" style=${{position:'absolute',inset:0,width:'100%',height:'100%',opacity:ph===1||ph===5?1:0,transition:'opacity .8s'}}><g style=${{transform:ph===5?'translateX(330px)':'none',transition:'transform 1.4s cubic-bezier(.6,0,.2,1)'}}>
+    <svg viewBox="0 0 1920 1080" style=${{position:'absolute',inset:0,width:'100%',height:'100%',opacity:ph===1||ph===5?1:0,transition:'opacity .8s'}}><g style=${{transform:ph===1||ph===5?'translateX(330px)':'none',transition:'transform 1.4s cubic-bezier(.6,0,.2,1)'}}>
       <path d=${MXP} pathLength="1" className=${'mxp'+(ph>=1?' drawn':'')}/>
       ${flash?html`<path key=${'f'+flash} d=${MXP} className="mxf"/>`:null}
       ${rips.map(r=>{const [x,y]=CITY[r.c];return html`<circle key=${'r'+r.id} cx=${x} cy=${y} r="10" className="rip"/>`})}
@@ -1019,7 +1019,14 @@ function Intro({active,onDone}){
     <svg viewBox="0 0 1920 1080" style=${{position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none'}}><path d="M850 560 C 920 470, 1000 470, 1070 560" fill="none" stroke="var(--yel)" strokeWidth="5" strokeDasharray="12 12" strokeLinecap="round" style=${{opacity:ph===4?1:0,transition:'opacity .8s ease 1.6s'}}/></svg>
     <p className="p" style=${{position:'absolute',left:1080,width:700,top:880,textAlign:'center',fontWeight:700,...vis(ph===4,1500)}}>Misma cadena: <span className="y">tres semanas sin venderse</span></p>
     <p className="p" style=${{position:'absolute',left:140,right:140,bottom:40,textAlign:'center',fontSize:34,fontWeight:700,...vis(ph===4,3200)}}>Y no es un caso: pasa en todo el país, cada semana.</p>
-    <div style=${{position:'absolute',left:1100,width:760,top:ph===1?360:64,textAlign:'center',transitionProperty:'opacity,transform,top',...vis(ph===1||ph===5,ph===1?600:0)}}><p className="k" style=${{margin:'0 0 6px'}}>Lunes</p><div className="big" style=${{fontSize:200}}>7:00</div><p className="p" style=${{marginTop:18,color:'var(--soft)',opacity:ph===1?1:0,transition:'opacity .6s ease 1.4s'}}>Así se entera Mars.</p></div>
+    <div style=${{position:'absolute',left:0,right:0,top:64,display:'flex',justifyContent:'center',...vis((ph===1||ph===5),ph===1?900:0)}}><div style=${{display:'flex',alignItems:'center',gap:22,padding:'14px 34px 14px 16px',borderRadius:60,background:'rgba(255,255,255,.07)',boxShadow:'inset 0 0 0 1.5px rgba(143,147,242,.55)'}}>
+      <svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="35" fill="#fff"/>${Array.from({length:12},(_,k)=>html`<line key=${k} x1="38" y1=${k%3?7:6} x2="38" y2=${k%3?11:14} stroke="var(--blue)" strokeWidth=${k%3?2:3.5} strokeLinecap="round" transform=${`rotate(${k*30} 38 38)`}/>`)}
+        <g style=${{transformOrigin:'38px 38px',transform:`rotate(${(ph===1||ph===5)?210:150}deg)`,transition:'transform 3.2s cubic-bezier(.3,0,.2,1) 1s'}}><line x1="38" y1="38" x2="38" y2="20" stroke="var(--blue)" strokeWidth="5" strokeLinecap="round"/></g>
+        <g style=${{transformOrigin:'38px 38px',transform:`rotate(${(ph===1||ph===5)?0:-720}deg)`,transition:'transform 3.2s cubic-bezier(.3,0,.2,1) 1s'}}><line x1="38" y1="38" x2="38" y2="12" stroke="var(--blue)" strokeWidth="3" strokeLinecap="round"/></g>
+        <circle cx="38" cy="38" r="4" fill="var(--yel)" stroke="var(--blue)" strokeWidth="2"/></svg>
+      <div style=${{textAlign:'left'}}><p style=${{margin:0,fontSize:20,fontWeight:700,letterSpacing:'.14em',textTransform:'uppercase',color:'var(--soft)'}}>Lunes</p><p style=${{margin:'2px 0 0',fontSize:44,fontWeight:800,letterSpacing:'-.01em',lineHeight:1}}>7:00 <span style=${{fontSize:26,fontWeight:600,color:'var(--soft)'}}>a.m.</span></p></div>
+    </div></div>
+    <p className="p" style=${{position:'absolute',left:0,right:0,bottom:70,textAlign:'center',color:'var(--soft)',...vis(ph===1,1800)}}>Así empieza la semana en Mars.</p>
     <div className="phn" style=${{opacity:ph===10||ph===6?1:0,transform:ph===10||ph===6?'none':'translateY(120px)','--a':Math.min(2+bz*.5,16)+'px',animation:ph===10&&bz?`bz${bz%2} ${bz>12?.22:.32}s linear`:'none'}}>
       <i style=${{left:-3,top:170,height:34}}></i><i style=${{left:-3,top:232,height:62}}></i><i style=${{left:-3,top:306,height:62}}></i><i style=${{right:-3,top:250,height:96}}></i>
       <div className="phn-b"><div className="phn-s">
@@ -1038,9 +1045,9 @@ function Intro({active,onDone}){
     <div style=${{position:'absolute',left:0,right:0,bottom:46,textAlign:'center',zIndex:200,...vis((ph===5||ph===10)&&cnt>0,0)}}><span className="pill" style=${{background:'var(--blue)',height:72,fontSize:28}}><span className="y" style=${{fontVariantNumeric:'tabular-nums',marginRight:10}}>${fmt(cnt)}</span> pendientes esta semana${cnt>=6129?' · en 2,326 tiendas':''}</span></div>
     ${fin&&html`<${Ntf} cls=${'fin'+(ph===7?' exp':'')} h="Alerta del lunes" w="7:00" t="59 tiendas primero" b="Ahí está 81 % de la venta perdida de las 715 tiendas con calificación. Empieza aquí." style=${{left:470,top:400}}/>`}
     <div style=${{position:'absolute',left:140,right:140,top:330,textAlign:'center'}}>
-      <p className="k y" style=${vis(ph===7,300)}>La lista del lunes</p>
-      <h2 className="big" style=${{fontSize:96,lineHeight:1.08,margin:'10px 0 0',...vis(ph===7,450)}}>No les falta información.<br/><span className="y">Les falta saber por dónde empezar.</span></h2>
-      <p className="p" style=${{fontSize:44,fontWeight:700,marginTop:56,...vis(ph===7,2600)}}>Por eso creamos <span className="y">Sweet Spot</span>: el punto dulce de cada tienda.</p>
+      <p className="k y" style=${vis(ph===7,300)}>Cada lunes</p>
+      <h2 className="big" style=${{fontSize:84,lineHeight:1.1,margin:'10px 0 0',...vis(ph===7,450)}}>Los datos ya están.<br/><span className="y">Lo difícil es elegir por dónde empezar.</span></h2>
+      <p className="p" style=${{fontSize:38,fontWeight:700,marginTop:56,...vis(ph===7,2600)}}>Para eso hicimos <span className="y">Sweet Spot</span>: empezar cada semana por lo que más importa.</p>
     </div>
   </div>`}
 
