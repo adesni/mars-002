@@ -762,8 +762,60 @@ const V7=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid
   <div><${A} d=${200}><div className="big" style=${{fontSize:96,lineHeight:1.15}}>El Power BI muestra qué pasa.</div><//><${A} d=${900}><div className="big y" style=${{fontSize:96,lineHeight:1.15}}>La plataforma dice qué hacer.</div><//>
     <${A} d=${1700} style=${{marginTop:70}}><${Brand} size=${80}/><p className="sf" style=${{fontSize:28,margin:'8px 0 0'}}>Retail Intelligence · del dato a la decisión</p><//></div></div>`;
 
-const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,S6,S7,S8,S9a,S9,S10,S11,S12,S13,S14,S15,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,S31b,S32];
-const SHORT=[S1,S2,H1,F3,H3,S3,S4,S5,S10,R1,V2,S14,S28,V1,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,S31b,S32];
+/* I1 Integración: se conecta a lo que Mars ya hace */
+const I1=({on})=>{const SRC=[['Bot de Walmart','descarga automática',120],['Bot de Costco','descarga automática',275],['A mano','el resto de las cadenas',430]];
+  const pS=c=>`M 372 ${c} C 420 ${c}, 410 275, 460 275`,pR='M 760 275 L 1310 275';
+  return html`<div className=${'s '+(on?'on':'')}>
+  <${Hd} k="Cómo se conecta con Mars" t=${html`Nos conectamos a lo que Mars <span className="y">ya hace</span>`}/>
+  <div style=${{position:'relative',width:1640,height:560,marginTop:46}}>
+    <svg viewBox="0 0 1640 560" style=${{position:'absolute',inset:0,width:1640,height:560}}>
+      ${SRC.map(([t,,c],k)=>html`<path key=${t} className="draw" pathLength="1" style=${{'--d':900+k*150+'ms'}} d=${pS(c)} fill="none" stroke="var(--track)" strokeWidth="10" strokeLinecap="round"/>`)}
+      <path className="draw" pathLength="1" style=${{'--d':'2500ms'}} d=${pR} fill="none" stroke="var(--track)" strokeWidth="16" strokeLinecap="round"/></svg>
+    ${Array.from({length:6},(_,k)=>html`<div key=${'l'+k} className="flow" style=${{offsetPath:`path('${pS(SRC[k%3][2])}')`,background:'#fff',width:16,height:16,margin:'-8px 0 0 -8px','--d':2200+k*600+'ms'}}></div>`)}
+    ${Array.from({length:8},(_,k)=>html`<div key=${'r'+k} className="flow" style=${{offsetPath:`path('${pR}')`,background:'var(--yel)','--d':3800+k*450+'ms'}}></div>`)}
+    <${A} d=${100} style=${{position:'absolute',left:0,top:0}}><p className="k" style=${{margin:0,color:'var(--lav)'}}>Lo que Mars ya hace</p><//>
+    <${A} d=${2900} style=${{position:'absolute',left:900,top:0}}><p className="k y" style=${{margin:0}}>Lo que agregamos</p><//>
+    ${SRC.map(([t,s,c],k)=>html`<${A} key=${t} c="l" d=${300+k*200} style=${{position:'absolute',left:0,top:c-60,width:360,height:120}}><div className="card" style=${{height:'100%',padding:'18px 26px',borderRadius:22,display:'flex',flexDirection:'column',justifyContent:'center'}}><p style=${{fontSize:28,fontWeight:800,margin:0}}>${t}</p><p style=${{fontSize:19,margin:'4px 0 0',color:'var(--soft)'}}>${s}</p></div><//>`)}
+    <${A} c="z" d=${1300} style=${{position:'absolute',left:460,top:185,width:300,height:180}}><div style=${{height:'100%',borderRadius:24,background:'var(--track)',border:'2px solid var(--lav)',padding:'20px 26px',display:'flex',flexDirection:'column',justifyContent:'center'}}><p style=${{fontSize:28,fontWeight:800,margin:0,lineHeight:1.15}}>La base de la semana</p><p style=${{fontSize:19,margin:'8px 0 0',color:'var(--soft)',lineHeight:1.3}}>un Excel por tienda, producto y semana</p></div><//>
+    <div style=${{position:'absolute',left:833,top:50,height:430,borderLeft:'4px dashed var(--yel)',opacity:on?1:0,transition:on?'opacity .8s 2s':'opacity .2s'}}></div>
+    <${A} c="z" d=${2100} style=${{position:'absolute',left:665,top:494,width:340,textAlign:'center'}}><span style=${{display:'inline-block',background:'var(--yel)',color:'var(--blue)',fontWeight:800,fontSize:24,borderRadius:30,padding:'10px 26px',whiteSpace:'nowrap'}}>Aquí nos conectamos</span><//>
+    ${[['Python','revisa y calcula',900,2700,['29 reglas','Gemelas','Listas']],['Power BI','cada quien ve lo suyo',1310,3300,['Dirección','Regionales','Promotores']]].map(([t,s,x,d,P],k)=>html`<${A} key=${t} c="z" d=${d} style=${{position:'absolute',left:x,top:155,width:330,height:240}}><div style=${{height:'100%',borderRadius:28,background:'#fff',color:'var(--blue)',padding:'26px 30px',boxShadow:'0 30px 60px rgba(0,0,0,.25)',display:'flex',flexDirection:'column',justifyContent:'center'}}>
+      <p className="big" style=${{fontSize:46,margin:0}}>${t}</p><p style=${{fontSize:22,fontWeight:600,margin:'10px 0 0',lineHeight:1.3}}>${s}</p>
+      ${html`<div style=${{display:'flex',flexWrap:'wrap',gap:8,marginTop:14}}>${P.map(p=>html`<span key=${p} style=${{background:'var(--yel)',borderRadius:20,padding:'4px 14px',fontSize:17,fontWeight:700}}>${p}</span>`)}</div>`}
+    </div><//>`)}
+  </div>
+  <${A} d=${3900} style=${{marginTop:30}}><div className="row" style=${{gap:16}}>${['Power BI','Python','R'].map(t=>html`<span key=${t} className="pill" style=${{height:56,minWidth:0,fontSize:24,padding:'0 28px'}}>${t}</span>`)}<p className="p" style=${{fontWeight:700,marginLeft:14}}>Las tres ya las usa Mars.</p></div><//>
+  <p className="src">Minuta de la sesión con Mars: bots de descarga solo en Walmart y Costco; usan Power BI, Python y R. Las tablas limpias también se leen en R.</p></div>`};
+
+/* I2 Integración: cada semana */
+const I2=({on})=>{const st=useStage(on,[300,1100,1900,2700,3600,4400]);const Y='#ffe14d',L='#8f93f2',W='#fff',B='#0a0a9e';
+  const V=[
+    html`<svg viewBox="0 0 200 110"><rect x="70" y="4" width="60" height="76" rx="7" fill=${B}/>${[0,1,2,3].map(r=>html`<rect key=${r} x="79" y=${15+r*15} width="42" height="7" rx="3.5" fill=${L}/>`)}<path d="M30 62 L30 104 L170 104 L170 62" fill="none" stroke=${B} strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"/><rect x="30" y="84" width="140" height="20" rx="4" fill=${B}/></svg>`,
+    html`<svg viewBox="0 0 200 110">${[0,1,2,3].map(r=>{const f=r===2,y=6+r*26;return html`<g key=${r}><rect x="10" y=${y} width="146" height="18" rx="9" fill=${f?Y:W}/>${f?html`<text x="83" y=${y+14} textAnchor="middle" fontSize="13" fontWeight="800" fill=${B}>Revisar</text>`:html`<path d=${`M166 ${y+9} l7 7 l15 -15`} fill="none" stroke=${L} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>`}</g>`})}</svg>`,
+    html`<svg viewBox="-60 -55 120 110">${[0,1,2,3,4,5].map(k=>{const a=-Math.PI/2+k*Math.PI/3;return html`<g key=${k}><line x1="0" y1="0" x2=${Math.cos(a)*40} y2=${Math.sin(a)*40} stroke=${L} strokeWidth="2.5"/><circle cx=${Math.cos(a)*40} cy=${Math.sin(a)*40} r="10" fill=${W}/></g>`})}<circle r="16" fill=${Y}/></svg>`,
+    html`<svg viewBox="0 0 200 110">${[[40,W],[70,L],[52,Y]].map(([h,c],k)=>html`<rect key=${k} x=${14+k*34} y=${96-h} width="24" height=${h} rx="5" fill=${c}/>`)}<line x1="8" y1="98" x2="116" y2="98" stroke=${L} strokeWidth="2"/><rect x="134" y="24" width="54" height="62" rx="8" fill=${W}/><rect x="134" y="24" width="54" height="18" rx="8" fill=${Y}/><text x="161" y="72" textAnchor="middle" fontSize="16" fontWeight="800" fill=${B}>LUN</text></svg>`];
+  const T=[['Deja el archivo','el Excel de la semana, como hoy lo arma, en una carpeta'],['Revisa','29 reglas. Lo nuevo se marca y el tablero no se rompe'],['Recalcula','gemelas, situación de cada tienda y siguiente envío'],['Actualiza','el tablero de cada nivel y la alerta del lunes']];
+  const G='minmax(0,1fr) 50px minmax(0,1fr) 50px minmax(0,1fr) 50px minmax(0,1fr)';
+  return html`<div className=${'s '+(on?'on':'')}>
+  <${Hd} k="Cada semana" t=${html`Mars deja un archivo y <span className="y">lo demás pasa solo</span>`}/>
+  <div style=${{display:'grid',gridTemplateColumns:G,marginTop:46,alignItems:'end'}}>
+    <div style=${{opacity:st>0?1:0,transition:'opacity .6s'}}><p className="k" style=${{margin:'0 0 10px',color:'var(--lav)'}}>Mars</p><div style=${{height:4,borderRadius:2,background:'var(--lav)',marginBottom:14}}></div></div>
+    <div style=${{gridColumn:'3 / 8',opacity:st>1?1:0,transition:'opacity .6s'}}><p className="k y" style=${{margin:'0 0 10px'}}>La plataforma, sola</p><div style=${{height:4,borderRadius:2,background:'var(--yel)',marginBottom:14}}></div></div>
+  </div>
+  <div style=${{display:'grid',gridTemplateColumns:G,alignItems:'stretch'}}>
+    ${T.map(([t,d],k)=>html`${k>0&&html`<div key=${'ar'+k} style=${{alignSelf:'center',textAlign:'center',fontSize:44,fontWeight:800,color:'var(--yel)',opacity:st>k?1:0,transition:'opacity .5s'}}>→</div>`}<div key=${t} className=${k?'card':''} style=${{padding:'26px 26px 28px',minHeight:340,borderRadius:28,...(k?{}:{background:'#fff',color:'var(--blue)'}),opacity:st>k?1:0,transform:st>k?'none':'translateY(30px)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
+      <div className="row" style=${{gap:12}}><span style=${{width:40,height:40,flex:'none',borderRadius:20,background:k?'#fff':'var(--blue)',color:k?'var(--blue)':'#fff',display:'grid',placeItems:'center',fontWeight:800,fontSize:20}}>${k+1}</span><span style=${{fontSize:28,fontWeight:800,whiteSpace:'nowrap'}}>${t}</span></div>
+      <div className="vis" style=${{height:120,margin:'20px 0 14px'}}>${V[k]}</div>
+      <p style=${{fontSize:21,margin:0,lineHeight:1.35,color:k?'var(--soft)':'var(--blue)',fontWeight:k?400:500}}>${d}</p></div>`)}
+  </div>
+  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1.25fr) minmax(0,1fr)',gap:40,marginTop:56,opacity:st>5?1:0,transform:st>5?'none':'translateY(20px)',transition:'opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
+    <div><p style=${{fontSize:22,fontWeight:700,margin:'0 0 14px'}}>Tres de las 29 reglas, sacadas de la base del periodo 11:</p>
+      <div style=${{display:'flex',flexWrap:'wrap',gap:12}}>${['Chedraui: ceros que eran inventario no reportado','Walmart: semana 4 incompleta','Soriana: inventario que se repite'].map(t=>html`<span key=${t} style=${{border:'2px solid var(--lav)',borderRadius:26,padding:'8px 20px',fontSize:20,fontWeight:600}}>${t}</span>`)}</div></div>
+    <div className="card" style=${{padding:'22px 30px',borderLeft:'6px solid var(--yel)',borderRadius:22}}><p style=${{fontSize:24,fontWeight:800,margin:0}}>¿Otra cadena u otro bot?</p><p style=${{fontSize:21,margin:'6px 0 0',color:'var(--soft)',lineHeight:1.35}}>Se agrega un traductor en Python.<br/>El modelo y el tablero no cambian.</p></div>
+  </div></div>`};
+
+const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,S6,S7,S8,S9a,S9,S10,S11,S12,S13,S14,S15,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,I1,I2,S31b,S32];
+const SHORT=[S1,S2,H1,F3,H3,S3,S4,S5,S10,R1,V2,I1,I2,S14,S28,V1,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,S31b,S32];
 const SL=/pitch|corta/i.test(location.pathname)?SHORT:FULL;
 const BIi=SL.indexOf(V2);
 
