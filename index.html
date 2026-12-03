@@ -972,49 +972,29 @@ const M1=({on})=>{const st=useStage(on,[300,900,1500,2100,2900,3700]);
   </div>
   <p className="src">Error con tiendas que el modelo no vio. Calificación, simulación e inventario: tablero de Power BI, periodo 11. Gráficas de los pasos 1 a 3: ilustrativas; la del paso 4 usa las cifras del tablero.</p></div>`};
 
-/* M2 Gemelas contra grupos: KNN y clustering */
-const M2=({on})=>{const st=useStage(on,[300,1200,2200,3100,4000]);
-  const W=760,H=300,K=10;
-  const D=useMemo(()=>{const P=[],G=[{cx:235,cy:150,rx:170,ry:105,n:16},{cx:545,cy:150,rx:150,ry:100,n:14}];
-    G.forEach((g,gi)=>{for(let i=0;i<g.n;i++){const a=i*2.39996+gi*1.3,d=Math.sqrt((i+.5)/g.n)*.9;P.push({x:g.cx+Math.cos(a)*d*g.rx,y:g.cy+Math.sin(a)*d*g.ry,g:gi})}});
-    const S={x:390,y:150};const ok=P.filter(p=>Math.hypot(p.x-S.x,p.y-S.y)>34);
-    const near=ok.map(p=>[Math.hypot(p.x-S.x,p.y-S.y),p]).sort((a,b)=>a[0]-b[0]).slice(0,K);
-    return {G,P:ok,S,near:near.map(([_,p])=>p),rad:near[K-1][0]+16}},[]);
-  const {G,P,S,near,rad}=D;const gA=P.filter(p=>p.g===0),C={x:gA.reduce((t,p)=>t+p.x,0)/gA.length,y:gA.reduce((t,p)=>t+p.y,0)/gA.length};
-  const Panel=({knn,show,act,chip,t,cap,uses})=>{const lit=p=>knn?near.includes(p):p.g===0;
-    return html`<div style=${{opacity:show?1:0,transform:show?'none':'translateY(30px)',transition:'opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)'}}>
-    <div className="row" style=${{gap:14,alignItems:'baseline'}}><p style=${{fontSize:30,fontWeight:800,margin:0}}>${t}</p><span style=${{fontSize:15,fontWeight:700,letterSpacing:'.08em',color:'var(--soft)',opacity:.7}}>${chip}</span></div>
-    <svg viewBox=${`0 0 ${W} ${H}`} style=${{display:'block',width:'100%',height:262,marginTop:6,overflow:'visible'}}>
-      <defs>${G.map((g,gi)=>html`<radialGradient key=${gi} id=${'mg'+(knn?'k':'c')+gi} cx="50%" cy="45%" r="60%"><stop offset="0" stopColor=${gi?'#8f93f2':'#ffffff'} stopOpacity=".16"/><stop offset="1" stopColor=${gi?'#8f93f2':'#ffffff'} stopOpacity=".02"/></radialGradient>`)}
-        <radialGradient id=${'mk'+(knn?'k':'c')} cx="50%" cy="50%" r="50%"><stop offset=".55" stopColor="#ffe14d" stopOpacity="0"/><stop offset="1" stopColor="#ffe14d" stopOpacity=".22"/></radialGradient></defs>
-      ${G.map((g,gi)=>html`<g key=${gi}><ellipse cx=${g.cx} cy=${g.cy} rx=${g.rx+24} ry=${g.ry+24} fill=${`url(#mg${knn?'k':'c'}${gi})`} stroke=${!knn&&gi===0&&act?'var(--yel)':gi?'#8f93f2':'#fff'} strokeOpacity=${!knn&&gi===0&&act?.9:.18} strokeWidth=${!knn&&gi===0&&act?3:2} strokeDasharray="2 7" strokeLinecap="round" style=${{transition:'stroke-opacity .8s'}}/>
-</g>`)}
-      ${knn?html`<circle cx=${S.x} cy=${S.y} r=${act?rad:0} fill=${`url(#mkk)`} stroke="var(--yel)" strokeWidth="2.5" strokeDasharray="1 9" strokeLinecap="round" style=${{transition:'r 1s cubic-bezier(.2,.8,.2,1)'}}/>`:null}
-      ${knn?P.map((p,i)=>lit(p)?html`<line key=${'l'+i} x1=${S.x} y1=${S.y} x2=${p.x} y2=${p.y} stroke="var(--yel)" strokeWidth="2.5" strokeLinecap="round" opacity=".9" pathLength="1" strokeDasharray="1" strokeDashoffset=${act?0:1} style=${{transition:`stroke-dashoffset .7s ease ${act?150+i*45:0}ms`}}/>`:null)
-        :null}
-      ${P.map((p,i)=>{const on2=!act||lit(p),c=p.g?'#8f93f2':'#fff',hl=knn&&act&&lit(p);return html`<g key=${i} opacity=${on2?1:.28} style=${{transition:'opacity .8s'}}><circle cx=${p.x} cy=${p.y} r="13" fill=${c} opacity=".14"/><circle cx=${p.x} cy=${p.y} r="7.5" fill=${c} stroke=${hl?'var(--yel)':'none'} strokeWidth="3"/></g>`})}
-
-      <circle cx=${S.x} cy=${S.y} r="16" fill="none" stroke="var(--yel)" strokeWidth="2"><animate attributeName="r" values="16;32" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.2s" repeatCount="indefinite"/></circle>
-      <circle cx=${S.x} cy=${S.y} r="15" fill="var(--yel)" stroke="var(--blue)" strokeWidth="4"/>
-    </svg>
-    <p style=${{fontSize:20,fontWeight:600,margin:'2px 0 0',lineHeight:1.3,opacity:act?1:0,transition:'opacity .6s .9s'}}>${cap}</p>
-    ${uses?html`<p style=${{fontSize:19,fontWeight:600,margin:'8px 0 0',color:'var(--soft)',whiteSpace:'nowrap',opacity:act?1:0,transition:'opacity .6s 1.2s'}}>${uses.map((u,k)=>html`<span key=${u}>${k?html`<span style=${{color:'var(--yel)',margin:'0 12px'}}>·</span>`:null}${u}</span>`)}</p>`:null}</div>`};
+/* M2 Qué técnica usamos para qué: gemelas, árboles y K-means */
+const M2=({on})=>{const st=useStage(on,[300,1100,1900]);const Y='#ffe14d',L='#8f93f2',B='#0a0a9e';
+  const ic=[
+    c=>html`<svg viewBox="0 0 120 80" width="120" height="80">${[[22,18],[30,62],[60,10],[96,20],[104,58],[70,70],[14,42],[48,40]].map(([x,y],k)=>html`<g key=${k}><line x1="60" y1="40" x2=${x} y2=${y} stroke=${Y} strokeWidth="2"/><circle cx=${x} cy=${y} r="6" fill="#fff"/></g>`)}<circle cx="60" cy="40" r="10" fill=${Y}/></svg>`,
+    c=>html`<svg viewBox="0 0 120 80" width="120" height="80"><g stroke=${B} strokeWidth="3" fill="none"><path d="M60 16 L32 42 M60 16 L88 42 M32 42 L18 68 M32 42 L46 68 M88 42 L74 68 M88 42 L102 68"/></g>${[[60,16,10],[32,42,8],[88,42,8]].map(([x,y,r],k)=>html`<circle key=${k} cx=${x} cy=${y} r=${r} fill=${B}/>`)}${[18,46,74,102].map((x,k)=>html`<rect key=${'l'+k} x=${x-9} y="62" width="18" height="12" rx="4" fill=${k===2?'#fff':B} stroke=${B} strokeWidth="2"/>`)}</svg>`,
+    c=>html`<svg viewBox="0 0 120 80" width="120" height="80">${[[[22,24],[34,16],[30,34],[16,38]],[[78,18],[92,26],[84,34],[96,12]],[[52,58],[64,66],[48,70],[66,54]]].map((g,gi)=>g.map(([x,y],k)=>html`<circle key=${gi+'-'+k} cx=${x} cy=${y} r="6" fill=${[ '#fff',Y,L][gi]}/>`))}</svg>`];
+  const C=[
+    {tag:'Gemelas · KNN',q:'¿Contra quién se compara cada tienda?',d:'Contra las 10 tiendas que más se le parecen, con nombre.',n:[['158','productos que no llegan al anaquel: la tienda tiene, pero vende la décima parte que sus gemelas']],n2:[['942','tiendas donde crecer: no tienen productos que sus gemelas sí venden']],u:0},
+    {tag:'Árboles · XGBoost',q:'¿Cuánto debería vender y qué se va a quedar parado?',d:'Objetivos: piezas por semana de cada tienda-producto, y si lo que hoy se vende se quedará parado la semana siguiente.',n:[['33 de 100','avisos aciertan antes del envío. Al azar, 6']],u:1},
+    {tag:'Grupos · K-means',q:'¿Qué tipos de tienda hay?',d:'Agrupa tiendas que venden parecido. Solo lo usamos para:',n:[['Surtido','por tipo de tienda'],['Cajas','en cada anaquel']],u:0}];
   return html`<div className=${'s '+(on?'on':'')}>
-  <${Hd} k="Contra quién se compara cada tienda" t=${html`Cada tienda se compara con <span className="y">sus gemelas</span>`}/>
-  <${A} d=${150}><p style=${{fontSize:26,margin:'10px 0 0',color:'var(--soft)'}}>Un Walmart chico de Mérida se compara con los 10 más parecidos: misma cadena y formato, tamaño y venta parecidos.</p><//>
-  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:80,marginTop:22}}>
-    <${Panel} knn=${false} show=${st>0} act=${st>1} chip="K-means" t="Contra su grupo" cap=${html`Se mide contra <b>todo su grupo</b>. Solo lo usamos para:`} uses=${['Surtido por tipo de tienda','Cajas en anaquel']}/>
-    <${Panel} knn=${true} show=${st>2} act=${st>3} chip="KNN" t="Contra sus gemelas" cap=${html`Se mide contra las <b className="y">10 tiendas que más se le parecen</b>, estén donde estén.`}/>
+  <${Hd} k="Qué técnica usamos para qué" t=${html`Cada técnica responde <span className="y">una pregunta</span>`}/>
+  <${A} d=${150}><p style=${{fontSize:26,margin:'10px 0 0',color:'var(--soft)'}}>Las gemelas comparan, los árboles estiman y avisan, y K-means agrupa para el surtido.</p><//>
+  <div style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:28,marginTop:40}}>
+    ${C.map((c,k)=>{const v=st>k,u=c.u;return html`<div key=${c.tag} style=${{borderRadius:30,padding:'26px 30px',display:'flex',flexDirection:'column',minHeight:540,background:u?'var(--yel)':'rgba(255,255,255,.07)',color:u?'var(--blue)':'#fff',border:u?'0':'2px solid rgba(255,255,255,.14)',boxShadow:u?'0 30px 70px rgba(0,0,0,.3)':'none',opacity:v?1:0,transform:v?'none':'translateY(34px)',transition:'opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)'}}>
+      <div style=${{display:'flex',alignItems:'center',justifyContent:'space-between'}}><span style=${{background:u?'var(--blue)':'#fff',color:u?'var(--yel)':'var(--blue)',borderRadius:20,padding:'5px 16px',fontSize:17,fontWeight:800,whiteSpace:'nowrap'}}>${c.tag}</span>${ic[k]()}</div>
+      <p style=${{fontSize:30,fontWeight:800,margin:'14px 0 8px',lineHeight:1.15}}>${c.q}</p>
+      <p style=${{fontSize:19,margin:0,lineHeight:1.4,opacity:.85}}>${c.d}</p>
+      <div style=${{marginTop:'auto',paddingTop:18,borderTop:'2px solid '+(u?'rgba(10,10,158,.18)':'rgba(255,255,255,.14)'),display:'flex',flexDirection:'column',gap:14}}>
+        ${[...c.n,...(c.n2||[])].map(([n,t])=>html`<div key=${n}><span className="big" style=${{fontSize:52,color:u?'var(--blue)':'var(--yel)'}}>${n}</span><p style=${{fontSize:17,margin:'4px 0 0',lineHeight:1.35,fontWeight:600}}>${t}</p></div>`)}
+      </div></div>`})}
   </div>
-  <div style=${{marginTop:20,opacity:st>4?1:0,transform:st>4?'none':'translateY(20px)',transition:'opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
-    <p className="k y" style=${{margin:'0 0 12px'}}>Lo más útil: saber qué atender primero en el inventario</p>
-    <div style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:24}}>
-      ${[['158','productos que no llegan al anaquel','La tienda tiene inventario, pero vende la décima parte que sus gemelas: buscar en bodega.','Gemelas',0],['942','tiendas donde crecer','No tienen productos que sus gemelas sí venden: unas 1,900 piezas más por semana.','Gemelas',0],['33 de 100','avisos que aciertan antes del envío','Objetivos: cuántas piezas por semana debería vender cada tienda-producto, y si lo que hoy se vende se quedará parado la semana siguiente. Al azar: 6.','Árboles · XGBoost',1]].map(([n,t,d,tag,u])=>html`<div key=${t} style=${{borderRadius:24,padding:'18px 24px',background:u?'var(--yel)':'rgba(255,255,255,.07)',color:u?'var(--blue)':'#fff',border:u?'0':'2px solid rgba(255,255,255,.14)'}}>
-        <div style=${{display:'flex',alignItems:'center',gap:12}}><span className="big" style=${{fontSize:46,lineHeight:1,whiteSpace:'nowrap',color:u?'var(--blue)':'var(--yel)'}}>${n}</span><span style=${{marginLeft:'auto',fontSize:13,fontWeight:800,borderRadius:14,padding:'3px 10px',background:u?'var(--blue)':'#fff',color:u?'var(--yel)':'var(--blue)',whiteSpace:'nowrap'}}>${tag}</span></div>
-        <b style=${{display:'block',fontSize:21,marginTop:6}}>${t}</b>
-        <p style=${{fontSize:17,margin:'6px 0 0',lineHeight:1.35,opacity:.9}}>${d}</p></div>`)}
-    </div></div>
-  <p className="src">Dibujo ilustrativo. Cifras: cuadernos de gemelas y aviso, periodo 11. El aviso aprende de la semana 1 a la 2 y se prueba de la 2 a la 3.</p></div>`};
+  <p className="src">Cuadernos de tiendas gemelas, aviso temprano y surtido, periodo 11. El aviso aprende de la semana 1 a la 2 y se prueba de la 2 a la 3.</p></div>`};
 
 /* I1 Integración: se conecta a lo que Mars ya hace */
 const I1=({on})=>{const SRC=[['Bot de Walmart','descarga automática',120],['Bot de Costco','descarga automática',275],['A mano','el resto de las cadenas',430]];
@@ -1210,7 +1190,7 @@ function Intro({active,onDone}){
   </div>`}
 
 const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,M1,S6,S7,S8,S9a,S9,S10,M2,S11,S12,S13,S14,S15,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,I1,I2,S31b,ROI,S32];
-const SHORT=[S1,S2,H1,H3,S3,S4,S5,M2,R1,V2,I1,I2,S28,V3,V4,V5,G1,P5,V7,S31b,ROI,S32];
+const SHORT=[S1,S2,H1,H3,S3,S4,S5,S10,M2,R1,V2,I1,I2,S28,V3,V4,V5,G1,P5,V7,S31b,ROI,S32];
 const SL=/pitch|corta/i.test(location.pathname)?SHORT:FULL;
 const BIi=SL.indexOf(V2);
 
