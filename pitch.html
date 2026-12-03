@@ -701,6 +701,7 @@ const ROI=({on})=>{const st=useStage(on,[300,1100,1900,2700,3500]);
     ['Lo que entra','',['','','',''],'',3],
     ['Adopción del beneficio','Piloto 6 semanas; luego todas las tiendas',['','5 → 60 %','60 %','60 %'],'Supuesto',0],
     ['Venta recuperada','$7.1 M por trimestre en el simulador',[null,8579,17040,17040],'Tablero',0],
+    ['Crecimiento de la venta','Sobre $12.5 M de venta semanal',['','+1.3 %','+2.6 %','+2.6 %'],'Tablero',1],
     ['Margen bruto (32 %)','El menor de las comparables',[null,2745,5453,5453],'Comparables',1],
     ['Lo que cuesta · $3.2 M en tres años','',['','','',''],'',3],
     ['Equipo','2 personas × 3 meses; luego 1 analista',[-420,-840,-840,-840],'Supuesto',0],
@@ -715,7 +716,7 @@ const ROI=({on})=>{const st=useStage(on,[300,1100,1900,2700,3500]);
   const rv=(x,d)=>({opacity:x?1:0,transform:x?'none':'translateY(20px)',transition:`opacity .6s ${d||0}ms,transform .8s cubic-bezier(.2,.8,.2,1) ${d||0}ms`});
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="Viabilidad financiera · Valuación" t=${html`Sweet Spot se paga en <span className="y">9 meses</span>`}/>
-  <${A} d=${150}><p className="p sf" style=${{marginTop:4,fontSize:24}}>Y crea $5.6 M de valor en tres años, sin contar los $59.5 M de inventario que se liberan.</p><//>
+  <${A} d=${150}><p className="p sf" style=${{marginTop:4,fontSize:24}}>La venta de Mars crece 2.6 % al año y crea $5.6 M de valor en tres años, sin contar los $59.5 M de inventario.</p><//>
   <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1.55fr) minmax(0,1fr)',gap:32,marginTop:22}}>
     <div style=${{background:'#fff',color:'var(--blue)',borderRadius:28,padding:'16px 30px 12px',...rv(st>0)}}>
       <div style=${{display:'grid',gridTemplateColumns:cols,gap:10,alignItems:'end',paddingBottom:8,borderBottom:'2px solid var(--blue)'}}>
@@ -728,7 +729,7 @@ const ROI=({on})=>{const st=useStage(on,[300,1100,1900,2700,3500]);
     </div>
     <div style=${{display:'flex',flexDirection:'column',gap:18}}>
       <div style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:12,...rv(st>1)}}>
-        ${[['Se paga en','9 meses','contando el piloto'],['VPN al 13 %','$5.6 M','valor creado, en pesos de hoy'],['Costo en 3 años','$3.2 M','arrancar y operar']].map(([l,n,c],k)=>html`<div key=${l} className="card" style=${{padding:'16px 18px',background:k===0?'var(--yel)':'rgba(255,255,255,.06)',color:k===0?'var(--blue)':'#fff',border:k===0?'0':undefined}}>
+        ${[['Se paga en','9 meses','contando el piloto'],['VPN al 13 %','$5.6 M','valor creado, en pesos de hoy'],['Costo en 3 años','$3.2 M','arrancar $540 mil; operar $894 mil al año']].map(([l,n,c],k)=>html`<div key=${l} className="card" style=${{padding:'16px 18px',background:k===0?'var(--yel)':'rgba(255,255,255,.06)',color:k===0?'var(--blue)':'#fff',border:k===0?'0':undefined}}>
           <p style=${{fontSize:14,fontWeight:800,letterSpacing:'.08em',textTransform:'uppercase',margin:0,opacity:.75,whiteSpace:'nowrap'}}>${l}</p><span className="big" style=${{fontSize:40,whiteSpace:'nowrap'}}>${n}</span><p style=${{fontSize:13,fontWeight:600,margin:'4px 0 0',opacity:.8,lineHeight:1.25}}>${c}</p></div>`)}</div>
       <div className="card" style=${{padding:'18px 22px',flex:1,display:'flex',flexDirection:'column',...rv(st>2)}}>
         <p className="k" style=${{margin:'0 0 4px',fontSize:16}}>VPN en millones · meses para pagarse</p>
@@ -740,8 +741,8 @@ const ROI=({on})=>{const st=useStage(on,[300,1100,1900,2700,3500]);
         <p style=${{fontSize:19,margin:'auto 0 0',paddingTop:14,borderTop:'2px solid rgba(255,255,255,.12)',lineHeight:1.35,fontWeight:600}}>Aun con adopción baja, <b className="y">se paga en un año</b>. El piloto con grupo control lo confirma antes de escalar.</p></div>
     </div>
   </div>
-  <p style=${{fontSize:20,margin:'14px 0 0',fontWeight:600,opacity:st>3?1:0,transition:'opacity .6s'}}>Arrancar cuesta <b className="y">$540 mil</b> y operar, <b className="y">$894 mil al año</b>, porque Power BI y la solución ya existen.</p>
-  <p className="src" style=${{bottom:40,fontSize:15,right:140,lineHeight:1.35}}>Beneficio: simulador del tablero (13 semanas, 100 corridas) llevado a un año, en GSV; modelo mes a mes. Adopción: 5 % en el piloto de 6 semanas, sube a 60 % en el mes 12 (supuesto). Margen bruto 2025: Mondelez 28.4 % y 32.0 % ajustado; Hershey 37.2 % ajustado. Tasa 13 %: bono M a 10 años 9.17 % (2 dic 2026) más prima de riesgo. Precios de lista de Microsoft; dólar a $19.64.</p></div>`};
+  
+  <p className="src" style=${{bottom:40,fontSize:15,right:140,lineHeight:1.35}}>Beneficio: simulador del tablero (13 semanas, 100 corridas) llevado a un año, en GSV; crecimiento sobre el sell out ($12.5 M por semana). Adopción: piloto de 6 semanas al 5 %, 60 % en el mes 12 (supuesto). Margen 2025: Mondelez 28.4 % y 32.0 % aj.; Hershey 37.2 % aj. Tasa 13 %: bono M 9.17 % (2 dic 2026) más prima de riesgo. Precios de lista de Microsoft; dólar a $19.64.</p></div>`};
 
 /* 32 Cierre */
 const GRID=(()=>{let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647;const lit=new Set();while(lit.size<59)lit.add(Math.floor(r()*715));const o=[...lit];for(let k=o.length-1;k>0;k--){const m=Math.floor(r()*(k+1));[o[k],o[m]]=[o[m],o[k]]}const ord={};o.forEach((v,k)=>ord[v]=k);return ord})();
