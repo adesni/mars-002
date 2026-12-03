@@ -849,7 +849,7 @@ const M2=({on})=>{const st=useStage(on,[300,1200,2200,3100,4000]);
   const Panel=({knn,show,act,chip,t,cap,uses})=>{const lit=p=>knn?near.includes(p):p.g===0;
     return html`<div style=${{opacity:show?1:0,transform:show?'none':'translateY(30px)',transition:'opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)'}}>
     <div className="row" style=${{gap:14}}><span style=${{background:knn?'var(--yel)':'#fff',color:'var(--blue)',borderRadius:20,padding:'4px 16px',fontSize:18,fontWeight:800}}>${chip}</span><p style=${{fontSize:30,fontWeight:800,margin:0}}>${t}</p></div>
-    <svg viewBox=${`0 0 ${W} ${H}`} style=${{display:'block',width:'100%',height:222,marginTop:6}}>
+    <svg viewBox=${`0 0 ${W} ${H}`} style=${{display:'block',width:'100%',height:262,marginTop:6}}>
       ${G.map((g,gi)=>html`<ellipse key=${gi} cx=${g.cx} cy=${g.cy} rx=${g.rx+26} ry=${g.ry+26} fill=${gi?'var(--lav)':'#fff'} fillOpacity=${!knn&&gi===0&&act?.12:.05} style=${{transition:'fill-opacity .8s'}}/>`)}
       ${knn?html`<circle cx=${S.x} cy=${S.y} r=${act?rad:0} fill="rgba(255,225,77,.12)" stroke="var(--yel)" strokeWidth="3" strokeDasharray="9 8" style=${{transition:'r 1s cubic-bezier(.2,.8,.2,1)'}}/>`:null}
       ${P.map((p,i)=>lit(p)?html`<line key=${'l'+i} x1=${S.x} y1=${S.y} x2=${p.x} y2=${p.y} stroke="var(--yel)" strokeWidth="2.5" pathLength="1" strokeDasharray="1" strokeDashoffset=${act?0:1} style=${{transition:`stroke-dashoffset .7s ease ${act?150+i*45:0}ms`}}/>`:null)}
@@ -857,11 +857,11 @@ const M2=({on})=>{const st=useStage(on,[300,1200,2200,3100,4000]);
       <circle cx=${S.x} cy=${S.y} r="17" fill="var(--yel)" stroke="var(--blue)" strokeWidth="5"/>
     </svg>
     <p style=${{fontSize:20,fontWeight:600,margin:'2px 0 0',lineHeight:1.3,opacity:act?1:0,transition:'opacity .6s .9s'}}>${cap}</p>
-    ${uses?html`<div style=${{display:'grid',gridTemplateColumns:'repeat(2,max-content)',gap:10,marginTop:12}}>${uses.map((u,k)=>html`<span key=${u} style=${{display:'inline-flex',alignItems:'center',gap:9,border:'2px solid rgba(255,255,255,.35)',borderRadius:22,padding:'5px 16px',fontSize:18,fontWeight:600,whiteSpace:'nowrap',opacity:act?1:0,transform:act?'none':'translateY(10px)',transition:`opacity .5s ${1100+k*150}ms,transform .6s ${1100+k*150}ms`}}><i style=${{width:9,height:9,borderRadius:5,background:'#fff',flex:'none'}}></i>${u}</span>`)}</div>`:null}</div>`};
+    ${uses?html`<p style=${{fontSize:19,fontWeight:600,margin:'8px 0 0',color:'var(--soft)',whiteSpace:'nowrap',opacity:act?1:0,transition:'opacity .6s 1.2s'}}>${uses.map((u,k)=>html`<span key=${u}>${k?html`<span style=${{color:'var(--yel)',margin:'0 12px'}}>·</span>`:null}${u}</span>`)}</p>`:null}</div>`};
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="KNN y clustering" t=${html`Las gemelas se buscan <span className="y">alrededor de cada tienda</span>, no dentro de un grupo`}/>
   <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:80,marginTop:22}}>
-    <${Panel} knn=${false} show=${st>0} act=${st>1} chip="K-means" t="Por grupos" cap=${html`Se compara con <b>todo su grupo</b>. Sirve para decidir por tipo de tienda:`} uses=${['Surtido por tipo de tienda','Planograma por grupo','Dónde lanzar primero','Tiendas donde no puede faltar']}/>
+    <${Panel} knn=${false} show=${st>0} act=${st>1} chip="K-means" t="Por grupos" cap=${html`Se compara con <b>todo su grupo</b>. Sirve para decidir por tipo de tienda:`} uses=${['Surtido','Planograma','Dónde lanzar primero','Dónde no puede faltar']}/>
     <${Panel} knn=${true} show=${st>2} act=${st>3} chip="KNN" t="Tiendas gemelas" cap=${html`Se compara con sus <b className="y">10 más parecidas</b>, sean del grupo que sean.`}/>
   </div>
   <div style=${{marginTop:20,opacity:st>4?1:0,transform:st>4?'none':'translateY(20px)',transition:'opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
