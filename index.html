@@ -859,26 +859,33 @@ const M2=({on})=>{const st=useStage(on,[300,1200,2200,3100,4000]);
   const W=760,H=300,K=10;
   const D=useMemo(()=>{const P=[],G=[{cx:235,cy:150,rx:170,ry:105,n:16},{cx:545,cy:150,rx:150,ry:100,n:14}];
     G.forEach((g,gi)=>{for(let i=0;i<g.n;i++){const a=i*2.39996+gi*1.3,d=Math.sqrt((i+.5)/g.n)*.9;P.push({x:g.cx+Math.cos(a)*d*g.rx,y:g.cy+Math.sin(a)*d*g.ry,g:gi})}});
-    const S={x:388,y:130};const ok=P.filter(p=>Math.hypot(p.x-S.x,p.y-S.y)>34);
+    const S={x:390,y:150};const ok=P.filter(p=>Math.hypot(p.x-S.x,p.y-S.y)>34);
     const near=ok.map(p=>[Math.hypot(p.x-S.x,p.y-S.y),p]).sort((a,b)=>a[0]-b[0]).slice(0,K);
-    return {G,P:ok,S,near:near.map(([_,p])=>p),rad:near[K-1][0]+24}},[]);
-  const {G,P,S,near,rad}=D;
+    return {G,P:ok,S,near:near.map(([_,p])=>p),rad:near[K-1][0]+16}},[]);
+  const {G,P,S,near,rad}=D;const gA=P.filter(p=>p.g===0),C={x:gA.reduce((t,p)=>t+p.x,0)/gA.length,y:gA.reduce((t,p)=>t+p.y,0)/gA.length};
   const Panel=({knn,show,act,chip,t,cap,uses})=>{const lit=p=>knn?near.includes(p):p.g===0;
     return html`<div style=${{opacity:show?1:0,transform:show?'none':'translateY(30px)',transition:'opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)'}}>
     <div className="row" style=${{gap:14}}><span style=${{background:knn?'var(--yel)':'#fff',color:'var(--blue)',borderRadius:20,padding:'4px 16px',fontSize:18,fontWeight:800}}>${chip}</span><p style=${{fontSize:30,fontWeight:800,margin:0}}>${t}</p></div>
-    <svg viewBox=${`0 0 ${W} ${H}`} style=${{display:'block',width:'100%',height:262,marginTop:6}}>
-      ${G.map((g,gi)=>html`<ellipse key=${gi} cx=${g.cx} cy=${g.cy} rx=${g.rx+26} ry=${g.ry+26} fill=${gi?'var(--lav)':'#fff'} fillOpacity=${!knn&&gi===0&&act?.12:.05} style=${{transition:'fill-opacity .8s'}}/>`)}
-      ${knn?html`<circle cx=${S.x} cy=${S.y} r=${act?rad:0} fill="rgba(255,225,77,.12)" stroke="var(--yel)" strokeWidth="3" strokeDasharray="9 8" style=${{transition:'r 1s cubic-bezier(.2,.8,.2,1)'}}/>`:null}
-      ${P.map((p,i)=>lit(p)?html`<line key=${'l'+i} x1=${S.x} y1=${S.y} x2=${p.x} y2=${p.y} stroke="var(--yel)" strokeWidth="2.5" pathLength="1" strokeDasharray="1" strokeDashoffset=${act?0:1} style=${{transition:`stroke-dashoffset .7s ease ${act?150+i*45:0}ms`}}/>`:null)}
-      ${P.map((p,i)=>html`<circle key=${i} cx=${p.x} cy=${p.y} r="10" fill=${p.g?'var(--lav)':'#fff'} opacity=${act&&!lit(p)?.25:1} style=${{transition:'opacity .8s'}}/>`)}
-      <circle cx=${S.x} cy=${S.y} r="17" fill="var(--yel)" stroke="var(--blue)" strokeWidth="5"/>
+    <svg viewBox=${`0 0 ${W} ${H}`} style=${{display:'block',width:'100%',height:262,marginTop:6,overflow:'visible'}}>
+      <defs>${G.map((g,gi)=>html`<radialGradient key=${gi} id=${'mg'+(knn?'k':'c')+gi} cx="50%" cy="45%" r="60%"><stop offset="0" stopColor=${gi?'#8f93f2':'#ffffff'} stopOpacity=".16"/><stop offset="1" stopColor=${gi?'#8f93f2':'#ffffff'} stopOpacity=".02"/></radialGradient>`)}
+        <radialGradient id=${'mk'+(knn?'k':'c')} cx="50%" cy="50%" r="50%"><stop offset=".55" stopColor="#ffe14d" stopOpacity="0"/><stop offset="1" stopColor="#ffe14d" stopOpacity=".22"/></radialGradient></defs>
+      ${G.map((g,gi)=>html`<g key=${gi}><ellipse cx=${g.cx} cy=${g.cy} rx=${g.rx+24} ry=${g.ry+24} fill=${`url(#mg${knn?'k':'c'}${gi})`} stroke=${gi?'#8f93f2':'#fff'} strokeOpacity=${!knn&&gi===0&&act?.55:.18} strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" style=${{transition:'stroke-opacity .8s'}}/>
+        <text x=${g.cx} y=${g.cy-g.ry-34} textAnchor="middle" fontSize="13" fontWeight="800" letterSpacing="2.5" fill=${gi?'#8f93f2':'#fff'} opacity=${act&&(knn||gi===0)?.85:.4} style=${{transition:'opacity .8s'}}>${gi?'GRUPO B':'GRUPO A'}</text></g>`)}
+      ${knn?html`<circle cx=${S.x} cy=${S.y} r=${act?rad:0} fill=${`url(#mkk)`} stroke="var(--yel)" strokeWidth="2.5" strokeDasharray="1 9" strokeLinecap="round" style=${{transition:'r 1s cubic-bezier(.2,.8,.2,1)'}}/>`:null}
+      ${knn?P.map((p,i)=>lit(p)?html`<line key=${'l'+i} x1=${S.x} y1=${S.y} x2=${p.x} y2=${p.y} stroke="var(--yel)" strokeWidth="2.5" strokeLinecap="round" opacity=".9" pathLength="1" strokeDasharray="1" strokeDashoffset=${act?0:1} style=${{transition:`stroke-dashoffset .7s ease ${act?150+i*45:0}ms`}}/>`:null)
+        :html`${P.map((p,i)=>p.g===0?html`<line key=${'l'+i} x1=${C.x} y1=${C.y} x2=${p.x} y2=${p.y} stroke="#fff" strokeWidth="1.5" strokeLinecap="round" opacity=${act?.3:0} style=${{transition:`opacity .6s ${act?100+i*30:0}ms`}}/>`:null)}
+          <line x1=${S.x} y1=${S.y} x2=${C.x} y2=${C.y} stroke="var(--yel)" strokeWidth="3.5" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset=${act?0:1} style=${{transition:'stroke-dashoffset .8s ease .7s'}}/>`}
+      ${P.map((p,i)=>{const on2=!act||lit(p),c=p.g?'#8f93f2':'#fff',hl=knn&&act&&lit(p);return html`<g key=${i} opacity=${on2?1:.28} style=${{transition:'opacity .8s'}}><circle cx=${p.x} cy=${p.y} r="13" fill=${c} opacity=".14"/><circle cx=${p.x} cy=${p.y} r="7.5" fill=${c} stroke=${hl?'var(--yel)':'none'} strokeWidth="3"/></g>`})}
+      ${knn?null:html`<g opacity=${act?1:0} style=${{transition:'opacity .6s .4s'}}><circle cx=${C.x} cy=${C.y} r="15" fill="var(--blue)" stroke="#fff" strokeWidth="3"/><path d=${`M${C.x-6} ${C.y}h12M${C.x} ${C.y-6}v12`} stroke="#fff" strokeWidth="3" strokeLinecap="round"/></g>`}
+      <circle cx=${S.x} cy=${S.y} r="16" fill="none" stroke="var(--yel)" strokeWidth="2"><animate attributeName="r" values="16;32" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle cx=${S.x} cy=${S.y} r="15" fill="var(--yel)" stroke="var(--blue)" strokeWidth="4"/>
     </svg>
     <p style=${{fontSize:20,fontWeight:600,margin:'2px 0 0',lineHeight:1.3,opacity:act?1:0,transition:'opacity .6s .9s'}}>${cap}</p>
     ${uses?html`<p style=${{fontSize:19,fontWeight:600,margin:'8px 0 0',color:'var(--soft)',whiteSpace:'nowrap',opacity:act?1:0,transition:'opacity .6s 1.2s'}}>${uses.map((u,k)=>html`<span key=${u}>${k?html`<span style=${{color:'var(--yel)',margin:'0 12px'}}>·</span>`:null}${u}</span>`)}</p>`:null}</div>`};
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="KNN y clustering" t=${html`Las gemelas se buscan <span className="y">alrededor de cada tienda</span>, no dentro de un grupo`}/>
   <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:80,marginTop:22}}>
-    <${Panel} knn=${false} show=${st>0} act=${st>1} chip="K-means" t="Por grupos" cap=${html`Se compara con <b>todo su grupo</b>. Sirve para decidir por tipo de tienda:`} uses=${['Surtido','Planograma','Dónde lanzar primero','Dónde no puede faltar']}/>
+    <${Panel} knn=${false} show=${st>0} act=${st>1} chip="K-means" t="Por grupos" cap=${html`Se compara con el <b>promedio de su grupo</b> (+). Sirve para decidir:`} uses=${['Surtido','Planograma','Dónde lanzar primero','Dónde no puede faltar']}/>
     <${Panel} knn=${true} show=${st>2} act=${st>3} chip="KNN" t="Tiendas gemelas" cap=${html`Se compara con sus <b className="y">10 más parecidas</b>, sean del grupo que sean.`}/>
   </div>
   <div style=${{marginTop:20,opacity:st>4?1:0,transform:st>4?'none':'translateY(20px)',transition:'opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
