@@ -787,58 +787,78 @@ const V7=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid
 
 /* M1 El motor: qué hace cada modelo */
 const M1=({on})=>{const st=useStage(on,[300,900,1500,2100,2900,3700]);
-  const T=[['KNN','Comparar','¿Contra quién la comparo?','10','gemelas por tienda, con nombre',0],['XGBoost','Estimar','¿Cuánto debería vender?','10 %','de error al sumar por estado',0],['Calificación de 0 a 100','Priorizar','¿Por dónde empiezo?','59','tiendas concentran 81 % de la venta que se pierde',1],['Simulación de 13 semanas','Sumar al país','¿Cuánto mandar en el JBP?','$7.1 M','menos venta perdida en 13 semanas, y $59.5 M menos de inventario',1]];
-  const G='minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr)';
+  const T=[['KNN','Comparar','¿Contra quién la comparo?',10,0,'','','gemelas por tienda, con nombre',0],['XGBoost','Estimar','¿Cuánto debería vender?',10,0,'',' %','de error al sumar por estado',0],['Calificación de 0 a 100','Priorizar','¿Por dónde empiezo?',59,0,'','','tiendas concentran 81 % de la venta que se pierde',1],['Simulación de 13 semanas','Sumar al país','¿Cuánto mandar en el JBP?',7.1,1,'$',' M','menos venta perdida en 13 semanas, y $59.5 M menos de inventario',1]];
+  const W=389,GP=28,Y='#ffe14d',L='#8f93f2',B='#0a0a9e';
+  const grow=(v,d)=>({transformBox:'fill-box',transformOrigin:'50% 100%',transform:v?'scaleY(1)':'scaleY(0)',transition:`transform .9s cubic-bezier(.2,.8,.2,1) ${d}ms`});
+  const growX=(v,d)=>({transformBox:'fill-box',transformOrigin:'0 50%',transform:v?'scaleX(1)':'scaleX(0)',transition:`transform .9s cubic-bezier(.2,.8,.2,1) ${d}ms`});
+  const V=[
+    v=>{const tw=Array.from({length:10},(_,k)=>{const a=k/10*Math.PI*2+.25,r=34+(k%3)*9;return [150+Math.cos(a)*r*1.5,60+Math.sin(a)*r]}),far=[[30,22],[52,98],[262,20],[276,92],[18,70],[238,104],[70,14],[290,55]];
+      return html`<svg viewBox="0 0 300 120">${far.map(([x,y],k)=>html`<circle key=${'f'+k} cx=${x} cy=${y} r="5" fill=${L} opacity=${v?.45:0} style=${{transition:`opacity .6s ${200+k*40}ms`}}/>`)}${tw.map(([x,y],k)=>html`<g key=${k}><line x1="150" y1="60" x2=${x} y2=${y} stroke=${L} strokeWidth="2" pathLength="1" strokeDasharray="1" strokeDashoffset=${v?0:1} style=${{transition:`stroke-dashoffset .6s ${400+k*70}ms`}}/><circle cx=${x} cy=${y} r="7" fill="#fff" opacity=${v?1:0} style=${{transition:`opacity .4s ${700+k*70}ms`}}/></g>`)}<circle cx="150" cy="60" r="13" fill=${Y}/></svg>`},
+    v=>{const R=[52,70,46,84,62,90,74,58],E=[56,66,50,80,66,86,78,54];
+      return html`<svg viewBox="0 0 300 120">${R.map((h,k)=>html`<rect key=${k} x=${18+k*35} y=${108-h} width="22" height=${h} rx="5" fill="#fff" opacity=".9" style=${grow(v,300+k*70)}/>`)}<polyline points=${E.map((h,k)=>`${29+k*35},${108-h}`).join(' ')} fill="none" stroke=${Y} strokeWidth="4" strokeLinejoin="round" pathLength="1" strokeDasharray="1" strokeDashoffset=${v?0:1} style=${{transition:'stroke-dashoffset 1.2s ease 1000ms'}}/>${E.map((h,k)=>html`<circle key=${'e'+k} cx=${29+k*35} cy=${108-h} r="5" fill=${Y} opacity=${v?1:0} style=${{transition:`opacity .3s ${1100+k*120}ms`}}/>`)}<line x1="10" y1="109" x2="290" y2="109" stroke=${L} strokeWidth="2"/></svg>`},
+    v=>{const R=[96,84,70,52,40,30,22];
+      return html`<svg viewBox="0 0 300 120">${R.map((w,k)=>html`<g key=${k}><text x="12" y=${16+k*15.5} fontSize="11" fontWeight="800" fill=${B} opacity=${k<3?1:.45}>${k+1}</text><rect x="30" y=${7+k*15.5} width=${w*2.2} height="11" rx="5.5" fill=${B} opacity=${k<3?1:.22} style=${growX(v,300+k*110)}/></g>`)}<line x1="24" y1="52" x2="292" y2="52" stroke=${B} strokeWidth="2" strokeDasharray="5 5" opacity=${v?.7:0} style=${{transition:'opacity .5s 1300ms'}}/><text x="292" y="66" textAnchor="end" fontSize="11" fontWeight="800" fill=${B} opacity=${v?.8:0} style=${{transition:'opacity .5s 1400ms'}}>entran a la lista</text></svg>`},
+    v=>{const H=[30,36,44,50,58,64,70,78,84,90,96,100,104],P=[30,32,33,34,34,35,35,36,36,36,37,37,37];const x=k=>16+k*22.3,y=h=>112-h;
+      const ph=H.map((h,k)=>`${x(k)},${y(h)}`).join(' '),pp=P.map((h,k)=>`${x(k)},${y(h)}`).join(' ');
+      return html`<svg viewBox="0 0 300 120"><polygon points=${ph+' '+P.map((h,k)=>`${x(12-k)},${y(P[12-k])}`).join(' ')} fill=${B} opacity=${v?.13:0} style=${{transition:'opacity .8s 1500ms'}}/><polyline points=${ph} fill="none" stroke=${B} strokeWidth="3" strokeDasharray="6 6" opacity=".55"/><polyline points=${pp} fill="none" stroke=${B} strokeWidth="4.5" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset=${v?0:1} style=${{transition:'stroke-dashoffset 1.4s ease 400ms'}}/><line x1="16" y1="10" x2="36" y2="10" stroke=${B} strokeWidth="3" strokeDasharray="5 4" opacity=".55"/><text x="42" y="14" fontSize="11" fontWeight="800" fill=${B} opacity=".6">seguir igual</text><line x1="16" y1="28" x2="36" y2="28" stroke=${B} strokeWidth="4.5"/><text x="42" y="32" fontSize="11" fontWeight="800" fill=${B}>con el plan</text></svg>`}];
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="El motor por dentro" t=${html`De cada tienda al <span className="y">plan nacional</span>, en cuatro pasos`}/>
-  <div style=${{display:'grid',gridTemplateColumns:G,marginTop:44,alignItems:'end'}}>
-    <div style=${{gridColumn:'1 / 4',opacity:st>0?1:0,transition:'opacity .6s'}}><p className="k" style=${{margin:'0 0 10px',color:'var(--lav)'}}>Comparar justo</p><div style=${{height:4,borderRadius:2,background:'var(--lav)',marginBottom:14}}></div></div>
-    <div style=${{gridColumn:'5 / 8',opacity:st>4?1:0,transition:'opacity .6s'}}><p className="k y" style=${{margin:'0 0 10px'}}>Lo que nos hace distintos</p><div style=${{height:4,borderRadius:2,background:'var(--yel)',marginBottom:14}}></div></div>
+  <div style=${{display:'grid',gridTemplateColumns:`repeat(4,${W}px)`,columnGap:GP,marginTop:40}}>
+    <div style=${{gridColumn:'1 / 3',opacity:st>0?1:0,transition:'opacity .6s'}}><p className="k" style=${{margin:'0 0 10px',color:'var(--lav)'}}>Comparar justo</p><div style=${{height:4,borderRadius:2,background:'var(--lav)',marginBottom:16}}></div></div>
+    <div style=${{gridColumn:'3 / 5',opacity:st>2?1:0,transition:'opacity .6s'}}><p className="k y" style=${{margin:'0 0 10px'}}>Lo que nos hace distintos</p><div style=${{height:4,borderRadius:2,background:'var(--yel)',marginBottom:16}}></div></div>
   </div>
-  <div style=${{display:'grid',gridTemplateColumns:G,alignItems:'stretch'}}>
-    ${T.map(([tag,v,q,n,c,u],k)=>html`${k>0&&html`<div key=${'ar'+k} style=${{alignSelf:'center',textAlign:'center',fontSize:40,fontWeight:800,color:'var(--yel)',opacity:st>k?1:0,transition:'opacity .5s'}}>→</div>`}<div key=${v} className="card" style=${{padding:'24px 26px 26px',minHeight:400,borderRadius:28,display:'flex',flexDirection:'column',background:u&&st>4?'rgba(255,225,77,.1)':'rgba(255,255,255,.06)',borderColor:u&&st>4?'var(--yel)':'rgba(255,255,255,.14)',opacity:st>k?1:0,transform:st>k?'none':'translateY(30px)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),background .8s,border-color .8s'}}>
-      <span style=${{alignSelf:'flex-start',background:u?'var(--yel)':'#fff',color:'var(--blue)',borderRadius:20,padding:'5px 16px',fontSize:18,fontWeight:800,whiteSpace:'nowrap'}}>${tag}</span>
-      <p style=${{fontSize:34,fontWeight:800,margin:'18px 0 4px'}}>${v}</p>
-      <p style=${{fontSize:21,margin:0,color:'var(--soft)'}}>${q}</p>
-      <div style=${{marginTop:44}}><div className=${'big'+(u?' y':'')} style=${{fontSize:72}}>${n}</div><p style=${{fontSize:20,margin:'8px 0 0',lineHeight:1.35,fontWeight:500}}>${c}</p></div></div>`)}
+  <div style=${{position:'relative',display:'grid',gridTemplateColumns:`repeat(4,${W}px)`,columnGap:GP}}>
+    ${T.map(([tag,v,q,n,dec,pre,suf,c,u],k)=>{const vis=st>k;return html`<div key=${v} style=${{position:'relative',borderRadius:30,padding:'22px 26px 24px',minHeight:452,display:'flex',flexDirection:'column',background:u?'var(--yel)':'rgba(255,255,255,.07)',border:u?'0':'2px solid rgba(255,255,255,.14)',color:u?'var(--blue)':'#fff',boxShadow:u?'0 30px 70px rgba(0,0,0,.3)':'none',opacity:vis?1:0,transform:vis?'none':'translateY(34px)',transition:'opacity .6s,transform .9s cubic-bezier(.2,.8,.2,1)'}}>
+      <div style=${{display:'flex',alignItems:'center',justifyContent:'space-between'}}><span style=${{background:u?'var(--blue)':'#fff',color:u?'var(--yel)':'var(--blue)',borderRadius:20,padding:'5px 16px',fontSize:17,fontWeight:800,whiteSpace:'nowrap'}}>${tag}</span><span className="big" style=${{fontSize:34,opacity:u?.25:.2}}>0${k+1}</span></div>
+      <div style=${{height:120,margin:'18px -6px 6px'}}>${V[k](vis)}</div>
+      <p style=${{fontSize:32,fontWeight:800,margin:'8px 0 2px'}}>${v}</p>
+      <p style=${{fontSize:20,margin:0,opacity:u?.75:1,color:u?'var(--blue)':'var(--soft)'}}>${q}</p>
+      <div style=${{marginTop:'auto',paddingTop:20,borderTop:'2px solid '+(u?'rgba(10,10,158,.18)':'rgba(255,255,255,.14)')}}><div className="big" style=${{fontSize:68,color:u?'var(--blue)':'#fff'}}><${N} to=${n} dec=${dec} pre=${pre} suf=${suf} on=${vis} d=${300}/></div><p style=${{fontSize:18.5,margin:'6px 0 0',lineHeight:1.35,fontWeight:600,minHeight:75}}>${c}</p></div></div>`})}
+    ${[0,1,2].map(k=>html`<div key=${'c'+k} style=${{position:'absolute',left:(k+1)*(W+GP)-GP/2-24,top:180,width:48,height:48,borderRadius:24,background:'var(--yel)',border:'5px solid var(--blue)',color:'var(--blue)',display:'grid',placeItems:'center',fontSize:22,fontWeight:900,zIndex:2,opacity:st>k+1?1:0,transform:st>k+1?'none':'scale(.4)',transition:'opacity .4s,transform .5s cubic-bezier(.3,1.6,.5,1)'}}>→</div>`)}
   </div>
-  <div className="row" style=${{gap:14,marginTop:36,flexWrap:'wrap',opacity:st>5?1:0,transform:st>5?'none':'translateY(20px)',transition:'opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
-    <p style=${{fontSize:22,fontWeight:700,margin:'0 6px 0 0'}}>Otros modelos, otras preguntas:</p>
-    ${[['Clustering (K-means)','tipos de tienda para decidir el surtido'],['Embeddings','lanzamientos contra 4,000 productos']].map(([a,b])=>html`<span key=${a} style=${{border:'2px solid var(--lav)',borderRadius:26,padding:'8px 20px',fontSize:20}}><b>${a}:</b> ${b}</span>`)}
+  <div className="row" style=${{gap:14,marginTop:30,flexWrap:'wrap',opacity:st>5?1:0,transform:st>5?'none':'translateY(20px)',transition:'opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
+    <p style=${{fontSize:21,fontWeight:700,margin:'0 6px 0 0',color:'var(--soft)'}}>Otros modelos, otras preguntas:</p>
+    ${[['Clustering (K-means)','tipos de tienda para decidir el surtido',html`<svg viewBox="0 0 40 28" width="40" height="28">${[[8,9,'#fff'],[14,18,'#fff'],[6,20,'#fff'],[27,7,Y],[33,14,Y],[26,16,Y],[22,24,L],[30,24,L]].map(([x,y,c],k)=>html`<circle key=${k} cx=${x} cy=${y} r="3.6" fill=${c}/>`)}</svg>`],['Embeddings','lanzamientos contra 4,000 productos',html`<svg viewBox="0 0 40 28" width="40" height="28">${[0,1,2,3,4,5].map(k=>html`<rect key=${k} x=${3+k*6} y=${14-[6,10,4,12,8,5][k]} width="4" height=${[6,10,4,12,8,5][k]*2} rx="2" fill=${k%2?Y:'#fff'}/>`)}</svg>`]].map(([a,b,ic])=>html`<span key=${a} style=${{display:'inline-flex',alignItems:'center',gap:12,background:'rgba(255,255,255,.07)',border:'2px solid rgba(143,147,242,.6)',borderRadius:30,padding:'8px 22px 8px 14px',fontSize:19}}>${ic}<span><b>${a}:</b> ${b}</span></span>`)}
   </div>
-  <p className="src">Error con tiendas que el modelo no vio. Calificación, simulación e inventario: tablero de Power BI, periodo 11.</p></div>`};
+  <p className="src">Error con tiendas que el modelo no vio. Calificación, simulación e inventario: tablero de Power BI, periodo 11. Gráficas de cada paso: ilustrativas.</p></div>`};
 
 /* M2 Gemelas contra grupos: KNN y clustering */
 const M2=({on})=>{const st=useStage(on,[300,1300,2300,3300,4300]);
-  const W=760,H=400,K=10;
-  const D=useMemo(()=>{const r=rng(31),C=[[230,170],[470,250],[300,360]],P=[];
-    C.forEach(([cx,cy],g)=>{for(let i=0;i<24;i++){const a=r()*6.283,d=Math.sqrt(r())*125;P.push({x:cx+Math.cos(a)*d*1.25,y:cy+Math.sin(a)*d*.85})}});
-    P.forEach(p=>{let b=0,bd=1e9;C.forEach(([cx,cy],g)=>{const d=Math.hypot(p.x-cx,p.y-cy);if(d<bd){bd=d;b=g}});p.g=b;p.d=C.map(([cx,cy])=>Math.hypot(p.x-cx,p.y-cy))});
-    let s=0,sb=1e9;P.forEach((p,i)=>{if(p.g!==0)return;const m=Math.abs(p.d[0]-p.d[1]);if(m<sb&&p.x>300){sb=m;s=i}});
-    const near=P.map((p,i)=>[Math.hypot(p.x-P[s].x,p.y-P[s].y),i]).filter(([_,i])=>i!==s).sort((a,b)=>a[0]-b[0]).slice(0,K);
-    const xs=P.map(p=>p.x),ys=P.map(p=>p.y),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,f=Math.min((W-80)/(Math.max(...xs)-Math.min(...xs)),(H-60)/(Math.max(...ys)-Math.min(...ys)));
-    P.forEach(p=>{p.x=W/2+(p.x-cx)*f;p.y=H/2+(p.y-cy)*f});
-    return {P,s,near:near.map(([_,i])=>i),rad:near[K-1][0]*f+16}},[]);
-  const {P,s,near,rad}=D,S=P[s];
-  const fill=g=>g===0?'#fff':g===1?'var(--lav)':'none';
-  const Dots=({ring})=>html`${P.map((p,i)=>i===s?null:html`<circle key=${i} cx=${p.x} cy=${p.y} r="9" fill=${fill(p.g)} stroke=${p.g===2?'#fff':'none'} strokeWidth="3" opacity=${ring&&st>3&&!near.includes(i)?.35:1} style=${{transition:'opacity .8s'}}/>`)}`;
-  const Lines=({ids,show,d})=>html`${ids.map((i,j)=>html`<line key=${i} x1=${S.x} y1=${S.y} x2=${P[i].x} y2=${P[i].y} stroke="var(--yel)" strokeWidth="2.5" pathLength="1" strokeDasharray="1" strokeDashoffset=${show?0:1} style=${{transition:'stroke-dashoffset .9s ease '+(show?d+j*40:0)+'ms'}}/>`)}`;
-  const grp=P.map((p,i)=>i).filter(i=>i!==s&&P[i].g===0);
-  const Panel=({t,sub,ring,show})=>html`<div style=${{opacity:show?1:0,transform:show?'none':'translateY(30px)',transition:'opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)'}}>
-    <p style=${{fontSize:32,fontWeight:800,margin:0}}>${t}</p><p style=${{fontSize:22,margin:'4px 0 14px',color:'var(--soft)'}}>${sub}</p>
-    <div className="card" style=${{padding:0,borderRadius:24,overflow:'hidden'}}><svg viewBox=${`0 0 ${W} ${H}`} style=${{display:'block',width:'100%'}}>
-      ${ring?html`<circle cx=${S.x} cy=${S.y} r=${rad} fill="rgba(255,225,77,.12)" stroke="var(--yel)" strokeWidth="3" strokeDasharray="10 8" opacity=${st>3?1:0} style=${{transition:'opacity .8s'}}/>`:null}
-      <${Lines} ids=${ring?near:grp} show=${ring?st>3:st>1} d=${300}/>
-      <${Dots} ring=${ring}/>
-      <circle cx=${S.x} cy=${S.y} r="15" fill="var(--yel)" stroke="var(--blue)" strokeWidth="4"/>
-    </svg></div></div>`;
+  const W=760,H=370,K=10,GC=['#ffffff','#8f93f2','#5b60e6'];
+  const D=useMemo(()=>{const r=rng(17),G=[{cx:205,cy:190,rx:150,ry:100,n:24,l:'Tipo A',lx:40,ly:74},{cx:555,cy:142,rx:150,ry:72,n:18,l:'Tipo B',lx:700,ly:50},{cx:560,cy:298,rx:150,ry:34,n:11,l:'Tipo C',lx:735,ly:352}],P=[];
+    G.forEach((g,gi)=>{for(let i=0;i<g.n;i++){const a=i*2.39996+gi,d=Math.sqrt((i+.6)/g.n)*.92;P.push({x:g.cx+Math.cos(a)*d*g.rx+(r()-.5)*14,y:g.cy+Math.sin(a)*d*g.ry+(r()-.5)*14,g:gi})}});
+    const S={x:372,y:162,g:0};const near=P.map((p,i)=>[Math.hypot(p.x-S.x,p.y-S.y),i]).sort((a,b)=>a[0]-b[0]).slice(0,K);
+    const ga=P.filter(p=>p.g===0),cen={x:ga.reduce((t,p)=>t+p.x,0)/ga.length,y:ga.reduce((t,p)=>t+p.y,0)/ga.length};
+    return {G,P,S,near:near.map(([_,i])=>i),rad:near[K-1][0]+22,cen}},[]);
+  const {G,P,S,near,rad,cen}=D;
+  const Panel=({knn,show,t,sub,res,d0})=>{const lit=i=>knn?near.includes(i):P[i].g===0;const act=knn?st>3:st>1;
+    return html`<div style=${{opacity:show?1:0,transform:show?'none':'translateY(30px)',transition:'opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)'}}>
+    <div className="row" style=${{gap:14,alignItems:'baseline'}}><span style=${{background:knn?'var(--yel)':'#fff',color:'var(--blue)',borderRadius:20,padding:'4px 16px',fontSize:18,fontWeight:800}}>${knn?'KNN':'K-means'}</span><p style=${{fontSize:30,fontWeight:800,margin:0}}>${t}</p></div>
+    <p style=${{fontSize:21,margin:'6px 0 12px',color:'var(--soft)',whiteSpace:'nowrap'}}>${sub}</p>
+    <div style=${{position:'relative',borderRadius:26,overflow:'hidden',background:'rgba(255,255,255,.05)',border:'2px solid '+(knn&&act?'var(--yel)':'rgba(255,255,255,.12)'),transition:'border-color .8s'}}>
+    <svg viewBox=${`0 0 ${W} ${H}`} style=${{display:'block',width:'100%'}}>
+      ${G.map((g,gi)=>html`<g key=${gi}><ellipse cx=${g.cx} cy=${g.cy} rx=${g.rx+22} ry=${g.ry+22} fill=${GC[gi]} fillOpacity=${!knn&&gi===0&&act?.14:.05} stroke=${GC[gi]} strokeOpacity=${!knn&&gi===0&&act?.9:.3} strokeWidth="2.5" strokeDasharray="8 7" style=${{transition:'fill-opacity .8s,stroke-opacity .8s'}}/><text x=${g.lx} y=${g.ly} fontSize="19" fontWeight="800" fill=${GC[gi]} opacity=${knn&&act?.35:.85} textAnchor=${gi===0?'start':'end'} style=${{transition:'opacity .8s'}}>${g.l}</text></g>`)}
+      ${knn?html`<circle cx=${S.x} cy=${S.y} r=${act?rad:0} fill="rgba(255,225,77,.13)" stroke="var(--yel)" strokeWidth="3" strokeDasharray="10 8" style=${{transition:'r 1s cubic-bezier(.2,.8,.2,1)'}}/>`:null}
+      ${P.map((p,i)=>lit(i)?html`<line key=${'l'+i} x1=${knn?S.x:cen.x} y1=${knn?S.y:cen.y} x2=${p.x} y2=${p.y} stroke=${knn?'var(--yel)':'rgba(255,255,255,.55)'} strokeWidth=${knn?3:1.6} pathLength="1" strokeDasharray="1" strokeDashoffset=${act?0:1} style=${{transition:`stroke-dashoffset .8s ease ${act?d0+(i%26)*35:0}ms`}}/>`:null)}
+      ${!knn?html`<line x1=${S.x} y1=${S.y} x2=${cen.x} y2=${cen.y} stroke="var(--yel)" strokeWidth="5" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset=${act?0:1} style=${{transition:'stroke-dashoffset .8s ease '+(act?d0+900:0)+'ms'}}/>`:null}
+      ${P.map((p,i)=>{const on2=!act||lit(i);return html`<circle key=${i} cx=${p.x} cy=${p.y} r=${act&&lit(i)?10:8} fill=${GC[p.g]} opacity=${on2?1:.25} style=${{transition:'opacity .8s, r .5s'}}/>`})}
+      ${!knn?html`<g opacity=${act?1:0} style=${{transition:'opacity .6s '+(d0+700)+'ms'}}><circle cx=${cen.x} cy=${cen.y} r="17" fill="var(--blue)" stroke="#fff" strokeWidth="3"/><path d=${`M${cen.x-7} ${cen.y-7} L${cen.x+7} ${cen.y+7} M${cen.x+7} ${cen.y-7} L${cen.x-7} ${cen.y+7}`} stroke="#fff" strokeWidth="3.5" strokeLinecap="round"/><rect x=${cen.x-88} y=${cen.y+24} width="176" height="30" rx="15" fill="#fff"/><text x=${cen.x} y=${cen.y+45} textAnchor="middle" fontSize="16" fontWeight="800" fill="var(--blue)">promedio del grupo</text></g>`:null}
+      <circle cx=${S.x} cy=${S.y} r="24" fill="none" stroke="var(--yel)" strokeWidth="3" opacity=".5"><animate attributeName="r" values="18;34;18" dur="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0;.7" dur="2.4s" repeatCount="indefinite"/></circle>
+      <circle cx=${S.x} cy=${S.y} r="16" fill="var(--yel)" stroke="var(--blue)" strokeWidth="4"/>
+      <text x="22" y=${H-14} fontSize="14" fontWeight="600" fill="var(--soft)" opacity=".8">Más cerca = más parecida</text>
+    </svg></div>
+    <div className="row" style=${{gap:12,marginTop:12,opacity:act?1:0,transition:'opacity .6s 1.4s'}}><span className="big" style=${{fontSize:34,color:knn?'var(--yel)':'#fff'}}>${res[0]}</span><p style=${{fontSize:19,fontWeight:600,margin:0,lineHeight:1.25,maxWidth:560}}>${res[1]}</p></div></div>`};
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="KNN y clustering" t=${html`Las gemelas se buscan <span className="y">alrededor de cada tienda</span>, no dentro de un grupo`}/>
-  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:60,marginTop:40}}>
-    <${Panel} t="Clustering (K-means)" sub="Se compara con todo su grupo, aunque esté lejos" ring=${false} show=${st>0}/>
-    <${Panel} t="KNN: tiendas gemelas" sub=${`Se compara con sus ${K} más cercanas, sean del grupo que sean`} ring=${true} show=${st>2}/>
+  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:60,marginTop:26}}>
+    <${Panel} knn=${false} show=${st>0} t="Por grupos" sub="La compara con el promedio de su grupo, aunque esté lejos" res=${['1 promedio','para todo el grupo, aunque ella esté en la orilla']} d0=${200}/>
+    <${Panel} knn=${true} show=${st>2} t="Tiendas gemelas" sub=${`La compara con sus ${K} más parecidas, sean del tipo que sean`} res=${['10 gemelas','con nombre, aunque sean de otro tipo']} d0=${200}/>
   </div>
-  <p className="p" style=${{fontWeight:700,marginTop:28,opacity:st>4?1:0,transition:'opacity .8s'}}>Usamos los dos: <span className="y">KNN para comparar</span> cada tienda y K-means para decidir el surtido de cada tipo.</p>
+  <div className="row" style=${{gap:16,marginTop:22,opacity:st>4?1:0,transform:st>4?'none':'translateY(16px)',transition:'opacity .7s,transform .8s'}}>
+    <p style=${{fontSize:24,fontWeight:800,margin:0}}>Usamos los dos:</p>
+    <span style=${{background:'var(--yel)',color:'var(--blue)',borderRadius:30,padding:'8px 22px',fontSize:21,fontWeight:700}}><b>KNN</b> para comparar cada tienda</span>
+    <span style=${{border:'2px solid #fff',borderRadius:30,padding:'6px 22px',fontSize:21,fontWeight:700}}><b>K-means</b> para decidir el surtido de cada tipo</span>
+  </div>
   <p className="src">Dibujo ilustrativo: cada punto es una tienda; la amarilla es la que se evalúa.</p></div>`};
 
 /* I1 Integración: se conecta a lo que Mars ya hace */
