@@ -1001,7 +1001,7 @@ const M2=({on})=>{const st=useStage(on,[300,1200,2200,3100,4000]);
     ${uses?html`<p style=${{fontSize:19,fontWeight:600,margin:'8px 0 0',color:'var(--soft)',whiteSpace:'nowrap',opacity:act?1:0,transition:'opacity .6s 1.2s'}}>${uses.map((u,k)=>html`<span key=${u}>${k?html`<span style=${{color:'var(--yel)',margin:'0 12px'}}>·</span>`:null}${u}</span>`)}</p>`:null}</div>`};
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="Contra quién se compara cada tienda" t=${html`Cada tienda se compara con <span className="y">sus gemelas</span>`}/>
-  <${A} d=${150}><p style=${{fontSize:26,margin:'10px 0 0',color:'var(--soft)'}}>Ejemplo: un Walmart chico de Mérida no se compara con todos los Walmart, sino con los 10 que más se le parecen.</p><//>
+  <${A} d=${150}><p style=${{fontSize:26,margin:'10px 0 0',color:'var(--soft)'}}>Un Walmart chico de Mérida se compara con los 10 más parecidos: misma cadena y formato, tamaño y venta parecidos.</p><//>
   <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:80,marginTop:22}}>
     <${Panel} knn=${false} show=${st>0} act=${st>1} chip="K-means" t="Contra su grupo" cap=${html`Se mide contra <b>todo su grupo</b>. Solo lo usamos para:`} uses=${['Surtido por tipo de tienda','Cajas en anaquel']}/>
     <${Panel} knn=${true} show=${st>2} act=${st>3} chip="KNN" t="Contra sus gemelas" cap=${html`Se mide contra las <b className="y">10 tiendas que más se le parecen</b>, estén donde estén.`}/>
@@ -1210,7 +1210,7 @@ function Intro({active,onDone}){
   </div>`}
 
 const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,M1,S6,S7,S8,S9a,S9,S10,M2,S11,S12,S13,S14,S15,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,I1,I2,S31b,ROI,S32];
-const SHORT=[S1,S2,H1,H3,S3,S4,S5,S10,M2,R1,V2,I1,I2,S28,V3,V4,V5,G1,P5,V7,S31b,ROI,S32];
+const SHORT=[S1,S2,H1,H3,S3,S4,S5,M2,R1,V2,I1,I2,S28,V3,V4,V5,G1,P5,V7,S31b,ROI,S32];
 const SL=/pitch|corta/i.test(location.pathname)?SHORT:FULL;
 const BIi=SL.indexOf(V2);
 
