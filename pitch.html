@@ -165,8 +165,8 @@ const S1=({on})=>html`<div className="s white ${on?'on':''}" style=${{background
     <img src=${MM} alt="M&M's azul" style=${{position:'absolute',left:0,bottom:70,height:900,transformOrigin:'0% 100%',transform:on?'none':'translateX(-700px) rotate(-10deg)',opacity:on?1:0,transition:on?'transform 1.3s cubic-bezier(.3,1.25,.5,1) .7s, opacity .4s .7s':'none',zIndex:1,filter:'drop-shadow(0 30px 30px rgba(0,0,0,.12))'}}/>
     <div style=${{position:'absolute',left:640,top:0,bottom:0,width:1180,zIndex:2,display:'flex',flexDirection:'column',justifyContent:'center'}}>
       <${A} d=${200}><div className="big" style=${{fontSize:190,lineHeight:.9,color:'var(--blue)'}}>SWEET<br/>SPOT<span style=${{color:'#f5a700'}}>.</span></div><//>
-      <${A} d=${500}><div style=${{fontSize:54,fontWeight:800,color:'#f5a700',marginTop:26,letterSpacing:'-.01em'}}>EL PUNTO DULCE DE CADA TIENDA</div><//>
-      <div style=${{display:'flex',marginTop:44}}>${[['3,516','tiendas'],['34,206','productos en tienda'],['$279.9 M','de producto Mars en anaquel']].map(([v,l],k)=>html`<${A} key=${l} d=${900+k*200}><div style=${{padding:k?'0 36px':'0 36px 0 0',borderLeft:k?'2px solid #d5d8f2':'0'}}><div className="big" style=${{fontSize:36,color:'var(--blue)'}}>${v}</div><p style=${{fontSize:17,fontWeight:500,color:'#6b6f93',margin:'4px 0 0'}}>${l}</p></div><//>`)}</div>
+      <${A} d=${500}><div style=${{fontSize:54,fontWeight:800,color:'#f5a700',marginTop:26,letterSpacing:'-.01em'}}>LO JUSTO PARA CADA TIENDA</div><//>
+      <div style=${{display:'flex',marginTop:44}}>${[['615 mil','piezas de más en unas tiendas'],['139 mil','piezas que faltan en otras'],['33 %','menos piezas, con menos agotados']].map(([v,l],k)=>html`<${A} key=${l} d=${900+k*200}><div style=${{padding:k?'0 36px':'0 36px 0 0',borderLeft:k?'2px solid #d5d8f2':'0'}}><div className="big" style=${{fontSize:36,color:'var(--blue)'}}>${v}</div><p style=${{fontSize:17,fontWeight:500,color:'#6b6f93',margin:'4px 0 0'}}>${l}</p></div><//>`)}</div>
     </div></div>`;
 
 /* 2 Problema */
@@ -670,7 +670,7 @@ const S31b=({on})=>{const M=[['Semana 0','Arranque','Elegir 2 cadenas, 5 rutas y
 /* 32 Cierre */
 const S32=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
   <div><${A} d=${200}><div className="big" style=${{fontSize:180}}>Del dato</div><//><${A} d=${500}><div className="big y" style=${{fontSize:180}}>al anaquel.</div><//>
-  <${A} d=${900}><div className="big" style=${{fontSize:64,marginTop:60}}>Sweet Spot<span className="y">.</span></div><p className="p sf" style=${{marginTop:8}}>El punto dulce de cada tienda</p><img src=${LOGO} alt="Mars" style=${{height:70,marginTop:40}}/><//><${A} d=${1200}><p className="p sf" style=${{marginTop:50}}>Marisol Manzanarez · Camila Díaz · Andrea Desni · María Fernanda Lomelí · Diego Castillo</p><//></div></div>`;
+  <${A} d=${900}><div className="big" style=${{fontSize:64,marginTop:60}}>Sweet Spot<span className="y">.</span></div><p className="p sf" style=${{marginTop:8}}>Lo justo para cada tienda</p><img src=${LOGO} alt="Mars" style=${{height:70,marginTop:40}}/><//><${A} d=${1200}><p className="p sf" style=${{marginTop:50}}>Marisol Manzanarez · Camila Díaz · Andrea Desni · María Fernanda Lomelí · Diego Castillo</p><//></div></div>`;
 
 /* V Plataforma */
 const V1=({on})=>html`<div className=${'s '+(on?'on':'')}>
@@ -703,7 +703,7 @@ const V4=({on})=>{const st=useStage(on,[300,900,1500,2600]);const R=[['Director'
 const Brand=({size=150})=>html`<span className="big" style=${{fontSize:size}}>MARS<span className="y">.</span></span>`;
 const V5=({on})=>{const st=useStage(on,[300,1100,1900,2700]);const B=[['La misma base','del Power BI',0],['Sweet Spot','de Mars',1],['Qué hacer','en cada nivel',2]];
   return html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
-  <div><${A} d=${100}><p className="k">Les presentamos</p><div className="big" style=${{fontSize:170}}>Sweet Spot<span className="y">.</span></div><p style=${{fontSize:46,fontWeight:700,margin:'14px 0 0'}}>El punto dulce de cada tienda</p><//>
+  <div><${A} d=${100}><p className="k">Les presentamos</p><div className="big" style=${{fontSize:170}}>Sweet Spot<span className="y">.</span></div><p style=${{fontSize:46,fontWeight:700,margin:'14px 0 0'}}>Lo justo para cada tienda</p><//>
     <div className="row" style=${{justifyContent:'center',gap:30,marginTop:80}}>${B.map(([a,b,i])=>html`<div key=${a} className="row" style=${{gap:30,opacity:st>i+1?1:0,transform:st>i+1?'none':'translateX(-30px)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>${i>0&&html`<span className="y" style=${{fontSize:60,fontWeight:800}}>→</span>`}<div style=${{border:'3px solid #fff',background:i===1?'var(--yel)':'#fff',borderColor:i===1?'var(--yel)':'#fff',color:'var(--blue)',borderRadius:22,padding:'26px 40px',minWidth:330}}><p style=${{fontSize:34,fontWeight:800,margin:0}}>${a}</p><p style=${{fontSize:26,fontWeight:600,margin:0}}>${b}</p></div></div>`)}</div></div></div>`};
 
 const V6=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
@@ -793,7 +793,7 @@ const P5=({on})=>{const q='¿Qué tiene que hacer el Ejecutivo 14 esta semana?';
 
 const V7=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid',placeItems:'center',textAlign:'center'}}>
   <div><${A} d=${200}><div className="big" style=${{fontSize:96,lineHeight:1.15}}>El Power BI muestra qué pasa.</div><//><${A} d=${900}><div className="big y" style=${{fontSize:96,lineHeight:1.15}}>La plataforma dice qué hacer.</div><//>
-    <${A} d=${1700} style=${{marginTop:70}}><div className="big" style=${{fontSize:80}}>Sweet Spot<span className="y">.</span></div><p className="sf" style=${{fontSize:28,margin:'8px 0 0'}}>El punto dulce de cada tienda · del dato a la decisión</p><//></div></div>`;
+    <${A} d=${1700} style=${{marginTop:70}}><div className="big" style=${{fontSize:80}}>Sweet Spot<span className="y">.</span></div><p className="sf" style=${{fontSize:28,margin:'8px 0 0'}}>Lo justo para cada tienda · del dato a la decisión</p><//></div></div>`;
 
 /* M1 El motor: qué hace cada modelo */
 const M1=({on})=>{const st=useStage(on,[300,900,1500,2100,2900,3700]);
