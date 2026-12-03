@@ -303,7 +303,7 @@ const R1=({on})=>{const st=useStage(on,[200,450,700,950,1200,1450,1700,1950,2200
     html`<svg viewBox="0 0 200 110">${[[386,W,'Hoy'],[736,L,'Igual'],[192,Y,'Plan']].map(([v,c],k)=>html`<rect key=${k} x=${30+k*55} y=${100-v/736*85} width="38" height=${v/736*85} rx="6" fill=${c}/>`)}<line x1="15" y1="100" x2="190" y2="100" stroke=${L} strokeWidth="2"/></svg>`,
     html`<svg viewBox="-60 -55 120 110">${Array.from({length:10},(_,k)=>{const a=k*Math.PI/5+.3,d=26+(k%3)*9;return html`<g key=${k}><line x1="0" y1="0" x2=${Math.cos(a)*d} y2=${Math.sin(a)*d} stroke=${Y} strokeWidth="1.5"/><circle cx=${Math.cos(a)*d} cy=${Math.sin(a)*d} r="5" fill=${W}/></g>`})}<circle r="11" fill=${Y} stroke="#0a0a9e" strokeWidth="3"/></svg>`,
     html`<svg viewBox="0 0 200 110">${[0,1,2].map(r=>html`<g key=${r}><line x1="14" y1=${36+r*34} x2="186" y2=${36+r*34} stroke=${L} strokeWidth="3"/>${[0,1,2,3,4,5].map(c=>html`<rect key=${c} x=${18+c*28} y=${12+r*34} width="22" height="22" rx="4" fill=${[Y,W,W,L,Y,W,L,W,Y,W,W,L,W,Y,L,W,W,Y][r*6+c]}/>`)}</g>`)}</svg>`];
-  const T=[['Datos cruzados','Mars + INEGI + 14.3 M reseñas','38/38','cifras de control coinciden'],['Tiendas gemelas','cada tienda vs sus 6 más parecidas','76→10 %','error por estado'],['Lo que revelan','fantasma y huecos en anaquel','158 · 942','casos · tiendas para crecer'],['Ubicación y rutas','cada tienda en su punto exacto','−64 %','kilómetros'],['Calificación 0–100','debajo de 90 entra a la lista','316','tiendas A en la lista'],['Alertas automáticas','Power Automate cada lunes','59','tiendas = 81 % de lo perdido'],['Simulador y calculadora','13 semanas, 100 veces · sell in vs. sell out','$192 mil','perdidos/sem (hoy $386 mil)'],['Radar de lanzamientos','embeddings vs 4,000 productos','≈ 5,000','piezas/sem, Brisa de Menta'],['Planograma sugerido con IA','qué productos y cuántas cajas lleva cada anaquel','A · B · C','anaquel sugerido por tipo de tienda']];
+  const T=[['Datos cruzados','Mars + INEGI + 14.3 M reseñas','38/38','cifras de control coinciden'],['Tiendas gemelas','cada tienda vs sus 10 más parecidas','76→10 %','error por estado'],['Lo que revelan','fantasma y huecos en anaquel','158 · 942','casos · tiendas para crecer'],['Ubicación y rutas','cada tienda en su punto exacto','−64 %','kilómetros'],['Calificación 0–100','debajo de 90 entra a la lista','316','tiendas A en la lista'],['Alertas automáticas','Power Automate cada lunes','59','tiendas = 81 % de lo perdido'],['Simulador y calculadora','13 semanas, 100 veces · sell in vs. sell out','$192 mil','perdidos/sem (hoy $386 mil)'],['Radar de lanzamientos','embeddings vs 4,000 productos','≈ 5,000','piezas/sem, Brisa de Menta'],['Planograma sugerido con IA','qué productos y cuántas cajas lleva cada anaquel','A · B · C','anaquel sugerido por tipo de tienda']];
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="Lo que hay detrás del tablero" t=${html`Nueve piezas, <span className="y">un solo tablero</span>`}/>
   <div style=${{display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:22,marginTop:36}}>${T.map(([t,d,n,l],k)=>html`<div key=${t} className="card" style=${{padding:'18px 24px',minHeight:226,display:'grid',gridTemplateColumns:'170px minmax(0,1fr)',gap:22,alignItems:'center',opacity:st>k?1:0,transform:st>k?'none':'translateY(30px) scale(.97)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
@@ -318,7 +318,7 @@ const S5=({on})=>{const st=useStage(on,[300,1000,1700,2400,3300]);const Y='#ffe1
     html`<svg viewBox="0 0 200 110"><text x="10" y="22" fill=${L} fontSize="13" fontWeight="600">Sus gemelas</text><rect x="10" y="30" width="180" height="20" rx="10" fill=${W}/><text x="10" y="74" fill=${L} fontSize="13" fontWeight="600">Esta tienda</text><rect x="10" y="82" width="180" height="20" rx="10" fill="#2a2ab8"/><rect x="10" y="82" width="40" height="20" rx="10" fill=${Y}/></svg>`,
     html`<svg viewBox="0 0 200 110"><rect x="10" y="12" width="180" height="22" rx="11" fill=${W}/><rect x="10" y="44" width="110" height="22" rx="11" fill=${L}/><rect x="120" y="76" width="70" height="22" rx="11" fill=${Y}/><line x1="120" y1="8" x2="120" y2="102" stroke=${W} strokeWidth="2" strokeDasharray="4 4"/></svg>`,
     html`<svg viewBox="0 0 200 110"><rect x="10" y="14" width="180" height="36" rx="18" fill=${Y}/><text x="100" y="38" textAnchor="middle" fontSize="17" fontWeight="800" fill="#0a0a9e">Surtir 1,081</text><rect x="10" y="62" width="180" height="36" rx="18" fill="none" stroke=${W} strokeWidth="3"/><text x="100" y="86" textAnchor="middle" fontSize="17" fontWeight="800" fill=${W}>Frenar 5,048</text></svg>`];
-  const T=[['Agrupar','Cada tienda con sus 6 gemelas'],['Comparar','¿Vende como sus gemelas?'],['Estimar','Venta esperada − inventario útil'],['Actuar','Una acción para el promotor']];
+  const T=[['Agrupar','Cada tienda con sus 10 gemelas'],['Comparar','¿Vende como sus gemelas?'],['Estimar','Venta esperada − inventario útil'],['Actuar','Una acción para el promotor']];
   return html`<div className=${'s '+(on?'on':'')}>
   <${Hd} k="Nuestra propuesta" t=${html`Reabastecimiento <span className="y">inteligente</span>`}/>
   <${A} d=${150}><p className="p sf" style=${{marginTop:16,maxWidth:1300}}>Mandar a cada tienda lo que su venta necesita y decirle al promotor qué hacer en cada visita.</p><//>
@@ -379,19 +379,19 @@ const S10=({on})=>{const st=useStage(on,[2400,4800,7200,9600,12000]);const C=['M
   const W=1000,H=800,CX=500,CY=400;
   const D=useMemo(()=>{const r=rng(2024),out=[];while(out.length<380){const x=20+r()*(W-40),y=20+r()*(H-40);if(Math.hypot((x-CX)/1.5,y-CY)<150)continue;const a=r(),b=r(),c=r();const kill=a<.68?1:b<.5?2:c<.6?3:4;out.push({x,y,kill})}
     const k4=out.map((d,i)=>[Math.hypot(d.x-CX,d.y-CY),i]).filter(([_,i])=>out[i].kill===4).sort((a,b)=>a[0]-b[0]);
-    k4.slice(0,6).forEach(([_,i],j)=>{out[i].kill=5;out[i].tw=j});return out},[]);
-  const ring=j=>{const a=-Math.PI/2+j*Math.PI/3;return[CX+Math.cos(a)*270,CY+Math.sin(a)*270]};
+    k4.slice(0,10).forEach(([_,i],j)=>{out[i].kill=5;out[i].tw=j});return out},[]);
+  const ring=j=>{const a=-Math.PI/2+j*Math.PI/5;return[CX+Math.cos(a)*290,CY+Math.sin(a)*290]};
   return html`<div className=${'s '+(on?'on':'')}>
   <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) 1000px',gap:40,height:'100%',alignItems:'center'}}>
-    <div><${Hd} k="Cómo se encuentran" t="Para cada tienda buscamos sus 6 más parecidas"/>
+    <div><${Hd} k="Cómo se encuentran" t="Para cada tienda buscamos sus 10 más parecidas"/>
       <div style=${{marginTop:60}}>${C.map((c,i)=>html`<div key=${c} className=${'flt'+(st>i?' lit':'')}><i>✓</i><span className="p" style=${{fontWeight:600}}>${c}</span></div>`)}</div>
       <p className="p y" style=${{fontWeight:700,marginTop:30,opacity:st>4?1:0,transition:'opacity 1.2s 1.4s'}}>Así se compara contra quien sí se le parece.</p></div>
     <div style=${{position:'relative',width:W,height:H}}>
-      <svg viewBox=${`0 0 ${W} ${H}`} style=${{position:'absolute',inset:0,width:W,height:H}}>${[0,1,2,3,4,5].map(j=>{const [x,y]=ring(j);return html`<line key=${j} x1=${CX} y1=${CY} x2=${x} y2=${y} stroke="var(--lav)" strokeWidth="3" pathLength="1" strokeDasharray="1" strokeDashoffset=${st>4?0:1} style=${{transition:'stroke-dashoffset 1.6s ease '+(2000+j*200)+'ms'}}/>`})}</svg>
-      ${D.map((d,i)=>{const tw=d.kill===5,go=tw&&st>4;const [rx,ry]=tw?ring(d.tw):[0,0];const dim=!tw&&st>=d.kill;const sz=go?96:14;
-        return html`<div key=${i} className="dot sl" style=${{left:go?rx:d.x,top:go?ry:d.y,width:sz,height:sz,marginLeft:-sz/2,marginTop:-sz/2,opacity:on?(dim?.08:1):0,background:go?'#fff':tw&&st>3?'var(--yel)':'#fff',transitionDelay:on?(go?'0ms':dim?'0ms':(i%40)*25+'ms'):'0ms',fontSize:go?38:0,zIndex:tw?2:1}}>${go?d.tw+1:''}</div>`})}
+      <svg viewBox=${`0 0 ${W} ${H}`} style=${{position:'absolute',inset:0,width:W,height:H}}>${[0,1,2,3,4,5,6,7,8,9].map(j=>{const [x,y]=ring(j);return html`<line key=${j} x1=${CX} y1=${CY} x2=${x} y2=${y} stroke="var(--lav)" strokeWidth="3" pathLength="1" strokeDasharray="1" strokeDashoffset=${st>4?0:1} style=${{transition:'stroke-dashoffset 1.6s ease '+(2000+j*200)+'ms'}}/>`})}</svg>
+      ${D.map((d,i)=>{const tw=d.kill===5,go=tw&&st>4;const [rx,ry]=tw?ring(d.tw):[0,0];const dim=!tw&&st>=d.kill;const sz=go?84:14;
+        return html`<div key=${i} className="dot sl" style=${{left:go?rx:d.x,top:go?ry:d.y,width:sz,height:sz,marginLeft:-sz/2,marginTop:-sz/2,opacity:on?(dim?.08:1):0,background:go?'#fff':tw&&st>3?'var(--yel)':'#fff',transitionDelay:on?(go?'0ms':dim?'0ms':(i%40)*25+'ms'):'0ms',fontSize:go?32:0,zIndex:tw?2:1}}>${go?d.tw+1:''}</div>`})}
       <div className="pop" style=${{'--d':'300ms',position:'absolute',left:CX-70,top:CY-70,width:140,height:140,borderRadius:70,background:'var(--yel)',display:'grid',placeItems:'center',color:'var(--blue)',fontWeight:800,fontSize:26,textAlign:'center',lineHeight:1.1,zIndex:3}}>una<br/>tienda</div>
-      <p style=${{position:'absolute',left:0,right:0,bottom:-20,textAlign:'center',margin:0,fontSize:28,fontWeight:700,color:'var(--soft)',opacity:st>4?1:0,transition:'opacity 1.2s 2.6s'}}>sus 6 gemelas</p>
+      <p style=${{position:'absolute',left:0,right:0,bottom:-20,textAlign:'center',margin:0,fontSize:28,fontWeight:700,color:'var(--soft)',opacity:st>4?1:0,transition:'opacity 1.2s 2.6s'}}>sus 10 gemelas</p>
     </div></div></div>`};
 /* 11 Dianas */
 const S11=({on})=>{const T=[['Sin gemelas','por tienda',76,.95,'var(--lav)'],['Con gemelas','por tienda',50,.55,'#fff'],['Con gemelas','por estado',10,.1,'var(--yel)']];
@@ -762,6 +762,62 @@ const V7=({on})=>html`<div className=${'s '+(on?'on':'')} style=${{display:'grid
   <div><${A} d=${200}><div className="big" style=${{fontSize:96,lineHeight:1.15}}>El Power BI muestra qué pasa.</div><//><${A} d=${900}><div className="big y" style=${{fontSize:96,lineHeight:1.15}}>La plataforma dice qué hacer.</div><//>
     <${A} d=${1700} style=${{marginTop:70}}><${Brand} size=${80}/><p className="sf" style=${{fontSize:28,margin:'8px 0 0'}}>Retail Intelligence · del dato a la decisión</p><//></div></div>`;
 
+/* M1 El motor: qué hace cada modelo */
+const M1=({on})=>{const st=useStage(on,[300,900,1500,2100,2900,3700]);
+  const T=[['KNN','Comparar','¿Contra quién la comparo?','10','gemelas por tienda, con nombre',0],['XGBoost','Estimar','¿Cuánto debería vender?','10 %','de error al sumar por estado',0],['Calificación de 0 a 100','Priorizar','¿Por dónde empiezo?','59','tiendas concentran 81 % de la venta que se pierde',1],['Simulación de 13 semanas','Sumar al país','¿Cuánto mandar en el JBP?','$7.1 M','menos venta perdida en 13 semanas, y $59.5 M menos de inventario',1]];
+  const G='minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr) 44px minmax(0,1fr)';
+  return html`<div className=${'s '+(on?'on':'')}>
+  <${Hd} k="El motor por dentro" t=${html`De cada tienda al <span className="y">plan nacional</span>, en cuatro pasos`}/>
+  <div style=${{display:'grid',gridTemplateColumns:G,marginTop:44,alignItems:'end'}}>
+    <div style=${{gridColumn:'1 / 4',opacity:st>0?1:0,transition:'opacity .6s'}}><p className="k" style=${{margin:'0 0 10px',color:'var(--lav)'}}>Comparar justo</p><div style=${{height:4,borderRadius:2,background:'var(--lav)',marginBottom:14}}></div></div>
+    <div style=${{gridColumn:'5 / 8',opacity:st>4?1:0,transition:'opacity .6s'}}><p className="k y" style=${{margin:'0 0 10px'}}>Lo que nos hace distintos</p><div style=${{height:4,borderRadius:2,background:'var(--yel)',marginBottom:14}}></div></div>
+  </div>
+  <div style=${{display:'grid',gridTemplateColumns:G,alignItems:'stretch'}}>
+    ${T.map(([tag,v,q,n,c,u],k)=>html`${k>0&&html`<div key=${'ar'+k} style=${{alignSelf:'center',textAlign:'center',fontSize:40,fontWeight:800,color:'var(--yel)',opacity:st>k?1:0,transition:'opacity .5s'}}>→</div>`}<div key=${v} className="card" style=${{padding:'24px 26px 26px',minHeight:400,borderRadius:28,display:'flex',flexDirection:'column',background:u&&st>4?'rgba(255,225,77,.1)':'rgba(255,255,255,.06)',borderColor:u&&st>4?'var(--yel)':'rgba(255,255,255,.14)',opacity:st>k?1:0,transform:st>k?'none':'translateY(30px)',transition:'opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1),background .8s,border-color .8s'}}>
+      <span style=${{alignSelf:'flex-start',background:u?'var(--yel)':'#fff',color:'var(--blue)',borderRadius:20,padding:'5px 16px',fontSize:18,fontWeight:800,whiteSpace:'nowrap'}}>${tag}</span>
+      <p style=${{fontSize:34,fontWeight:800,margin:'18px 0 4px'}}>${v}</p>
+      <p style=${{fontSize:21,margin:0,color:'var(--soft)'}}>${q}</p>
+      <div style=${{marginTop:44}}><div className=${'big'+(u?' y':'')} style=${{fontSize:72}}>${n}</div><p style=${{fontSize:20,margin:'8px 0 0',lineHeight:1.35,fontWeight:500}}>${c}</p></div></div>`)}
+  </div>
+  <div className="row" style=${{gap:14,marginTop:36,flexWrap:'wrap',opacity:st>5?1:0,transform:st>5?'none':'translateY(20px)',transition:'opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)'}}>
+    <p style=${{fontSize:22,fontWeight:700,margin:'0 6px 0 0'}}>Otros modelos, otras preguntas:</p>
+    ${[['Clustering (K-means)','tipos de tienda para decidir el surtido'],['Embeddings','lanzamientos contra 4,000 productos']].map(([a,b])=>html`<span key=${a} style=${{border:'2px solid var(--lav)',borderRadius:26,padding:'8px 20px',fontSize:20}}><b>${a}:</b> ${b}</span>`)}
+  </div>
+  <p className="src">Error con tiendas que el modelo no vio. Calificación, simulación e inventario: tablero de Power BI, periodo 11.</p></div>`};
+
+/* M2 Gemelas contra grupos: KNN y clustering */
+const M2=({on})=>{const st=useStage(on,[300,1300,2300,3300,4300]);
+  const W=760,H=400,K=10;
+  const D=useMemo(()=>{const r=rng(31),C=[[230,170],[470,250],[300,360]],P=[];
+    C.forEach(([cx,cy],g)=>{for(let i=0;i<24;i++){const a=r()*6.283,d=Math.sqrt(r())*125;P.push({x:cx+Math.cos(a)*d*1.25,y:cy+Math.sin(a)*d*.85})}});
+    P.forEach(p=>{let b=0,bd=1e9;C.forEach(([cx,cy],g)=>{const d=Math.hypot(p.x-cx,p.y-cy);if(d<bd){bd=d;b=g}});p.g=b;p.d=C.map(([cx,cy])=>Math.hypot(p.x-cx,p.y-cy))});
+    let s=0,sb=1e9;P.forEach((p,i)=>{if(p.g!==0)return;const m=Math.abs(p.d[0]-p.d[1]);if(m<sb&&p.x>300){sb=m;s=i}});
+    const near=P.map((p,i)=>[Math.hypot(p.x-P[s].x,p.y-P[s].y),i]).filter(([_,i])=>i!==s).sort((a,b)=>a[0]-b[0]).slice(0,K);
+    const xs=P.map(p=>p.x),ys=P.map(p=>p.y),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2,f=Math.min((W-80)/(Math.max(...xs)-Math.min(...xs)),(H-60)/(Math.max(...ys)-Math.min(...ys)));
+    P.forEach(p=>{p.x=W/2+(p.x-cx)*f;p.y=H/2+(p.y-cy)*f});
+    return {P,s,near:near.map(([_,i])=>i),rad:near[K-1][0]*f+16}},[]);
+  const {P,s,near,rad}=D,S=P[s];
+  const fill=g=>g===0?'#fff':g===1?'var(--lav)':'none';
+  const Dots=({ring})=>html`${P.map((p,i)=>i===s?null:html`<circle key=${i} cx=${p.x} cy=${p.y} r="9" fill=${fill(p.g)} stroke=${p.g===2?'#fff':'none'} strokeWidth="3" opacity=${ring&&st>3&&!near.includes(i)?.35:1} style=${{transition:'opacity .8s'}}/>`)}`;
+  const Lines=({ids,show,d})=>html`${ids.map((i,j)=>html`<line key=${i} x1=${S.x} y1=${S.y} x2=${P[i].x} y2=${P[i].y} stroke="var(--yel)" strokeWidth="2.5" pathLength="1" strokeDasharray="1" strokeDashoffset=${show?0:1} style=${{transition:'stroke-dashoffset .9s ease '+(show?d+j*40:0)+'ms'}}/>`)}`;
+  const grp=P.map((p,i)=>i).filter(i=>i!==s&&P[i].g===0);
+  const Panel=({t,sub,ring,show})=>html`<div style=${{opacity:show?1:0,transform:show?'none':'translateY(30px)',transition:'opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)'}}>
+    <p style=${{fontSize:32,fontWeight:800,margin:0}}>${t}</p><p style=${{fontSize:22,margin:'4px 0 14px',color:'var(--soft)'}}>${sub}</p>
+    <div className="card" style=${{padding:0,borderRadius:24,overflow:'hidden'}}><svg viewBox=${`0 0 ${W} ${H}`} style=${{display:'block',width:'100%'}}>
+      ${ring?html`<circle cx=${S.x} cy=${S.y} r=${rad} fill="rgba(255,225,77,.12)" stroke="var(--yel)" strokeWidth="3" strokeDasharray="10 8" opacity=${st>3?1:0} style=${{transition:'opacity .8s'}}/>`:null}
+      <${Lines} ids=${ring?near:grp} show=${ring?st>3:st>1} d=${300}/>
+      <${Dots} ring=${ring}/>
+      <circle cx=${S.x} cy=${S.y} r="15" fill="var(--yel)" stroke="var(--blue)" strokeWidth="4"/>
+    </svg></div></div>`;
+  return html`<div className=${'s '+(on?'on':'')}>
+  <${Hd} k="KNN y clustering" t=${html`Las gemelas se buscan <span className="y">alrededor de cada tienda</span>, no dentro de un grupo`}/>
+  <div style=${{display:'grid',gridTemplateColumns:'minmax(0,1fr) minmax(0,1fr)',gap:60,marginTop:40}}>
+    <${Panel} t="Clustering (K-means)" sub="Se compara con todo su grupo, aunque esté lejos" ring=${false} show=${st>0}/>
+    <${Panel} t="KNN: tiendas gemelas" sub=${`Se compara con sus ${K} más cercanas, sean del grupo que sean`} ring=${true} show=${st>2}/>
+  </div>
+  <p className="p" style=${{fontWeight:700,marginTop:28,opacity:st>4?1:0,transition:'opacity .8s'}}>Usamos los dos: <span className="y">KNN para comparar</span> cada tienda y K-means para decidir el surtido de cada tipo.</p>
+  <p className="src">Dibujo ilustrativo: cada punto es una tienda; la amarilla es la que se evalúa.</p></div>`};
+
 /* I1 Integración: se conecta a lo que Mars ya hace */
 const I1=({on})=>{const SRC=[['Bot de Walmart','descarga automática',120],['Bot de Costco','descarga automática',275],['A mano','el resto de las cadenas',430]];
   const pS=c=>`M 372 ${c} C 420 ${c}, 410 275, 460 275`,pR='M 760 275 L 1310 275';
@@ -814,8 +870,8 @@ const I2=({on})=>{const st=useStage(on,[300,1100,1900,2700,3600,4400]);const Y='
     <div className="card" style=${{padding:'22px 30px',borderLeft:'6px solid var(--yel)',borderRadius:22}}><p style=${{fontSize:24,fontWeight:800,margin:0}}>¿Otra cadena u otro bot?</p><p style=${{fontSize:21,margin:'6px 0 0',color:'var(--soft)',lineHeight:1.35}}>Se agrega un traductor en Python.<br/>El modelo y el tablero no cambian.</p></div>
   </div></div>`};
 
-const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,S6,S7,S8,S9a,S9,S10,S11,S12,S13,S14,S15,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,I1,I2,S31b,S32];
-const SHORT=[S1,S2,H1,F3,H3,S3,S4,S5,S10,R1,V2,I1,I2,S14,S28,V1,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,S31b,S32];
+const FULL=[S1,S2,S3,S4,F1,H1,F2,F3,H3,H4,S5,M1,S6,S7,S8,S9a,S9,S10,M2,S11,S12,S13,S14,S15,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S29,V1,V2,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,I1,I2,S31b,S32];
+const SHORT=[S1,S2,H1,F3,H3,S3,S4,S5,M1,S10,M2,R1,V2,I1,I2,S14,S28,V1,V3,V4,V5,V6,P1,P2,P3,P4,P6,P5,V7,S31b,S32];
 const SL=/pitch|corta/i.test(location.pathname)?SHORT:FULL;
 const BIi=SL.indexOf(V2);
 
